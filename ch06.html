@@ -1,539 +1,1371 @@
 <!DOCTYPE html>
 <html lang="id">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Chapter 6: Inventories — Belajar Akuntansi</title>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap"
+        rel="stylesheet">
     <style>
-        *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
-        :root{--bg:#0a0e1a;--bg-card:rgba(17,24,39,0.7);--border:rgba(234,179,8,0.15);--border-h:rgba(234,179,8,0.4);--text:#f1f5f9;--text2:#94a3b8;--text3:#64748b;--blue:#6366f1;--cyan:#06b6d4;--violet:#8b5cf6;--emerald:#10b981;--amber:#f59e0b;--rose:#f43f5e;--yellow:#eab308;--grad:linear-gradient(135deg,#eab308,#f59e0b)}
-        body{font-family:'Inter',sans-serif;background:var(--bg);color:var(--text);line-height:1.8}
-        .bg-orbs{position:fixed;top:0;left:0;width:100%;height:100%;z-index:0;overflow:hidden;pointer-events:none}
-        .bg-orbs span{position:absolute;border-radius:50%;filter:blur(80px);opacity:0.1}
-        .bg-orbs span:nth-child(1){width:500px;height:500px;background:var(--yellow);top:-10%;left:30%}
-        .bg-orbs span:nth-child(2){width:400px;height:400px;background:var(--amber);bottom:5%;right:-5%}
-        .wrapper{position:relative;z-index:1;max-width:900px;margin:0 auto;padding:40px 24px 80px}
-        .topnav{display:flex;align-items:center;gap:12px;margin-bottom:48px;flex-wrap:wrap;position:sticky;top:0;z-index:100;background:rgba(10,14,26,0.85);backdrop-filter:blur(12px);padding:20px 0}
-        .topnav a{color:var(--text2);text-decoration:none;font-size:0.85rem;font-weight:500;transition:color 0.3s}
-        .topnav a:hover{color:var(--yellow)}
-        .topnav .sep{color:var(--text3)}
-        .ch-header{margin-bottom:48px}
-        .ch-badge{display:inline-block;padding:5px 14px;border-radius:100px;background:rgba(234,179,8,0.12);border:1px solid rgba(234,179,8,0.25);color:var(--yellow);font-size:0.75rem;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;margin-bottom:16px}
-        .ch-header h1{font-size:clamp(1.8rem,4vw,2.6rem);font-weight:900;background:var(--grad);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;margin-bottom:12px}
-        .ch-header p{color:var(--text2);font-size:1rem;max-width:700px}
-        .toc{background:var(--bg-card);border:1px solid var(--border);border-radius:16px;padding:28px 32px;margin-bottom:48px}
-        .toc h3{font-size:0.85rem;font-weight:700;text-transform:uppercase;letter-spacing:1.5px;color:var(--yellow);margin-bottom:16px}
-        .toc ol{padding-left:20px}.toc li{margin-bottom:8px}
-        .toc a{color:var(--text2);text-decoration:none;font-size:0.9rem;transition:color 0.3s}
-        .toc a:hover{color:var(--yellow)}
-        .section{background:var(--bg-card);border:1px solid var(--border);border-radius:20px;padding:36px;margin-bottom:32px}
-        .section h2{font-size:1.5rem;font-weight:800;margin-bottom:20px;display:flex;align-items:center;gap:12px}
-        .section h3{font-size:1.15rem;font-weight:700;margin:28px 0 12px;color:var(--cyan)}
-        .section h4{font-size:1rem;font-weight:600;margin:20px 0 10px;color:var(--violet)}
-        .section p{color:var(--text2);margin-bottom:14px;font-size:0.95rem}
-        .section ul,.section ol{padding-left:24px;margin-bottom:14px}
-        .section li{color:var(--text2);margin-bottom:8px;font-size:0.95rem}
-        .section li strong{color:var(--text)}
-        .highlight{border-radius:12px;padding:20px 24px;margin:20px 0}
-        .highlight.blue{background:rgba(99,102,241,0.08);border-left:4px solid var(--blue)}
-        .highlight.emerald{background:rgba(16,185,129,0.08);border-left:4px solid var(--emerald)}
-        .highlight.amber{background:rgba(245,158,11,0.08);border-left:4px solid var(--amber)}
-        .highlight.rose{background:rgba(244,63,94,0.08);border-left:4px solid var(--rose)}
-        .highlight.violet{background:rgba(139,92,246,0.08);border-left:4px solid var(--violet)}
-        .highlight.yellow{background:rgba(234,179,8,0.08);border-left:4px solid var(--yellow)}
-        .highlight h4{margin-top:0!important}
-        .table-wrap{overflow-x:auto;margin:20px 0}
-        table{width:100%;border-collapse:collapse;font-size:0.88rem}
-        th{background:rgba(234,179,8,0.12);color:var(--yellow);font-weight:700;padding:12px 16px;text-align:left;border-bottom:2px solid rgba(234,179,8,0.2)}
-        td{padding:11px 16px;border-bottom:1px solid rgba(148,163,184,0.08);color:var(--text2)}
-        tr:hover td{background:rgba(234,179,8,0.04)}
-        .equation{text-align:center;padding:24px;margin:20px 0;background:linear-gradient(135deg,rgba(234,179,8,0.1),rgba(245,158,11,0.1));border:1px solid rgba(234,179,8,0.2);border-radius:16px}
-        .equation .formula{font-size:1.2rem;font-weight:800}
-        .equation .sub{font-size:0.82rem;color:var(--text2);margin-top:8px}
-        .key-points{background:linear-gradient(135deg,rgba(16,185,129,0.06),rgba(6,182,212,0.06));border:1px solid rgba(16,185,129,0.2);border-radius:16px;padding:28px 32px;margin:28px 0}
-        .key-points h3{color:var(--emerald);font-size:1rem;margin-bottom:16px}
-        .memory-tips{background:linear-gradient(135deg,rgba(245,158,11,0.06),rgba(244,63,94,0.06));border:1px solid rgba(245,158,11,0.2);border-radius:16px;padding:28px 32px;margin:28px 0}
-        .memory-tips h3{color:var(--amber);font-size:1rem;margin-bottom:16px}
-        .example{background:rgba(139,92,246,0.06);border:1px solid rgba(139,92,246,0.2);border-radius:16px;padding:28px 32px;margin:28px 0}
-        .example h3{color:var(--violet);margin-top:0;margin-bottom:16px}
-        .quiz-section{margin-top:48px}.quiz-section h2{font-size:1.5rem;font-weight:800;margin-bottom:8px}.quiz-section .subtitle{color:var(--text2);margin-bottom:24px}
-        .q-card{background:var(--bg-card);border:1px solid var(--border);border-radius:16px;padding:28px 30px;margin-bottom:20px;transition:border-color 0.3s}
-        .q-card.correct{border-color:var(--emerald)!important}.q-card.wrong{border-color:var(--rose)!important}
-        .q-num{font-size:0.75rem;font-weight:700;color:var(--yellow);text-transform:uppercase;letter-spacing:1.5px;margin-bottom:10px}
-        .q-text{font-size:0.95rem;font-weight:600;color:var(--text);margin-bottom:16px;line-height:1.6}
-        .q-options label{display:flex;align-items:flex-start;gap:12px;padding:10px 14px;margin-bottom:8px;border-radius:10px;cursor:pointer;transition:background 0.2s;font-size:0.9rem;color:var(--text2)}
-        .q-options label:hover{background:rgba(234,179,8,0.06)}
-        .q-options input[type="radio"]{margin-top:3px;accent-color:var(--yellow)}
-        .q-feedback{margin-top:14px;padding:14px 18px;border-radius:10px;font-size:0.88rem;display:none;line-height:1.6}
-        .q-feedback.show{display:block}
-        .q-feedback.correct-fb{background:rgba(16,185,129,0.1);border:1px solid rgba(16,185,129,0.25);color:var(--emerald)}
-        .q-feedback.wrong-fb{background:rgba(244,63,94,0.1);border:1px solid rgba(244,63,94,0.25);color:var(--rose)}
-        .tf-options{display:flex;gap:12px;margin-bottom:8px}
-        .tf-options label{flex:1;display:flex;align-items:center;justify-content:center;gap:8px;padding:12px;border-radius:10px;cursor:pointer;border:1px solid var(--border);transition:all 0.2s;font-size:0.9rem;font-weight:600}
-        .tf-options label:hover{border-color:var(--border-h)}
-        .tf-options input[type="radio"]{accent-color:var(--yellow)}
-        .btn{display:inline-flex;align-items:center;gap:8px;padding:14px 32px;border:none;border-radius:12px;font-family:inherit;font-size:0.9rem;font-weight:700;cursor:pointer;transition:all 0.3s}
-        .btn-primary{background:var(--grad);color:#000}
-        .btn-primary:hover{transform:translateY(-2px);box-shadow:0 8px 24px rgba(234,179,8,0.3)}
-        .btn-secondary{background:rgba(148,163,184,0.1);color:var(--text2);border:1px solid var(--border)}
-        .results-box{background:var(--bg-card);border:1px solid var(--border);border-radius:16px;padding:32px;margin-top:24px;display:none}
-        .results-box.show{display:block}
-        .score-display{text-align:center;margin-bottom:24px}
-        .score-display .score-num{font-size:3rem;font-weight:900}
-        .score-display .score-num.good{color:var(--emerald)}.score-display .score-num.ok{color:var(--amber)}.score-display .score-num.bad{color:var(--rose)}
-        .score-display .score-label{color:var(--text2);font-size:0.9rem}
-        .bottom-nav{display:flex;justify-content:space-between;margin-top:48px;padding-top:32px;border-top:1px solid var(--border)}
-        .bottom-nav a{color:var(--text2);text-decoration:none;font-weight:600;font-size:0.9rem;transition:color 0.3s}
-        .bottom-nav a:hover{color:var(--yellow)}
-        @media(max-width:768px){.wrapper{padding:24px 16px 60px}.section{padding:24px 20px}}
+        *,
+        *::before,
+        *::after {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0
+        }
+
+        :root {
+            --bg: #0a0e1a;
+            --bg-card: rgba(17, 24, 39, 0.7);
+            --border: rgba(234, 179, 8, 0.15);
+            --border-h: rgba(234, 179, 8, 0.4);
+            --text: #f1f5f9;
+            --text2: #94a3b8;
+            --text3: #64748b;
+            --blue: #6366f1;
+            --cyan: #06b6d4;
+            --violet: #8b5cf6;
+            --emerald: #10b981;
+            --amber: #f59e0b;
+            --rose: #f43f5e;
+            --yellow: #eab308;
+            --grad: linear-gradient(135deg, #eab308, #f59e0b)
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            line-height: 1.8
+        }
+
+        .bg-orbs {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 0;
+            overflow: hidden;
+            pointer-events: none
+        }
+
+        .bg-orbs span {
+            position: absolute;
+            border-radius: 50%;
+            filter: blur(80px);
+            opacity: 0.1
+        }
+
+        .bg-orbs span:nth-child(1) {
+            width: 500px;
+            height: 500px;
+            background: var(--yellow);
+            top: -10%;
+            left: 30%
+        }
+
+        .bg-orbs span:nth-child(2) {
+            width: 400px;
+            height: 400px;
+            background: var(--amber);
+            bottom: 5%;
+            right: -5%
+        }
+
+        .wrapper {
+            position: relative;
+            z-index: 1;
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 40px 24px 80px
+        }
+
+        .topnav {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 48px;
+            flex-wrap: wrap;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            background: rgba(10, 14, 26, 0.85);
+            backdrop-filter: blur(12px);
+            padding: 20px 0
+        }
+
+        .topnav a {
+            color: var(--text2);
+            text-decoration: none;
+            font-size: 0.85rem;
+            font-weight: 500;
+            transition: color 0.3s
+        }
+
+        .topnav a:hover {
+            color: var(--yellow)
+        }
+
+        .topnav .sep {
+            color: var(--text3)
+        }
+
+        .ch-header {
+            margin-bottom: 48px
+        }
+
+        .ch-badge {
+            display: inline-block;
+            padding: 5px 14px;
+            border-radius: 100px;
+            background: rgba(234, 179, 8, 0.12);
+            border: 1px solid rgba(234, 179, 8, 0.25);
+            color: var(--yellow);
+            font-size: 0.75rem;
+            font-weight: 700;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            margin-bottom: 16px
+        }
+
+        .ch-header h1 {
+            font-size: clamp(1.8rem, 4vw, 2.6rem);
+            font-weight: 900;
+            background: var(--grad);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 12px
+        }
+
+        .ch-header p {
+            color: var(--text2);
+            font-size: 1rem;
+            max-width: 700px
+        }
+
+        .toc {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            padding: 28px 32px;
+            margin-bottom: 48px
+        }
+
+        .toc h3 {
+            font-size: 0.85rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            color: var(--yellow);
+            margin-bottom: 16px
+        }
+
+        .toc ol {
+            padding-left: 20px
+        }
+
+        .toc li {
+            margin-bottom: 8px
+        }
+
+        .toc a {
+            color: var(--text2);
+            text-decoration: none;
+            font-size: 0.9rem;
+            transition: color 0.3s
+        }
+
+        .toc a:hover {
+            color: var(--yellow)
+        }
+
+        .section {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 20px;
+            padding: 36px;
+            margin-bottom: 32px
+        }
+
+        .section h2 {
+            font-size: 1.5rem;
+            font-weight: 800;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 12px
+        }
+
+        .section h3 {
+            font-size: 1.15rem;
+            font-weight: 700;
+            margin: 28px 0 12px;
+            color: var(--cyan)
+        }
+
+        .section h4 {
+            font-size: 1rem;
+            font-weight: 600;
+            margin: 20px 0 10px;
+            color: var(--violet)
+        }
+
+        .section p {
+            color: var(--text2);
+            margin-bottom: 14px;
+            font-size: 0.95rem
+        }
+
+        .section ul,
+        .section ol {
+            padding-left: 24px;
+            margin-bottom: 14px
+        }
+
+        .section li {
+            color: var(--text2);
+            margin-bottom: 8px;
+            font-size: 0.95rem
+        }
+
+        .section li strong {
+            color: var(--text)
+        }
+
+        .highlight {
+            border-radius: 12px;
+            padding: 20px 24px;
+            margin: 20px 0
+        }
+
+        .highlight.blue {
+            background: rgba(99, 102, 241, 0.08);
+            border-left: 4px solid var(--blue)
+        }
+
+        .highlight.emerald {
+            background: rgba(16, 185, 129, 0.08);
+            border-left: 4px solid var(--emerald)
+        }
+
+        .highlight.amber {
+            background: rgba(245, 158, 11, 0.08);
+            border-left: 4px solid var(--amber)
+        }
+
+        .highlight.rose {
+            background: rgba(244, 63, 94, 0.08);
+            border-left: 4px solid var(--rose)
+        }
+
+        .highlight.violet {
+            background: rgba(139, 92, 246, 0.08);
+            border-left: 4px solid var(--violet)
+        }
+
+        .highlight.yellow {
+            background: rgba(234, 179, 8, 0.08);
+            border-left: 4px solid var(--yellow)
+        }
+
+        .highlight h4 {
+            margin-top: 0 !important
+        }
+
+        .table-wrap {
+            overflow-x: auto;
+            margin: 20px 0
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 0.88rem
+        }
+
+        th {
+            background: rgba(234, 179, 8, 0.12);
+            color: var(--yellow);
+            font-weight: 700;
+            padding: 12px 16px;
+            text-align: left;
+            border-bottom: 2px solid rgba(234, 179, 8, 0.2)
+        }
+
+        td {
+            padding: 11px 16px;
+            border-bottom: 1px solid rgba(148, 163, 184, 0.08);
+            color: var(--text2)
+        }
+
+        tr:hover td {
+            background: rgba(234, 179, 8, 0.04)
+        }
+
+        .equation {
+            text-align: center;
+            padding: 24px;
+            margin: 20px 0;
+            background: linear-gradient(135deg, rgba(234, 179, 8, 0.1), rgba(245, 158, 11, 0.1));
+            border: 1px solid rgba(234, 179, 8, 0.2);
+            border-radius: 16px
+        }
+
+        .equation .formula {
+            font-size: 1.2rem;
+            font-weight: 800
+        }
+
+        .equation .sub {
+            font-size: 0.82rem;
+            color: var(--text2);
+            margin-top: 8px
+        }
+
+        .key-points {
+            background: linear-gradient(135deg, rgba(16, 185, 129, 0.06), rgba(6, 182, 212, 0.06));
+            border: 1px solid rgba(16, 185, 129, 0.2);
+            border-radius: 16px;
+            padding: 28px 32px;
+            margin: 28px 0
+        }
+
+        .key-points h3 {
+            color: var(--emerald);
+            font-size: 1rem;
+            margin-bottom: 16px
+        }
+
+        .memory-tips {
+            background: linear-gradient(135deg, rgba(245, 158, 11, 0.06), rgba(244, 63, 94, 0.06));
+            border: 1px solid rgba(245, 158, 11, 0.2);
+            border-radius: 16px;
+            padding: 28px 32px;
+            margin: 28px 0
+        }
+
+        .memory-tips h3 {
+            color: var(--amber);
+            font-size: 1rem;
+            margin-bottom: 16px
+        }
+
+        .example {
+            background: rgba(139, 92, 246, 0.06);
+            border: 1px solid rgba(139, 92, 246, 0.2);
+            border-radius: 16px;
+            padding: 28px 32px;
+            margin: 28px 0
+        }
+
+        .example h3 {
+            color: var(--violet);
+            margin-top: 0;
+            margin-bottom: 16px
+        }
+
+        .quiz-section {
+            margin-top: 48px
+        }
+
+        .quiz-section h2 {
+            font-size: 1.5rem;
+            font-weight: 800;
+            margin-bottom: 8px
+        }
+
+        .quiz-section .subtitle {
+            color: var(--text2);
+            margin-bottom: 24px
+        }
+
+        .q-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            padding: 28px 30px;
+            margin-bottom: 20px;
+            transition: border-color 0.3s
+        }
+
+        .q-card.correct {
+            border-color: var(--emerald) !important
+        }
+
+        .q-card.wrong {
+            border-color: var(--rose) !important
+        }
+
+        .q-num {
+            font-size: 0.75rem;
+            font-weight: 700;
+            color: var(--yellow);
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            margin-bottom: 10px
+        }
+
+        .q-text {
+            font-size: 0.95rem;
+            font-weight: 600;
+            color: var(--text);
+            margin-bottom: 16px;
+            line-height: 1.6
+        }
+
+        .q-options label {
+            display: flex;
+            align-items: flex-start;
+            gap: 12px;
+            padding: 10px 14px;
+            margin-bottom: 8px;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: background 0.2s;
+            font-size: 0.9rem;
+            color: var(--text2)
+        }
+
+        .q-options label:hover {
+            background: rgba(234, 179, 8, 0.06)
+        }
+
+        .q-options input[type="radio"] {
+            margin-top: 3px;
+            accent-color: var(--yellow)
+        }
+
+        .q-feedback {
+            margin-top: 14px;
+            padding: 14px 18px;
+            border-radius: 10px;
+            font-size: 0.88rem;
+            display: none;
+            line-height: 1.6
+        }
+
+        .q-feedback.show {
+            display: block
+        }
+
+        .q-feedback.correct-fb {
+            background: rgba(16, 185, 129, 0.1);
+            border: 1px solid rgba(16, 185, 129, 0.25);
+            color: var(--emerald)
+        }
+
+        .q-feedback.wrong-fb {
+            background: rgba(244, 63, 94, 0.1);
+            border: 1px solid rgba(244, 63, 94, 0.25);
+            color: var(--rose)
+        }
+
+        .tf-options {
+            display: flex;
+            gap: 12px;
+            margin-bottom: 8px
+        }
+
+        .tf-options label {
+            flex: 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            padding: 12px;
+            border-radius: 10px;
+            cursor: pointer;
+            border: 1px solid var(--border);
+            transition: all 0.2s;
+            font-size: 0.9rem;
+            font-weight: 600
+        }
+
+        .tf-options label:hover {
+            border-color: var(--border-h)
+        }
+
+        .tf-options input[type="radio"] {
+            accent-color: var(--yellow)
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 14px 32px;
+            border: none;
+            border-radius: 12px;
+            font-family: inherit;
+            font-size: 0.9rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s
+        }
+
+        .btn-primary {
+            background: var(--grad);
+            color: #000
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 24px rgba(234, 179, 8, 0.3)
+        }
+
+        .btn-secondary {
+            background: rgba(148, 163, 184, 0.1);
+            color: var(--text2);
+            border: 1px solid var(--border)
+        }
+
+        .results-box {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            padding: 32px;
+            margin-top: 24px;
+            display: none
+        }
+
+        .results-box.show {
+            display: block
+        }
+
+        .score-display {
+            text-align: center;
+            margin-bottom: 24px
+        }
+
+        .score-display .score-num {
+            font-size: 3rem;
+            font-weight: 900
+        }
+
+        .score-display .score-num.good {
+            color: var(--emerald)
+        }
+
+        .score-display .score-num.ok {
+            color: var(--amber)
+        }
+
+        .score-display .score-num.bad {
+            color: var(--rose)
+        }
+
+        .score-display .score-label {
+            color: var(--text2);
+            font-size: 0.9rem
+        }
+
+        .bottom-nav {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 48px;
+            padding-top: 32px;
+            border-top: 1px solid var(--border)
+        }
+
+        .bottom-nav a {
+            color: var(--text2);
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 0.9rem;
+            transition: color 0.3s
+        }
+
+        .bottom-nav a:hover {
+            color: var(--yellow)
+        }
+
+        @media(max-width:768px) {
+            .wrapper {
+                padding: 24px 16px 60px
+            }
+
+            .section {
+                padding: 24px 20px
+            }
+        }
     </style>
 </head>
+
 <body>
-<div class="bg-orbs"><span></span><span></span></div>
-<div class="wrapper">
+    <div class="bg-orbs"><span></span><span></span></div>
+    <div class="wrapper">
 
-<nav class="topnav">
-    <a href="index.html">🏠 Home</a><span class="sep">/</span>
-    <a href="ch05.html">← Ch 5</a><span class="sep">/</span>
-    <a href="ch06.html" style="color:var(--yellow);">Chapter 6</a><span class="sep">/</span>
-    <a href="uas-simulation.html">Simulasi UAS →</a>
-    <span class="watermark" style="margin-left:auto; font-size:0.75rem; color:var(--yellow); font-weight:600; letter-spacing:0.5px; background:rgba(234,179,8,0.08); padding:4px 10px; border-radius:8px; border:1px solid rgba(234,179,8,0.2);">✨ Made by Chill House</span>
-</nav>
+        <nav class="topnav">
+            <a href="index.html">🏠 Home</a><span class="sep">/</span>
+            <a href="ch05.html">← Ch 5</a><span class="sep">/</span>
+            <a href="ch06.html" style="color:var(--yellow);">Chapter 6</a><span class="sep">/</span>
+            <a href="uas-simulation.html">Simulasi UAS →</a>
+            <span class="watermark"
+                style="margin-left:auto; font-size:0.75rem; color:var(--yellow); font-weight:600; letter-spacing:0.5px; background:rgba(234,179,8,0.08); padding:4px 10px; border-radius:8px; border:1px solid rgba(234,179,8,0.2);">✨
+                Made by Chill House</span>
+        </nav>
 
-<div class="ch-header">
-    <div class="ch-badge">Chapter 06</div>
-    <h1>Inventories</h1>
-    <p>Chapter ini membahas secara mendalam tentang Inventory (persediaan): bagaimana mengklasifikasikan, menentukan kuantitas, menghitung biaya dengan metode FIFO dan Average-Cost, serta efek kesalahan inventory terhadap laporan keuangan.</p>
-</div>
-
-<div class="toc">
-    <h3>📑 Daftar Isi</h3>
-    <ol>
-        <li><a href="#s1">Klasifikasi Inventory</a></li>
-        <li><a href="#s2">Menentukan Kuantitas Inventory</a></li>
-        <li><a href="#s3">Kepemilikan Barang: FOB & Consignment</a></li>
-        <li><a href="#s4">Metode Biaya Inventory (Cost Flow Assumptions)</a></li>
-        <li><a href="#s5">Specific Identification</a></li>
-        <li><a href="#s6">FIFO (First-In, First-Out)</a></li>
-        <li><a href="#s7">Average-Cost Method</a></li>
-        <li><a href="#s8">Perbandingan Metode FIFO vs Average-Cost</a></li>
-        <li><a href="#s9">Lower-of-Cost-or-Net Realizable Value (LCNRV)</a></li>
-        <li><a href="#s10">Inventory Errors</a></li>
-        <li><a href="#s11">Inventory Turnover & Days in Inventory</a></li>
-        <li><a href="#s12">Poin Penting & Tips Menghafal</a></li>
-        <li><a href="#quiz">Latihan Soal Interaktif</a></li>
-    </ol>
-</div>
-
-<!-- S1 -->
-<div class="section" id="s1">
-    <h2><span class="icon">📦</span> 1. Klasifikasi Inventory</h2>
-    <p>Jenis Inventory tergantung pada tipe perusahaan:</p>
-
-    <div class="table-wrap">
-        <table>
-            <tr><th>Tipe Perusahaan</th><th>Klasifikasi Inventory</th><th>Penjelasan</th></tr>
-            <tr><td><strong>Merchandising Company</strong><br>(Perusahaan Dagang)</td><td><strong>Merchandise Inventory</strong><br>(satu jenis saja)</td><td>Barang yang dibeli untuk dijual kembali tanpa diubah bentuknya.</td></tr>
-            <tr><td rowspan="3"><strong>Manufacturing Company</strong><br>(Perusahaan Manufaktur)</td><td><strong>Raw Materials</strong></td><td>Bahan baku yang belum diproses</td></tr>
-            <tr><td><strong>Work in Process (WIP)</strong></td><td>Barang setengah jadi (masih dalam proses produksi)</td></tr>
-            <tr><td><strong>Finished Goods</strong></td><td>Barang jadi siap dijual</td></tr>
-        </table>
-    </div>
-
-    <div class="highlight yellow">
-        <h4>📌 Catatan Penting</h4>
-        <p>Apapun klasifikasinya, <strong>semua inventory dilaporkan sebagai Current Asset</strong> di Statement of Financial Position.</p>
-    </div>
-</div>
-
-<!-- S2 -->
-<div class="section" id="s2">
-    <h2><span class="icon">📋</span> 2. Menentukan Kuantitas Inventory</h2>
-    <p>Perusahaan harus melakukan <strong>Physical Inventory</strong> (penghitungan fisik) — yaitu menghitung, menimbang, atau mengukur setiap jenis barang yang ada di gudang.</p>
-
-    <h3>Kapan Physical Inventory Dilakukan?</h3>
-    <ul>
-        <li><strong>Perpetual System</strong>: Physical inventory dilakukan untuk <strong>memverifikasi</strong> keakuratan catatan dan mendeteksi kehilangan (pencurian, kerusakan, dll)</li>
-        <li><strong>Periodic System</strong>: Physical inventory dilakukan untuk <strong>menentukan</strong> jumlah inventory yang ada dan menghitung COGS</li>
-    </ul>
-    <p>Biasanya dilakukan saat <strong>bisnis tutup atau sepi</strong> dan di <strong>akhir periode akuntansi</strong>.</p>
-</div>
-
-<!-- S3 -->
-<div class="section" id="s3">
-    <h2><span class="icon">🚚</span> 3. Kepemilikan Barang: FOB & Consignment</h2>
-
-    <h3>Goods in Transit (Barang dalam Perjalanan)</h3>
-    <p>Barang yang sedang dikirim harus dimasukkan ke inventory perusahaan yang memiliki <strong>legal title</strong> (hak kepemilikan). Ini ditentukan oleh <strong>FOB Terms</strong>:</p>
-
-    <div class="table-wrap">
-        <table>
-            <tr><th>Syarat</th><th>Kepemilikan berpindah di</th><th>Masuk inventory siapa?</th></tr>
-            <tr><td><strong>FOB Shipping Point</strong></td><td>Gudang penjual (saat dikirim)</td><td><strong>PEMBELI</strong> (meskipun barang masih di jalan)</td></tr>
-            <tr><td><strong>FOB Destination</strong></td><td>Gudang pembeli (saat diterima)</td><td><strong>PENJUAL</strong> (sampai barang tiba di tujuan)</td></tr>
-        </table>
-    </div>
-
-    <div class="highlight rose">
-        <h4>⚠️ Ini sering dijadikan soal ujian!</h4>
-        <p>Jika ada barang dalam perjalanan saat physical inventory count, kamu harus tentukan: apakah barang itu sudah milik pembeli atau masih milik penjual? Lihat FOB Terms-nya!</p>
-    </div>
-
-    <h3>Consigned Goods (Barang Konsinyasi)</h3>
-    <p><strong>Consignment</strong> = perusahaan menitipkan barangnya ke pihak lain untuk dijualkan, <strong>tanpa memindahkan kepemilikan</strong>.</p>
-    <ul>
-        <li><strong>Consignor</strong> (pemilik barang) → barang tetap masuk inventory-nya</li>
-        <li><strong>Consignee</strong> (yang menjualkan) → barang TIDAK masuk inventory-nya</li>
-    </ul>
-
-    <div class="example">
-        <h3>Contoh Soal Menentukan Inventory</h3>
-        <p>Deng Yaping Company menghitung inventory = ¥200,000. Informasi tambahan:</p>
-        <ol>
-            <li>Termasuk barang konsinyasi milik Falls Co. senilai ¥15,000 → <strong>harus dikurangi</strong> (bukan milik Deng)</li>
-            <li>Barang dibeli ¥10,000 sedang dalam perjalanan, FOB Shipping Point → <strong>harus ditambah</strong> (sudah milik Deng)</li>
-            <li>Barang dijual ¥12,000 dalam perjalanan, FOB Shipping Point → <strong>sudah benar tidak termasuk</strong> (sudah milik pembeli)</li>
-        </ol>
-        <p><strong>Inventory yang benar = ¥200,000 − ¥15,000 + ¥10,000 = ¥195,000</strong></p>
-    </div>
-</div>
-
-<!-- S4 -->
-<div class="section" id="s4">
-    <h2><span class="icon">💲</span> 4. Metode Biaya Inventory (Cost Flow Assumptions)</h2>
-    <p>Inventory dicatat pada <strong>cost</strong> (biaya perolehan). Cost mencakup semua pengeluaran yang diperlukan untuk mendapatkan barang dan membuatnya siap jual.</p>
-    <p>Masalahnya: jika kamu membeli barang yang sama pada tanggal berbeda dengan harga berbeda, mana yang dianggap "terjual" duluan? Ada 3 metode:</p>
-
-    <div class="table-wrap">
-        <table>
-            <tr><th>Metode</th><th>Penjelasan Singkat</th></tr>
-            <tr><td><strong>Specific Identification</strong></td><td>Melacak biaya SETIAP unit secara individual</td></tr>
-            <tr><td><strong>FIFO (First-In, First-Out)</strong></td><td>Yang DIBELI pertama dianggap DIJUAL pertama</td></tr>
-            <tr><td><strong>Average-Cost</strong></td><td>Menggunakan biaya RATA-RATA tertimbang</td></tr>
-        </table>
-    </div>
-
-    <div class="highlight blue">
-        <h4>💡 Penting!</h4>
-        <p><strong>Cost flow assumption TIDAK harus sama dengan physical flow</strong> (aliran fisik barang). Misalnya, meskipun secara fisik barang baru yang diambil, secara akuntansi bisa dianggap barang lama yang terjual (FIFO).</p>
-    </div>
-</div>
-
-<!-- S5 -->
-<div class="section" id="s5">
-    <h2><span class="icon">🏷️</span> 5. Specific Identification</h2>
-    <p>Setiap unit barang dilacak secara <strong>individual</strong> — kamu tahu persis unit mana yang terjual dan berapa harganya.</p>
-    <ul>
-        <li><strong>Cocok untuk:</strong> Barang bernilai tinggi dan unik (mobil, perhiasan, barang antik)</li>
-        <li><strong>Tidak cocok untuk:</strong> Barang murah dan banyak (karena tidak praktis melacak setiap unit)</li>
-    </ul>
-
-    <div class="example">
-        <h3>Contoh</h3>
-        <p>Crivitz TV membeli 3 TV identik: Feb (€700), Apr (€750), Jun (€800). Menjual 2 TV yang dibeli Feb dan Jun.</p>
-        <p><strong>COGS = €700 + €800 = €1,500</strong></p>
-        <p><strong>Ending Inventory = €750</strong> (yang dibeli April masih ada)</p>
-    </div>
-</div>
-
-<!-- S6 -->
-<div class="section" id="s6">
-    <h2><span class="icon">1️⃣</span> 6. FIFO (First-In, First-Out)</h2>
-    <p><strong>FIFO</strong> mengasumsikan barang yang <strong>dibeli PERTAMA</strong> dianggap <strong>dijual PERTAMA</strong>. Artinya, COGS dihitung dari harga barang yang paling lama, dan Ending Inventory terdiri dari barang yang paling baru.</p>
-
-    <div class="example">
-        <h3>Contoh Perhitungan FIFO (Periodic)</h3>
-        <p>Data Lin Electronics — Astro Condensers:</p>
-        <div class="table-wrap">
-            <table>
-                <tr><th>Tanggal</th><th>Keterangan</th><th>Units</th><th>Unit Cost</th><th>Total Cost</th></tr>
-                <tr><td>Jan 1</td><td>Beginning Inventory</td><td>100</td><td>€10</td><td>€1,000</td></tr>
-                <tr><td>Apr 15</td><td>Purchase</td><td>200</td><td>€11</td><td>€2,200</td></tr>
-                <tr><td>Aug 24</td><td>Purchase</td><td>300</td><td>€12</td><td>€3,600</td></tr>
-                <tr><td>Nov 27</td><td>Purchase</td><td>400</td><td>€13</td><td>€5,200</td></tr>
-                <tr style="font-weight:700;"><td></td><td>Total Goods Available</td><td>1,000</td><td></td><td>€12,000</td></tr>
-            </table>
+        <div class="ch-header">
+            <div class="ch-badge">Chapter 06</div>
+            <h1>Inventories</h1>
+            <p>Chapter ini membahas secara mendalam tentang Inventory (persediaan): bagaimana mengklasifikasikan,
+                menentukan kuantitas, menghitung biaya dengan metode FIFO dan Average-Cost, serta efek kesalahan
+                inventory terhadap laporan keuangan.</p>
         </div>
-        <p>Ending Inventory = <strong>450 units</strong>. Jadi yang terjual = 1,000 − 450 = <strong>550 units</strong>.</p>
 
-        <h4>FIFO — COGS (550 unit terjual, ambil dari yang PALING LAMA):</h4>
-        <ul>
-            <li>100 units × €10 = €1,000 (dari Jan 1)</li>
-            <li>200 units × €11 = €2,200 (dari Apr 15)</li>
-            <li>250 units × €12 = €3,000 (dari Aug 24, sebagian)</li>
-            <li><strong>Total COGS = €6,200</strong></li>
-        </ul>
-
-        <h4>FIFO — Ending Inventory (450 unit sisa, dari yang PALING BARU):</h4>
-        <ul>
-            <li>400 units × €13 = €5,200 (dari Nov 27)</li>
-            <li>50 units × €12 = €600 (sisa dari Aug 24)</li>
-            <li><strong>Total Ending Inventory = €5,800</strong></li>
-        </ul>
-        <p>✅ Verifikasi: COGS + EI = €6,200 + €5,800 = €12,000 = Cost of Goods Available ✓</p>
-    </div>
-
-    <div class="highlight emerald">
-        <h4>🔑 Karakteristik FIFO</h4>
-        <ul>
-            <li><strong>Ending Inventory</strong> terdiri dari harga TERBARU → mendekati <strong>current cost</strong></li>
-            <li>Saat harga naik (inflasi): FIFO menghasilkan <strong>COGS lebih rendah</strong> dan <strong>Net Income lebih tinggi</strong></li>
-            <li>FIFO memberikan nilai Ending Inventory yang <strong>paling realistis</strong> di neraca</li>
-        </ul>
-    </div>
-</div>
-
-<!-- S7 -->
-<div class="section" id="s7">
-    <h2><span class="icon">📊</span> 7. Average-Cost Method</h2>
-    <p><strong>Average-Cost</strong> (juga disebut Weighted-Average) menghitung <strong>biaya rata-rata tertimbang per unit</strong>, lalu menggunakan rata-rata itu untuk COGS dan Ending Inventory.</p>
-
-    <div class="equation">
-        <div class="formula">Weighted-Average Unit Cost = Cost of Goods Available ÷ Total Units Available</div>
-    </div>
-
-    <div class="example">
-        <h3>Contoh Perhitungan Average-Cost (Periodic)</h3>
-        <p>Menggunakan data yang sama (Lin Electronics):</p>
-        <p><strong>Weighted-Average Unit Cost = €12,000 ÷ 1,000 = €12.00 per unit</strong></p>
-
-        <h4>Ending Inventory:</h4>
-        <p>450 units × €12.00 = <strong>€5,400</strong></p>
-
-        <h4>COGS:</h4>
-        <p>550 units × €12.00 = <strong>€6,600</strong></p>
-        <p>✅ Verifikasi: €5,400 + €6,600 = €12,000 ✓</p>
-    </div>
-</div>
-
-<!-- S8 -->
-<div class="section" id="s8">
-    <h2><span class="icon">⚖️</span> 8. Perbandingan FIFO vs Average-Cost</h2>
-
-    <div class="table-wrap">
-        <table>
-            <tr><th>Aspek</th><th>FIFO</th><th>Average-Cost</th></tr>
-            <tr><td>COGS (saat harga naik)</td><td style="color:var(--emerald);">Lebih <strong>RENDAH</strong></td><td>Lebih TINGGI</td></tr>
-            <tr><td>Net Income (saat harga naik)</td><td style="color:var(--emerald);">Lebih <strong>TINGGI</strong></td><td>Lebih RENDAH</td></tr>
-            <tr><td>Ending Inventory</td><td style="color:var(--emerald);">Lebih <strong>TINGGI</strong> (harga terbaru)</td><td>Lebih RENDAH</td></tr>
-            <tr><td>Pajak (saat harga naik)</td><td style="color:var(--rose);">Lebih <strong>TINGGI</strong> (bayar pajak lebih besar)</td><td>Lebih RENDAH</td></tr>
-            <tr><td>Nilai Balance Sheet</td><td style="color:var(--emerald);">Lebih <strong>realistis</strong></td><td>Campuran harga lama-baru</td></tr>
-        </table>
-    </div>
-
-    <div class="highlight amber">
-        <h4>📌 Saat Harga NAIK (Inflasi):</h4>
-        <p><strong>FIFO → COGS rendah → Net Income tinggi → Pajak tinggi</strong><br>
-        <strong>Average → COGS sedang → Net Income sedang → Pajak sedang</strong></p>
-        <p>Kedua metode diizinkan oleh IFRS. Konsistensi penggunaan metode lebih penting.</p>
-    </div>
-</div>
-
-<!-- S9 -->
-<div class="section" id="s9">
-    <h2><span class="icon">📉</span> 9. Lower-of-Cost-or-Net Realizable Value (LCNRV)</h2>
-    <p>Jika harga pasar inventory <strong>turun di bawah cost</strong>, perusahaan harus menurunkan nilai inventory ke <strong>Net Realizable Value (NRV)</strong>. Ini disebut <strong>"write down"</strong>.</p>
-
-    <div class="equation">
-        <div class="formula">NRV = Estimated Selling Price − Estimated Costs to Complete & Sell</div>
-        <div class="sub">Inventory dinilai pada mana yang LEBIH RENDAH: Cost atau NRV</div>
-    </div>
-
-    <div class="example">
-        <h3>Contoh LCNRV</h3>
-        <div class="table-wrap">
-            <table>
-                <tr><th>Produk</th><th>Cost</th><th>NRV</th><th>LCNRV</th></tr>
-                <tr><td>TV</td><td>€60,000</td><td>€55,000</td><td><strong>€55,000</strong> (NRV lebih rendah)</td></tr>
-                <tr><td>Komputer</td><td>€80,000</td><td>€90,000</td><td><strong>€80,000</strong> (Cost lebih rendah)</td></tr>
-                <tr><td>Kulkas</td><td>€120,000</td><td>€110,000</td><td><strong>€110,000</strong> (NRV lebih rendah)</td></tr>
-                <tr style="font-weight:700;"><td>Total</td><td>€260,000</td><td>€255,000</td><td><strong>€245,000</strong></td></tr>
-            </table>
+        <div class="toc">
+            <h3>📑 Daftar Isi</h3>
+            <ol>
+                <li><a href="#s1">Klasifikasi Inventory</a></li>
+                <li><a href="#s2">Menentukan Kuantitas Inventory</a></li>
+                <li><a href="#s3">Kepemilikan Barang: FOB & Consignment</a></li>
+                <li><a href="#s4">Metode Biaya Inventory (Cost Flow Assumptions)</a></li>
+                <li><a href="#s5">Specific Identification</a></li>
+                <li><a href="#s6">FIFO (First-In, First-Out)</a></li>
+                <li><a href="#s7">Average-Cost Method</a></li>
+                <li><a href="#s8">Perbandingan Metode FIFO vs Average-Cost</a></li>
+                <li><a href="#s9">Lower-of-Cost-or-Net Realizable Value (LCNRV)</a></li>
+                <li><a href="#s10">Inventory Errors</a></li>
+                <li><a href="#s11">Inventory Turnover & Days in Inventory</a></li>
+                <li><a href="#s12">Poin Penting & Tips Menghafal</a></li>
+                <li><a href="#quiz">Latihan Soal Interaktif</a></li>
+            </ol>
         </div>
-        <p>Inventory dilaporkan di neraca sebesar <strong>€245,000</strong> (bukan cost €260,000).</p>
-    </div>
 
-    <div class="highlight rose">
-        <h4>⚠️ Prinsip Konservatisme</h4>
-        <p>LCNRV menerapkan prinsip <strong>conservatism</strong> — lebih baik melaporkan nilai yang lebih rendah daripada melebih-lebihkan aset. Kerugian diakui segera, tapi keuntungan belum diakui sampai terealisasi.</p>
-    </div>
-</div>
+        <!-- S1 -->
+        <div class="section" id="s1">
+            <h2><span class="icon">📦</span> 1. Klasifikasi Inventory</h2>
+            <p>Jenis Inventory tergantung pada tipe perusahaan:</p>
 
-<!-- S10 -->
-<div class="section" id="s10">
-    <h2><span class="icon">⚠️</span> 10. Inventory Errors (Kesalahan Inventory)</h2>
-    <p>Kesalahan dalam menghitung inventory <strong>memengaruhi COGS dan Net Income selama DUA PERIODE</strong> dan saling mengimbangi (offset) di periode berikutnya.</p>
+            <div class="table-wrap">
+                <table>
+                    <tr>
+                        <th>Tipe Perusahaan</th>
+                        <th>Klasifikasi Inventory</th>
+                        <th>Penjelasan</th>
+                    </tr>
+                    <tr>
+                        <td><strong>Merchandising Company</strong><br>(Perusahaan Dagang)</td>
+                        <td><strong>Merchandise Inventory</strong><br>(satu jenis saja)</td>
+                        <td>Barang yang dibeli untuk dijual kembali tanpa diubah bentuknya.</td>
+                    </tr>
+                    <tr>
+                        <td rowspan="3"><strong>Manufacturing Company</strong><br>(Perusahaan Manufaktur)</td>
+                        <td><strong>Raw Materials</strong></td>
+                        <td>Bahan baku yang belum diproses</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Work in Process (WIP)</strong></td>
+                        <td>Barang setengah jadi (masih dalam proses produksi)</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Finished Goods</strong></td>
+                        <td>Barang jadi siap dijual</td>
+                    </tr>
+                </table>
+            </div>
 
-    <h3>Efek pada Income Statement</h3>
-    <div class="equation">
-        <div class="formula">Beginning Inventory + Purchases − Ending Inventory = COGS</div>
-    </div>
-
-    <div class="table-wrap">
-        <table>
-            <tr><th>Jika Ending Inventory...</th><th>COGS akan...</th><th>Net Income akan...</th></tr>
-            <tr><td style="color:var(--emerald);font-weight:700;">OVERSTATED (terlalu tinggi)</td><td style="color:var(--cyan);">UNDERSTATED</td><td style="color:var(--emerald);">OVERSTATED</td></tr>
-            <tr><td style="color:var(--rose);font-weight:700;">UNDERSTATED (terlalu rendah)</td><td style="color:var(--rose);">OVERSTATED</td><td style="color:var(--rose);">UNDERSTATED</td></tr>
-        </table>
-    </div>
-
-    <div class="highlight blue">
-        <h4>💡 Cara Mudah Mengingat</h4>
-        <p>Ending Inventory dan COGS bergerak <strong>BERLAWANAN ARAH</strong>. Ending Inventory dan Net Income bergerak <strong>SEARAH</strong>.</p>
-        <ul>
-            <li>EI naik → COGS turun → NI naik</li>
-            <li>EI turun → COGS naik → NI turun</li>
-        </ul>
-    </div>
-
-    <h3>Efek pada Statement of Financial Position</h3>
-    <div class="table-wrap">
-        <table>
-            <tr><th>Jika Ending Inventory...</th><th>Assets...</th><th>Equity...</th><th>Liabilities...</th></tr>
-            <tr><td>OVERSTATED</td><td>OVERSTATED</td><td>OVERSTATED</td><td>Tidak terpengaruh</td></tr>
-            <tr><td>UNDERSTATED</td><td>UNDERSTATED</td><td>UNDERSTATED</td><td>Tidak terpengaruh</td></tr>
-        </table>
-    </div>
-
-    <div class="highlight amber">
-        <h4>📌 Self-Correcting</h4>
-        <p>Kesalahan Ending Inventory akan <strong>otomatis terkoreksi</strong> di periode berikutnya karena Ending Inventory tahun ini menjadi Beginning Inventory tahun depan. Efeknya <strong>berbalik</strong>. Jadi total Net Income untuk 2 tahun tetap benar.</p>
-    </div>
-</div>
-
-<!-- S11 -->
-<div class="section" id="s11">
-    <h2><span class="icon">📈</span> 11. Inventory Turnover & Days in Inventory</h2>
-    <p>Dua rasio ini mengukur seberapa efisien perusahaan mengelola inventory:</p>
-
-    <div class="equation">
-        <div class="formula">Inventory Turnover = COGS ÷ Average Inventory</div>
-        <div class="sub">Average Inventory = (Beginning Inventory + Ending Inventory) ÷ 2</div>
-    </div>
-    <p>Semakin <strong>tinggi</strong> inventory turnover, semakin cepat barang terjual = <strong>semakin bagus</strong>.</p>
-
-    <div class="equation">
-        <div class="formula">Days in Inventory = 365 ÷ Inventory Turnover</div>
-        <div class="sub">Menunjukkan rata-rata berapa HARI barang tersimpan sebelum terjual</div>
-    </div>
-    <p>Semakin <strong>rendah</strong> days in inventory = <strong>semakin bagus</strong> (barang cepat laku).</p>
-
-    <div class="example">
-        <h3>Contoh Perhitungan</h3>
-        <p>Esprit Holdings: Beginning Inventory = HK$3,209M, Ending Inventory = HK$3,254M, COGS = HK$12,071M</p>
-        <p><strong>Average Inventory</strong> = (3,209 + 3,254) ÷ 2 = <strong>HK$3,231.5M</strong></p>
-        <p><strong>Inventory Turnover</strong> = 12,071 ÷ 3,231.5 = <strong>3.7 kali</strong></p>
-        <p><strong>Days in Inventory</strong> = 365 ÷ 3.7 = <strong>≈99 hari</strong></p>
-        <p><em>Artinya: rata-rata butuh 99 hari untuk menjual inventorynya.</em></p>
-    </div>
-</div>
-
-<!-- POIN PENTING & TIPS -->
-<div class="section" id="s12">
-    <div class="key-points">
-        <h3>🔑 POIN-POIN PENTING CHAPTER 6</h3>
-        <ol>
-            <li><strong>Merchandising</strong> punya 1 jenis inventory; <strong>Manufacturing</strong> punya 3 (Raw Materials, WIP, Finished Goods)</li>
-            <li>Semua inventory = <strong>Current Asset</strong></li>
-            <li><strong>FOB Shipping Point</strong>: barang milik pembeli saat dikirim; <strong>FOB Destination</strong>: barang milik penjual sampai diterima</li>
-            <li><strong>Consigned goods</strong> masuk inventory <strong>consignor</strong> (pemilik), BUKAN consignee</li>
-            <li><strong>FIFO</strong>: yang dibeli pertama dijual pertama → Ending Inventory = harga terbaru</li>
-            <li><strong>Average-Cost</strong>: gunakan harga rata-rata tertimbang</li>
-            <li>Saat harga naik: <strong>FIFO → COGS rendah → Net Income tinggi</strong></li>
-            <li><strong>LCNRV</strong>: inventory dinilai pada yang lebih rendah antara Cost dan NRV</li>
-            <li>EI overstated → COGS understated → NI overstated (dan sebaliknya)</li>
-            <li>Kesalahan inventory bersifat <strong>self-correcting</strong> dalam 2 periode</li>
-            <li><strong>Inventory Turnover = COGS ÷ Average Inventory</strong></li>
-            <li><strong>Days in Inventory = 365 ÷ Inventory Turnover</strong></li>
-        </ol>
-    </div>
-
-    <div class="memory-tips">
-        <h3>🧠 TIPS MENGHAFAL</h3>
-        <ol>
-            <li><strong>"FIFO = Fresh on the shelf"</strong> → Ending inventory FIFO terdiri dari barang paling baru (harga terbaru), jadi nilainya paling realistis di Balance Sheet.</li>
-            <li><strong>"EI dan NI = teman (searah), EI dan COGS = musuh (berlawanan)"</strong> → Kalau EI naik, NI ikut naik tapi COGS turun.</li>
-            <li><strong>"LCNRV = pilih yang lebih murah"</strong> → Antara Cost dan NRV, pilih yang LEBIH RENDAH. Ini prinsip konservatisme.</li>
-            <li><strong>"FOB SP = Sudah Punya (pembeli)"</strong> → FOB Shipping Point = pembeli sudah punya barang saat dikirim.</li>
-            <li><strong>"Konsinyasi = titip jual, bukan punya"</strong> → Consignee cuma nitip, inventorynya tetap milik consignor.</li>
-            <li><strong>"Self-correcting = salah tahun ini, bener tahun depan"</strong> → Ending inventory jadi beginning inventory, efeknya berbalik.</li>
-            <li><strong>"Turnover tinggi = bagus"</strong> → Barang cepat terjual. Days in Inventory rendah = bagus.</li>
-        </ol>
-    </div>
-</div>
-
-<!-- QUIZ -->
-<div class="quiz-section" id="quiz">
-    <h2>🎯 Latihan Soal Interaktif — Chapter 6</h2>
-    <p class="subtitle">Kerjakan semua soal, lalu klik "Lihat Hasil".</p>
-    <form id="quizForm">
-        <div class="q-card" id="q1"><div class="q-num">Soal 1 — PG</div><div class="q-text">Perusahaan manufaktur memiliki berapa klasifikasi inventory?</div><div class="q-options"><label><input type="radio" name="q1" value="a">1</label><label><input type="radio" name="q1" value="b">2</label><label><input type="radio" name="q1" value="c">3</label><label><input type="radio" name="q1" value="d">4</label></div><div class="q-feedback" id="fb1"></div></div>
-
-        <div class="q-card" id="q2"><div class="q-num">Soal 2 — PG</div><div class="q-text">Barang dalam perjalanan dengan syarat FOB Shipping Point masuk inventory...</div><div class="q-options"><label><input type="radio" name="q2" value="a">Penjual</label><label><input type="radio" name="q2" value="b">Pembeli</label><label><input type="radio" name="q2" value="c">Perusahaan pengiriman</label><label><input type="radio" name="q2" value="d">Tidak dicatat</label></div><div class="q-feedback" id="fb2"></div></div>
-
-        <div class="q-card" id="q3"><div class="q-num">Soal 3 — PG</div><div class="q-text">Metode FIFO mengasumsikan bahwa...</div><div class="q-options"><label><input type="radio" name="q3" value="a">Barang yang dibeli terakhir dijual pertama</label><label><input type="radio" name="q3" value="b">Barang yang dibeli pertama dijual pertama</label><label><input type="radio" name="q3" value="c">Semua barang dijual bersamaan</label><label><input type="radio" name="q3" value="d">Barang dijual secara acak</label></div><div class="q-feedback" id="fb3"></div></div>
-
-        <div class="q-card" id="q4"><div class="q-num">Soal 4 — PG</div><div class="q-text">Data: Goods Available = 1,000 units, cost €12,000. Ending Inventory = 450 units. Berapa Average-Cost per unit?</div><div class="q-options"><label><input type="radio" name="q4" value="a">€10</label><label><input type="radio" name="q4" value="b">€12</label><label><input type="radio" name="q4" value="c">€13</label><label><input type="radio" name="q4" value="d">€11</label></div><div class="q-feedback" id="fb4"></div></div>
-
-        <div class="q-card" id="q5"><div class="q-num">Soal 5 — PG</div><div class="q-text">Saat harga naik (inflasi), metode mana yang menghasilkan Net Income TERTINGGI?</div><div class="q-options"><label><input type="radio" name="q5" value="a">Average-Cost</label><label><input type="radio" name="q5" value="b">FIFO</label><label><input type="radio" name="q5" value="c">Specific Identification</label><label><input type="radio" name="q5" value="d">Periodic</label></div><div class="q-feedback" id="fb5"></div></div>
-
-        <div class="q-card" id="q6"><div class="q-num">Soal 6 — PG</div><div class="q-text">LCNRV berarti inventory dinilai pada...</div><div class="q-options"><label><input type="radio" name="q6" value="a">Selalu pada Cost</label><label><input type="radio" name="q6" value="b">Selalu pada NRV</label><label><input type="radio" name="q6" value="c">Yang lebih RENDAH antara Cost dan NRV</label><label><input type="radio" name="q6" value="d">Yang lebih TINGGI antara Cost dan NRV</label></div><div class="q-feedback" id="fb6"></div></div>
-
-        <div class="q-card" id="q7"><div class="q-num">Soal 7 — PG</div><div class="q-text">Jika Ending Inventory UNDERSTATED, maka COGS akan...</div><div class="q-options"><label><input type="radio" name="q7" value="a">Understated</label><label><input type="radio" name="q7" value="b">Overstated</label><label><input type="radio" name="q7" value="c">Tidak terpengaruh</label><label><input type="radio" name="q7" value="d">Menjadi nol</label></div><div class="q-feedback" id="fb7"></div></div>
-
-        <div class="q-card" id="q8"><div class="q-num">Soal 8 — PG</div><div class="q-text">Inventory Turnover dihitung dengan rumus...</div><div class="q-options"><label><input type="radio" name="q8" value="a">Net Sales ÷ Average Inventory</label><label><input type="radio" name="q8" value="b">COGS ÷ Average Inventory</label><label><input type="radio" name="q8" value="c">Average Inventory ÷ COGS</label><label><input type="radio" name="q8" value="d">365 ÷ COGS</label></div><div class="q-feedback" id="fb8"></div></div>
-
-        <div class="q-card" id="q9"><div class="q-num">Soal 9 — PG</div><div class="q-text">Consigned goods masuk inventory pihak mana?</div><div class="q-options"><label><input type="radio" name="q9" value="a">Consignee (yang menjualkan)</label><label><input type="radio" name="q9" value="b">Consignor (pemilik barang)</label><label><input type="radio" name="q9" value="c">Kedua pihak</label><label><input type="radio" name="q9" value="d">Tidak masuk inventory siapapun</label></div><div class="q-feedback" id="fb9"></div></div>
-
-        <div class="q-card" id="q10"><div class="q-num">Soal 10 — PG</div><div class="q-text">Kesalahan Ending Inventory bersifat self-correcting artinya...</div><div class="q-options"><label><input type="radio" name="q10" value="a">Kesalahan tidak perlu diperbaiki</label><label><input type="radio" name="q10" value="b">Efeknya berbalik di periode berikutnya, total 2 tahun tetap benar</label><label><input type="radio" name="q10" value="c">Kesalahan otomatis hilang dalam 1 hari</label><label><input type="radio" name="q10" value="d">Trial Balance akan mendeteksi kesalahannya</label></div><div class="q-feedback" id="fb10"></div></div>
-
-        <!-- TF -->
-        <div class="q-card" id="q11"><div class="q-num">Soal 11 — Benar / Salah</div><div class="q-text">"Cost flow assumption harus sama dengan physical flow barang."</div><div class="tf-options"><label><input type="radio" name="q11" value="b">Benar</label><label><input type="radio" name="q11" value="s">Salah</label></div><div class="q-feedback" id="fb11"></div></div>
-
-        <div class="q-card" id="q12"><div class="q-num">Soal 12 — Benar / Salah</div><div class="q-text">"FIFO menghasilkan Ending Inventory yang paling mendekati current cost."</div><div class="tf-options"><label><input type="radio" name="q12" value="b">Benar</label><label><input type="radio" name="q12" value="s">Salah</label></div><div class="q-feedback" id="fb12"></div></div>
-
-        <div class="q-card" id="q13"><div class="q-num">Soal 13 — Benar / Salah</div><div class="q-text">"Jika Ending Inventory overstated, maka Net Income akan understated."</div><div class="tf-options"><label><input type="radio" name="q13" value="b">Benar</label><label><input type="radio" name="q13" value="s">Salah</label></div><div class="q-feedback" id="fb13"></div></div>
-
-        <div class="q-card" id="q14"><div class="q-num">Soal 14 — Benar / Salah</div><div class="q-text">"Days in Inventory yang tinggi menunjukkan barang cepat terjual."</div><div class="tf-options"><label><input type="radio" name="q14" value="b">Benar</label><label><input type="radio" name="q14" value="s">Salah</label></div><div class="q-feedback" id="fb14"></div></div>
-
-        <div class="q-card" id="q15"><div class="q-num">Soal 15 — Benar / Salah</div><div class="q-text">"Inventory yang dititipkan ke consignee harus dikeluarkan dari inventory consignor."</div><div class="tf-options"><label><input type="radio" name="q15" value="b">Benar</label><label><input type="radio" name="q15" value="s">Salah</label></div><div class="q-feedback" id="fb15"></div></div>
-
-        <div style="text-align:center;margin-top:32px;">
-            <button type="button" class="btn btn-primary" onclick="checkQuiz()">📊 Lihat Hasil</button>
-            <button type="button" class="btn btn-secondary" onclick="resetQuiz()" style="margin-left:12px;">🔄 Reset</button>
+            <div class="highlight yellow">
+                <h4>📌 Catatan Penting</h4>
+                <p>Apapun klasifikasinya, <strong>semua inventory dilaporkan sebagai Current Asset</strong> di Statement
+                    of Financial Position.</p>
+            </div>
         </div>
-    </form>
-    <div class="results-box" id="resultsBox"><div class="score-display"><div class="score-num" id="scoreNum">0/15</div><div class="score-label" id="scoreLabel"></div></div></div>
-</div>
 
-<div class="bottom-nav">
-    <a href="ch05.html">← Chapter 5: Merchandising Operations</a>
-    <a href="uas-simulation.html">Simulasi UAS →</a>
-</div>
-</div>
+        <!-- S2 -->
+        <div class="section" id="s2">
+            <h2><span class="icon">📋</span> 2. Menentukan Kuantitas Inventory</h2>
+            <p>Perusahaan harus melakukan <strong>Physical Inventory</strong> (penghitungan fisik) — yaitu menghitung,
+                menimbang, atau mengukur setiap jenis barang yang ada di gudang.</p>
 
-<script>
-const answers={q1:'c',q2:'b',q3:'b',q4:'b',q5:'b',q6:'c',q7:'b',q8:'b',q9:'b',q10:'b',q11:'s',q12:'b',q13:'s',q14:'s',q15:'s'};
-const explanations={
-    q1:'Perusahaan manufaktur memiliki 3 klasifikasi: Raw Materials, Work in Process (WIP), dan Finished Goods.',
-    q2:'FOB Shipping Point: kepemilikan berpindah saat barang dikirim. Barang masuk inventory PEMBELI meskipun masih di perjalanan.',
-    q3:'FIFO (First-In, First-Out): barang yang DIBELI PERTAMA dianggap DIJUAL PERTAMA. Ending inventory terdiri dari harga terbaru.',
-    q4:'Average-Cost per unit = Total Cost ÷ Total Units = €12,000 ÷ 1,000 = €12 per unit.',
-    q5:'Saat harga naik, FIFO menghasilkan COGS terendah (pakai harga lama) → Net Income tertinggi.',
-    q6:'LCNRV: inventory dinilai pada yang LEBIH RENDAH antara Cost dan Net Realizable Value. Prinsip konservatisme.',
-    q7:'EI understated → COGS overstated (karena COGS = BI + Purchases - EI, jika EI turun maka COGS naik).',
-    q8:'Inventory Turnover = COGS ÷ Average Inventory. Mengukur berapa kali inventory terjual dalam satu periode.',
-    q9:'Consigned goods tetap milik CONSIGNOR (pemilik). Consignee hanya menjualkan, tidak memiliki barangnya.',
-    q10:'Self-correcting: Ending Inventory tahun ini menjadi Beginning Inventory tahun depan. Efek kesalahan berbalik, sehingga total NI 2 tahun tetap benar.',
-    q11:'SALAH. Cost flow assumption TIDAK harus sama dengan physical flow. Misalnya, FIFO bisa dipakai meskipun secara fisik barang baru yang diambil duluan.',
-    q12:'BENAR. FIFO: Ending Inventory terdiri dari barang yang paling baru dibeli, sehingga nilainya paling mendekati harga pasar saat ini (current cost).',
-    q13:'SALAH. Jika EI OVERSTATED → COGS understated → Net Income OVERSTATED (bukan understated). EI dan NI bergerak searah.',
-    q14:'SALAH. Days in Inventory TINGGI artinya barang butuh waktu LAMA untuk terjual (buruk). Yang bagus adalah Days in Inventory RENDAH.',
-    q15:'SALAH. Inventory yang dititipkan ke consignee TETAP masuk inventory consignor (pemilik). Tidak boleh dikeluarkan.'
-};
-function checkQuiz(){let s=0;const t=Object.keys(answers).length;for(let k in answers){const sel=document.querySelector(`input[name="${k}"]:checked`);const fb=document.getElementById('fb'+k.replace('q',''));const card=document.getElementById(k);if(sel){if(sel.value===answers[k]){s++;fb.className='q-feedback show correct-fb';fb.innerHTML='✅ <strong>Benar!</strong> '+explanations[k];card.classList.add('correct');card.classList.remove('wrong');}else{fb.className='q-feedback show wrong-fb';fb.innerHTML='❌ <strong>Salah.</strong> '+explanations[k];card.classList.add('wrong');card.classList.remove('correct');}}else{fb.className='q-feedback show wrong-fb';fb.innerHTML='⚠️ <strong>Tidak dijawab.</strong> '+explanations[k];card.classList.add('wrong');card.classList.remove('correct');}}const box=document.getElementById('resultsBox');const num=document.getElementById('scoreNum');const label=document.getElementById('scoreLabel');num.textContent=s+'/'+t;const pct=(s/t)*100;num.className='score-num '+(pct>=80?'good':pct>=50?'ok':'bad');label.textContent=pct>=80?'🎉 Mantap! Inventory sudah dikuasai!':pct>=50?'👍 Lumayan, pelajari lagi FIFO vs Average-Cost dan inventory errors.':'📖 Perlu belajar lebih banyak. Fokus ke metode costing dan efek kesalahan.';box.classList.add('show');box.scrollIntoView({behavior:'smooth',block:'center'});}
-function resetQuiz(){document.getElementById('quizForm').reset();for(let k in answers){document.getElementById('fb'+k.replace('q','')).className='q-feedback';document.getElementById('fb'+k.replace('q','')).innerHTML='';document.getElementById(k).classList.remove('correct','wrong');}document.getElementById('resultsBox').classList.remove('show');window.scrollTo({top:document.getElementById('quiz').offsetTop-20,behavior:'smooth'});}
-</script>
+            <h3>Kapan Physical Inventory Dilakukan?</h3>
+            <ul>
+                <li><strong>Perpetual System</strong>: Physical inventory dilakukan untuk <strong>memverifikasi</strong>
+                    keakuratan catatan dan mendeteksi kehilangan (pencurian, kerusakan, dll)</li>
+                <li><strong>Periodic System</strong>: Physical inventory dilakukan untuk <strong>menentukan</strong>
+                    jumlah inventory yang ada dan menghitung COGS</li>
+            </ul>
+            <p>Biasanya dilakukan saat <strong>bisnis tutup atau sepi</strong> dan di <strong>akhir periode
+                    akuntansi</strong>.</p>
+        </div>
+
+        <!-- S3 -->
+        <div class="section" id="s3">
+            <h2><span class="icon">🚚</span> 3. Kepemilikan Barang: FOB & Consignment</h2>
+
+            <h3>Goods in Transit (Barang dalam Perjalanan)</h3>
+            <p>Barang yang sedang dikirim harus dimasukkan ke inventory perusahaan yang memiliki <strong>legal
+                    title</strong> (hak kepemilikan). Ini ditentukan oleh <strong>FOB Terms</strong>:</p>
+
+            <div class="table-wrap">
+                <table>
+                    <tr>
+                        <th>Syarat</th>
+                        <th>Kepemilikan berpindah di</th>
+                        <th>Masuk inventory siapa?</th>
+                    </tr>
+                    <tr>
+                        <td><strong>FOB Shipping Point</strong></td>
+                        <td>Gudang penjual (saat dikirim)</td>
+                        <td><strong>PEMBELI</strong> (meskipun barang masih di jalan)</td>
+                    </tr>
+                    <tr>
+                        <td><strong>FOB Destination</strong></td>
+                        <td>Gudang pembeli (saat diterima)</td>
+                        <td><strong>PENJUAL</strong> (sampai barang tiba di tujuan)</td>
+                    </tr>
+                </table>
+            </div>
+
+            <div class="highlight rose">
+                <h4>⚠️ Ini sering dijadikan soal ujian!</h4>
+                <p>Jika ada barang dalam perjalanan saat physical inventory count, kamu harus tentukan: apakah barang
+                    itu sudah milik pembeli atau masih milik penjual? Lihat FOB Terms-nya!</p>
+            </div>
+
+            <h3>Consigned Goods (Barang Konsinyasi)</h3>
+            <p><strong>Consignment</strong> = perusahaan menitipkan barangnya ke pihak lain untuk dijualkan,
+                <strong>tanpa memindahkan kepemilikan</strong>.</p>
+            <ul>
+                <li><strong>Consignor</strong> (pemilik barang) → barang tetap masuk inventory-nya</li>
+                <li><strong>Consignee</strong> (yang menjualkan) → barang TIDAK masuk inventory-nya</li>
+            </ul>
+
+            <div class="example">
+                <h3>Contoh Soal Menentukan Inventory</h3>
+                <p>Deng Yaping Company menghitung inventory = ¥200,000. Informasi tambahan:</p>
+                <ol>
+                    <li>Termasuk barang konsinyasi milik Falls Co. senilai ¥15,000 → <strong>harus dikurangi</strong>
+                        (bukan milik Deng)</li>
+                    <li>Barang dibeli ¥10,000 sedang dalam perjalanan, FOB Shipping Point → <strong>harus
+                            ditambah</strong> (sudah milik Deng)</li>
+                    <li>Barang dijual ¥12,000 dalam perjalanan, FOB Shipping Point → <strong>sudah benar tidak
+                            termasuk</strong> (sudah milik pembeli)</li>
+                </ol>
+                <p><strong>Inventory yang benar = ¥200,000 − ¥15,000 + ¥10,000 = ¥195,000</strong></p>
+            </div>
+        </div>
+
+        <!-- S4 -->
+        <div class="section" id="s4">
+            <h2><span class="icon">💲</span> 4. Metode Biaya Inventory (Cost Flow Assumptions)</h2>
+            <p>Inventory dicatat pada <strong>cost</strong> (biaya perolehan). Cost mencakup semua pengeluaran yang
+                diperlukan untuk mendapatkan barang dan membuatnya siap jual.</p>
+            <p>Masalahnya: jika kamu membeli barang yang sama pada tanggal berbeda dengan harga berbeda, mana yang
+                dianggap "terjual" duluan? Ada 3 metode:</p>
+
+            <div class="table-wrap">
+                <table>
+                    <tr>
+                        <th>Metode</th>
+                        <th>Penjelasan Singkat</th>
+                    </tr>
+                    <tr>
+                        <td><strong>Specific Identification</strong></td>
+                        <td>Melacak biaya SETIAP unit secara individual</td>
+                    </tr>
+                    <tr>
+                        <td><strong>FIFO (First-In, First-Out)</strong></td>
+                        <td>Yang DIBELI pertama dianggap DIJUAL pertama</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Average-Cost</strong></td>
+                        <td>Menggunakan biaya RATA-RATA tertimbang</td>
+                    </tr>
+                </table>
+            </div>
+
+            <div class="highlight blue">
+                <h4>💡 Penting!</h4>
+                <p><strong>Cost flow assumption TIDAK harus sama dengan physical flow</strong> (aliran fisik barang).
+                    Misalnya, meskipun secara fisik barang baru yang diambil, secara akuntansi bisa dianggap barang lama
+                    yang terjual (FIFO).</p>
+            </div>
+        </div>
+
+        <!-- S5 -->
+        <div class="section" id="s5">
+            <h2><span class="icon">🏷️</span> 5. Specific Identification</h2>
+            <p>Setiap unit barang dilacak secara <strong>individual</strong> — kamu tahu persis unit mana yang terjual
+                dan berapa harganya.</p>
+            <ul>
+                <li><strong>Cocok untuk:</strong> Barang bernilai tinggi dan unik (mobil, perhiasan, barang antik)</li>
+                <li><strong>Tidak cocok untuk:</strong> Barang murah dan banyak (karena tidak praktis melacak setiap
+                    unit)</li>
+            </ul>
+
+            <div class="example">
+                <h3>Contoh</h3>
+                <p>Crivitz TV membeli 3 TV identik: Feb (€700), Apr (€750), Jun (€800). Menjual 2 TV yang dibeli Feb dan
+                    Jun.</p>
+                <p><strong>COGS = €700 + €800 = €1,500</strong></p>
+                <p><strong>Ending Inventory = €750</strong> (yang dibeli April masih ada)</p>
+            </div>
+        </div>
+
+        <!-- S6 -->
+        <div class="section" id="s6">
+            <h2><span class="icon">1️⃣</span> 6. FIFO (First-In, First-Out)</h2>
+            <p><strong>FIFO</strong> mengasumsikan barang yang <strong>dibeli PERTAMA</strong> dianggap <strong>dijual
+                    PERTAMA</strong>. Artinya, COGS dihitung dari harga barang yang paling lama, dan Ending Inventory
+                terdiri dari barang yang paling baru.</p>
+
+            <div class="example">
+                <h3>Contoh Perhitungan FIFO (Periodic)</h3>
+                <p>Data Lin Electronics — Astro Condensers:</p>
+                <div class="table-wrap">
+                    <table>
+                        <tr>
+                            <th>Tanggal</th>
+                            <th>Keterangan</th>
+                            <th>Units</th>
+                            <th>Unit Cost</th>
+                            <th>Total Cost</th>
+                        </tr>
+                        <tr>
+                            <td>Jan 1</td>
+                            <td>Beginning Inventory</td>
+                            <td>100</td>
+                            <td>€10</td>
+                            <td>€1,000</td>
+                        </tr>
+                        <tr>
+                            <td>Apr 15</td>
+                            <td>Purchase</td>
+                            <td>200</td>
+                            <td>€11</td>
+                            <td>€2,200</td>
+                        </tr>
+                        <tr>
+                            <td>Aug 24</td>
+                            <td>Purchase</td>
+                            <td>300</td>
+                            <td>€12</td>
+                            <td>€3,600</td>
+                        </tr>
+                        <tr>
+                            <td>Nov 27</td>
+                            <td>Purchase</td>
+                            <td>400</td>
+                            <td>€13</td>
+                            <td>€5,200</td>
+                        </tr>
+                        <tr style="font-weight:700;">
+                            <td></td>
+                            <td>Total Goods Available</td>
+                            <td>1,000</td>
+                            <td></td>
+                            <td>€12,000</td>
+                        </tr>
+                    </table>
+                </div>
+                <p>Ending Inventory = <strong>450 units</strong>. Jadi yang terjual = 1,000 − 450 = <strong>550
+                        units</strong>.</p>
+
+                <h4>FIFO — COGS (550 unit terjual, ambil dari yang PALING LAMA):</h4>
+                <ul>
+                    <li>100 units × €10 = €1,000 (dari Jan 1)</li>
+                    <li>200 units × €11 = €2,200 (dari Apr 15)</li>
+                    <li>250 units × €12 = €3,000 (dari Aug 24, sebagian)</li>
+                    <li><strong>Total COGS = €6,200</strong></li>
+                </ul>
+
+                <h4>FIFO — Ending Inventory (450 unit sisa, dari yang PALING BARU):</h4>
+                <ul>
+                    <li>400 units × €13 = €5,200 (dari Nov 27)</li>
+                    <li>50 units × €12 = €600 (sisa dari Aug 24)</li>
+                    <li><strong>Total Ending Inventory = €5,800</strong></li>
+                </ul>
+                <p>✅ Verifikasi: COGS + EI = €6,200 + €5,800 = €12,000 = Cost of Goods Available ✓</p>
+            </div>
+
+            <div class="highlight emerald">
+                <h4>🔑 Karakteristik FIFO</h4>
+                <ul>
+                    <li><strong>Ending Inventory</strong> terdiri dari harga TERBARU → mendekati <strong>current
+                            cost</strong></li>
+                    <li>Saat harga naik (inflasi): FIFO menghasilkan <strong>COGS lebih rendah</strong> dan <strong>Net
+                            Income lebih tinggi</strong></li>
+                    <li>FIFO memberikan nilai Ending Inventory yang <strong>paling realistis</strong> di neraca</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- S7 -->
+        <div class="section" id="s7">
+            <h2><span class="icon">📊</span> 7. Average-Cost Method</h2>
+            <p><strong>Average-Cost</strong> (juga disebut Weighted-Average) menghitung <strong>biaya rata-rata
+                    tertimbang per unit</strong>, lalu menggunakan rata-rata itu untuk COGS dan Ending Inventory.</p>
+
+            <div class="equation">
+                <div class="formula">Weighted-Average Unit Cost = Cost of Goods Available ÷ Total Units Available</div>
+            </div>
+
+            <div class="example">
+                <h3>Contoh Perhitungan Average-Cost (Periodic)</h3>
+                <p>Menggunakan data yang sama (Lin Electronics):</p>
+                <p><strong>Weighted-Average Unit Cost = €12,000 ÷ 1,000 = €12.00 per unit</strong></p>
+
+                <h4>Ending Inventory:</h4>
+                <p>450 units × €12.00 = <strong>€5,400</strong></p>
+
+                <h4>COGS:</h4>
+                <p>550 units × €12.00 = <strong>€6,600</strong></p>
+                <p>✅ Verifikasi: €5,400 + €6,600 = €12,000 ✓</p>
+            </div>
+        </div>
+
+        <!-- S8 -->
+        <div class="section" id="s8">
+            <h2><span class="icon">⚖️</span> 8. Perbandingan FIFO vs Average-Cost</h2>
+
+            <div class="table-wrap">
+                <table>
+                    <tr>
+                        <th>Aspek</th>
+                        <th>FIFO</th>
+                        <th>Average-Cost</th>
+                    </tr>
+                    <tr>
+                        <td>COGS (saat harga naik)</td>
+                        <td style="color:var(--emerald);">Lebih <strong>RENDAH</strong></td>
+                        <td>Lebih TINGGI</td>
+                    </tr>
+                    <tr>
+                        <td>Net Income (saat harga naik)</td>
+                        <td style="color:var(--emerald);">Lebih <strong>TINGGI</strong></td>
+                        <td>Lebih RENDAH</td>
+                    </tr>
+                    <tr>
+                        <td>Ending Inventory</td>
+                        <td style="color:var(--emerald);">Lebih <strong>TINGGI</strong> (harga terbaru)</td>
+                        <td>Lebih RENDAH</td>
+                    </tr>
+                    <tr>
+                        <td>Pajak (saat harga naik)</td>
+                        <td style="color:var(--rose);">Lebih <strong>TINGGI</strong> (bayar pajak lebih besar)</td>
+                        <td>Lebih RENDAH</td>
+                    </tr>
+                    <tr>
+                        <td>Nilai Balance Sheet</td>
+                        <td style="color:var(--emerald);">Lebih <strong>realistis</strong></td>
+                        <td>Campuran harga lama-baru</td>
+                    </tr>
+                </table>
+            </div>
+
+            <div class="highlight amber">
+                <h4>📌 Saat Harga NAIK (Inflasi):</h4>
+                <p><strong>FIFO → COGS rendah → Net Income tinggi → Pajak tinggi</strong><br>
+                    <strong>Average → COGS sedang → Net Income sedang → Pajak sedang</strong>
+                </p>
+                <p>Kedua metode diizinkan oleh IFRS. Konsistensi penggunaan metode lebih penting.</p>
+            </div>
+        </div>
+
+        <!-- S9 -->
+        <div class="section" id="s9">
+            <h2><span class="icon">📉</span> 9. Lower-of-Cost-or-Net Realizable Value (LCNRV)</h2>
+            <p>Jika harga pasar inventory <strong>turun di bawah cost</strong>, perusahaan harus menurunkan nilai
+                inventory ke <strong>Net Realizable Value (NRV)</strong>. Ini disebut <strong>"write down"</strong>.</p>
+
+            <div class="equation">
+                <div class="formula">NRV = Estimated Selling Price − Estimated Costs to Complete & Sell</div>
+                <div class="sub">Inventory dinilai pada mana yang LEBIH RENDAH: Cost atau NRV</div>
+            </div>
+
+            <div class="example">
+                <h3>Contoh LCNRV</h3>
+                <div class="table-wrap">
+                    <table>
+                        <tr>
+                            <th>Produk</th>
+                            <th>Cost</th>
+                            <th>NRV</th>
+                            <th>LCNRV</th>
+                        </tr>
+                        <tr>
+                            <td>TV</td>
+                            <td>€60,000</td>
+                            <td>€55,000</td>
+                            <td><strong>€55,000</strong> (NRV lebih rendah)</td>
+                        </tr>
+                        <tr>
+                            <td>Komputer</td>
+                            <td>€80,000</td>
+                            <td>€90,000</td>
+                            <td><strong>€80,000</strong> (Cost lebih rendah)</td>
+                        </tr>
+                        <tr>
+                            <td>Kulkas</td>
+                            <td>€120,000</td>
+                            <td>€110,000</td>
+                            <td><strong>€110,000</strong> (NRV lebih rendah)</td>
+                        </tr>
+                        <tr style="font-weight:700;">
+                            <td>Total</td>
+                            <td>€260,000</td>
+                            <td>€255,000</td>
+                            <td><strong>€245,000</strong></td>
+                        </tr>
+                    </table>
+                </div>
+                <p>Inventory dilaporkan di neraca sebesar <strong>€245,000</strong> (bukan cost €260,000).</p>
+            </div>
+
+            <div class="highlight rose">
+                <h4>⚠️ Prinsip Konservatisme</h4>
+                <p>LCNRV menerapkan prinsip <strong>conservatism</strong> — lebih baik melaporkan nilai yang lebih
+                    rendah daripada melebih-lebihkan aset. Kerugian diakui segera, tapi keuntungan belum diakui sampai
+                    terealisasi.</p>
+            </div>
+        </div>
+
+        <!-- S10 -->
+        <div class="section" id="s10">
+            <h2><span class="icon">⚠️</span> 10. Inventory Errors (Kesalahan Inventory)</h2>
+            <p>Kesalahan dalam menghitung inventory <strong>memengaruhi COGS dan Net Income selama DUA PERIODE</strong>
+                dan saling mengimbangi (offset) di periode berikutnya.</p>
+
+            <h3>Efek pada Income Statement</h3>
+            <div class="equation">
+                <div class="formula">Beginning Inventory + Purchases − Ending Inventory = COGS</div>
+            </div>
+
+            <div class="table-wrap">
+                <table>
+                    <tr>
+                        <th>Jika Ending Inventory...</th>
+                        <th>COGS akan...</th>
+                        <th>Net Income akan...</th>
+                    </tr>
+                    <tr>
+                        <td style="color:var(--emerald);font-weight:700;">OVERSTATED (terlalu tinggi)</td>
+                        <td style="color:var(--cyan);">UNDERSTATED</td>
+                        <td style="color:var(--emerald);">OVERSTATED</td>
+                    </tr>
+                    <tr>
+                        <td style="color:var(--rose);font-weight:700;">UNDERSTATED (terlalu rendah)</td>
+                        <td style="color:var(--rose);">OVERSTATED</td>
+                        <td style="color:var(--rose);">UNDERSTATED</td>
+                    </tr>
+                </table>
+            </div>
+
+            <div class="highlight blue">
+                <h4>💡 Cara Mudah Mengingat</h4>
+                <p>Ending Inventory dan COGS bergerak <strong>BERLAWANAN ARAH</strong>. Ending Inventory dan Net Income
+                    bergerak <strong>SEARAH</strong>.</p>
+                <ul>
+                    <li>EI naik → COGS turun → NI naik</li>
+                    <li>EI turun → COGS naik → NI turun</li>
+                </ul>
+            </div>
+
+            <h3>Efek pada Statement of Financial Position</h3>
+            <div class="table-wrap">
+                <table>
+                    <tr>
+                        <th>Jika Ending Inventory...</th>
+                        <th>Assets...</th>
+                        <th>Equity...</th>
+                        <th>Liabilities...</th>
+                    </tr>
+                    <tr>
+                        <td>OVERSTATED</td>
+                        <td>OVERSTATED</td>
+                        <td>OVERSTATED</td>
+                        <td>Tidak terpengaruh</td>
+                    </tr>
+                    <tr>
+                        <td>UNDERSTATED</td>
+                        <td>UNDERSTATED</td>
+                        <td>UNDERSTATED</td>
+                        <td>Tidak terpengaruh</td>
+                    </tr>
+                </table>
+            </div>
+
+            <div class="highlight amber">
+                <h4>📌 Self-Correcting</h4>
+                <p>Kesalahan Ending Inventory akan <strong>otomatis terkoreksi</strong> di periode berikutnya karena
+                    Ending Inventory tahun ini menjadi Beginning Inventory tahun depan. Efeknya
+                    <strong>berbalik</strong>. Jadi total Net Income untuk 2 tahun tetap benar.</p>
+            </div>
+        </div>
+
+        <!-- S11 -->
+        <div class="section" id="s11">
+            <h2><span class="icon">📈</span> 11. Inventory Turnover & Days in Inventory</h2>
+            <p>Dua rasio ini mengukur seberapa efisien perusahaan mengelola inventory:</p>
+
+            <div class="equation">
+                <div class="formula">Inventory Turnover = COGS ÷ Average Inventory</div>
+                <div class="sub">Average Inventory = (Beginning Inventory + Ending Inventory) ÷ 2</div>
+            </div>
+            <p>Semakin <strong>tinggi</strong> inventory turnover, semakin cepat barang terjual = <strong>semakin
+                    bagus</strong>.</p>
+
+            <div class="equation">
+                <div class="formula">Days in Inventory = 365 ÷ Inventory Turnover</div>
+                <div class="sub">Menunjukkan rata-rata berapa HARI barang tersimpan sebelum terjual</div>
+            </div>
+            <p>Semakin <strong>rendah</strong> days in inventory = <strong>semakin bagus</strong> (barang cepat laku).
+            </p>
+
+            <div class="example">
+                <h3>Contoh Perhitungan</h3>
+                <p>Esprit Holdings: Beginning Inventory = HK$3,209M, Ending Inventory = HK$3,254M, COGS = HK$12,071M</p>
+                <p><strong>Average Inventory</strong> = (3,209 + 3,254) ÷ 2 = <strong>HK$3,231.5M</strong></p>
+                <p><strong>Inventory Turnover</strong> = 12,071 ÷ 3,231.5 = <strong>3.7 kali</strong></p>
+                <p><strong>Days in Inventory</strong> = 365 ÷ 3.7 = <strong>≈99 hari</strong></p>
+                <p><em>Artinya: rata-rata butuh 99 hari untuk menjual inventorynya.</em></p>
+            </div>
+        </div>
+
+        <!-- POIN PENTING & TIPS -->
+        <div class="section" id="s12">
+            <div class="key-points">
+                <h3>🔑 POIN-POIN PENTING CHAPTER 6</h3>
+                <ol>
+                    <li><strong>Merchandising</strong> punya 1 jenis inventory; <strong>Manufacturing</strong> punya 3
+                        (Raw Materials, WIP, Finished Goods)</li>
+                    <li>Semua inventory = <strong>Current Asset</strong></li>
+                    <li><strong>FOB Shipping Point</strong>: barang milik pembeli saat dikirim; <strong>FOB
+                            Destination</strong>: barang milik penjual sampai diterima</li>
+                    <li><strong>Consigned goods</strong> masuk inventory <strong>consignor</strong> (pemilik), BUKAN
+                        consignee</li>
+                    <li><strong>FIFO</strong>: yang dibeli pertama dijual pertama → Ending Inventory = harga terbaru
+                    </li>
+                    <li><strong>Average-Cost</strong>: gunakan harga rata-rata tertimbang</li>
+                    <li>Saat harga naik: <strong>FIFO → COGS rendah → Net Income tinggi</strong></li>
+                    <li><strong>LCNRV</strong>: inventory dinilai pada yang lebih rendah antara Cost dan NRV</li>
+                    <li>EI overstated → COGS understated → NI overstated (dan sebaliknya)</li>
+                    <li>Kesalahan inventory bersifat <strong>self-correcting</strong> dalam 2 periode</li>
+                    <li><strong>Inventory Turnover = COGS ÷ Average Inventory</strong></li>
+                    <li><strong>Days in Inventory = 365 ÷ Inventory Turnover</strong></li>
+                </ol>
+            </div>
+
+            <div class="memory-tips">
+                <h3>🧠 TIPS MENGHAFAL</h3>
+                <ol>
+                    <li><strong>"FIFO = Fresh on the shelf"</strong> → Ending inventory FIFO terdiri dari barang paling
+                        baru (harga terbaru), jadi nilainya paling realistis di Balance Sheet.</li>
+                    <li><strong>"EI dan NI = teman (searah), EI dan COGS = musuh (berlawanan)"</strong> → Kalau EI naik,
+                        NI ikut naik tapi COGS turun.</li>
+                    <li><strong>"LCNRV = pilih yang lebih murah"</strong> → Antara Cost dan NRV, pilih yang LEBIH
+                        RENDAH. Ini prinsip konservatisme.</li>
+                    <li><strong>"FOB SP = Sudah Punya (pembeli)"</strong> → FOB Shipping Point = pembeli sudah punya
+                        barang saat dikirim.</li>
+                    <li><strong>"Konsinyasi = titip jual, bukan punya"</strong> → Consignee cuma nitip, inventorynya
+                        tetap milik consignor.</li>
+                    <li><strong>"Self-correcting = salah tahun ini, bener tahun depan"</strong> → Ending inventory jadi
+                        beginning inventory, efeknya berbalik.</li>
+                    <li><strong>"Turnover tinggi = bagus"</strong> → Barang cepat terjual. Days in Inventory rendah =
+                        bagus.</li>
+                </ol>
+            </div>
+        </div>
+
+        <!-- QUIZ -->
+        <div class="quiz-section" id="quiz">
+            <h2>🎯 Latihan Soal Interaktif — Chapter 6</h2>
+            <p class="subtitle">Kerjakan semua soal, lalu klik "Lihat Hasil".</p>
+            <form id="quizForm">
+                <div class="q-card" id="q1">
+                    <div class="q-num">Soal 1 — PG</div>
+                    <div class="q-text">Perusahaan manufaktur memiliki berapa klasifikasi inventory?</div>
+                    <div class="q-options"><label><input type="radio" name="q1" value="a">1</label><label><input
+                                type="radio" name="q1" value="b">2</label><label><input type="radio" name="q1"
+                                value="c">3</label><label><input type="radio" name="q1" value="d">4</label></div>
+                    <div class="q-feedback" id="fb1"></div>
+                </div>
+
+                <div class="q-card" id="q2">
+                    <div class="q-num">Soal 2 — PG</div>
+                    <div class="q-text">Barang dalam perjalanan dengan syarat FOB Shipping Point masuk inventory...
+                    </div>
+                    <div class="q-options"><label><input type="radio" name="q2" value="a">Penjual</label><label><input
+                                type="radio" name="q2" value="b">Pembeli</label><label><input type="radio" name="q2"
+                                value="c">Perusahaan pengiriman</label><label><input type="radio" name="q2"
+                                value="d">Tidak dicatat</label></div>
+                    <div class="q-feedback" id="fb2"></div>
+                </div>
+
+                <div class="q-card" id="q3">
+                    <div class="q-num">Soal 3 — PG</div>
+                    <div class="q-text">Metode FIFO mengasumsikan bahwa...</div>
+                    <div class="q-options"><label><input type="radio" name="q3" value="a">Barang yang dibeli terakhir
+                            dijual pertama</label><label><input type="radio" name="q3" value="b">Barang yang dibeli
+                            pertama dijual pertama</label><label><input type="radio" name="q3" value="c">Semua barang
+                            dijual bersamaan</label><label><input type="radio" name="q3" value="d">Barang dijual secara
+                            acak</label></div>
+                    <div class="q-feedback" id="fb3"></div>
+                </div>
+
+                <div class="q-card" id="q4">
+                    <div class="q-num">Soal 4 — PG</div>
+                    <div class="q-text">Data: Goods Available = 1,000 units, cost €12,000. Ending Inventory = 450 units.
+                        Berapa Average-Cost per unit?</div>
+                    <div class="q-options"><label><input type="radio" name="q4" value="a">€10</label><label><input
+                                type="radio" name="q4" value="b">€12</label><label><input type="radio" name="q4"
+                                value="c">€13</label><label><input type="radio" name="q4" value="d">€11</label></div>
+                    <div class="q-feedback" id="fb4"></div>
+                </div>
+
+                <div class="q-card" id="q5">
+                    <div class="q-num">Soal 5 — PG</div>
+                    <div class="q-text">Saat harga naik (inflasi), metode mana yang menghasilkan Net Income TERTINGGI?
+                    </div>
+                    <div class="q-options"><label><input type="radio" name="q5"
+                                value="a">Average-Cost</label><label><input type="radio" name="q5"
+                                value="b">FIFO</label><label><input type="radio" name="q5" value="c">Specific
+                            Identification</label><label><input type="radio" name="q5" value="d">Periodic</label></div>
+                    <div class="q-feedback" id="fb5"></div>
+                </div>
+
+                <div class="q-card" id="q6">
+                    <div class="q-num">Soal 6 — PG</div>
+                    <div class="q-text">LCNRV berarti inventory dinilai pada...</div>
+                    <div class="q-options"><label><input type="radio" name="q6" value="a">Selalu pada
+                            Cost</label><label><input type="radio" name="q6" value="b">Selalu pada
+                            NRV</label><label><input type="radio" name="q6" value="c">Yang lebih RENDAH antara Cost dan
+                            NRV</label><label><input type="radio" name="q6" value="d">Yang lebih TINGGI antara Cost dan
+                            NRV</label></div>
+                    <div class="q-feedback" id="fb6"></div>
+                </div>
+
+                <div class="q-card" id="q7">
+                    <div class="q-num">Soal 7 — PG</div>
+                    <div class="q-text">Jika Ending Inventory UNDERSTATED, maka COGS akan...</div>
+                    <div class="q-options"><label><input type="radio" name="q7"
+                                value="a">Understated</label><label><input type="radio" name="q7"
+                                value="b">Overstated</label><label><input type="radio" name="q7" value="c">Tidak
+                            terpengaruh</label><label><input type="radio" name="q7" value="d">Menjadi nol</label></div>
+                    <div class="q-feedback" id="fb7"></div>
+                </div>
+
+                <div class="q-card" id="q8">
+                    <div class="q-num">Soal 8 — PG</div>
+                    <div class="q-text">Inventory Turnover dihitung dengan rumus...</div>
+                    <div class="q-options"><label><input type="radio" name="q8" value="a">Net Sales ÷ Average
+                            Inventory</label><label><input type="radio" name="q8" value="b">COGS ÷ Average
+                            Inventory</label><label><input type="radio" name="q8" value="c">Average Inventory ÷
+                            COGS</label><label><input type="radio" name="q8" value="d">365 ÷ COGS</label></div>
+                    <div class="q-feedback" id="fb8"></div>
+                </div>
+
+                <div class="q-card" id="q9">
+                    <div class="q-num">Soal 9 — PG</div>
+                    <div class="q-text">Consigned goods masuk inventory pihak mana?</div>
+                    <div class="q-options"><label><input type="radio" name="q9" value="a">Consignee (yang
+                            menjualkan)</label><label><input type="radio" name="q9" value="b">Consignor (pemilik
+                            barang)</label><label><input type="radio" name="q9" value="c">Kedua
+                            pihak</label><label><input type="radio" name="q9" value="d">Tidak masuk inventory
+                            siapapun</label></div>
+                    <div class="q-feedback" id="fb9"></div>
+                </div>
+
+                <div class="q-card" id="q10">
+                    <div class="q-num">Soal 10 — PG</div>
+                    <div class="q-text">Kesalahan Ending Inventory bersifat self-correcting artinya...</div>
+                    <div class="q-options"><label><input type="radio" name="q10" value="a">Kesalahan tidak perlu
+                            diperbaiki</label><label><input type="radio" name="q10" value="b">Efeknya berbalik di
+                            periode berikutnya, total 2 tahun tetap benar</label><label><input type="radio" name="q10"
+                                value="c">Kesalahan otomatis hilang dalam 1 hari</label><label><input type="radio"
+                                name="q10" value="d">Trial Balance akan mendeteksi kesalahannya</label></div>
+                    <div class="q-feedback" id="fb10"></div>
+                </div>
+
+                <!-- TF -->
+                <div class="q-card" id="q11">
+                    <div class="q-num">Soal 11 — Benar / Salah</div>
+                    <div class="q-text">"Cost flow assumption harus sama dengan physical flow barang."</div>
+                    <div class="tf-options"><label><input type="radio" name="q11" value="b">Benar</label><label><input
+                                type="radio" name="q11" value="s">Salah</label></div>
+                    <div class="q-feedback" id="fb11"></div>
+                </div>
+
+                <div class="q-card" id="q12">
+                    <div class="q-num">Soal 12 — Benar / Salah</div>
+                    <div class="q-text">"FIFO menghasilkan Ending Inventory yang paling mendekati current cost."</div>
+                    <div class="tf-options"><label><input type="radio" name="q12" value="b">Benar</label><label><input
+                                type="radio" name="q12" value="s">Salah</label></div>
+                    <div class="q-feedback" id="fb12"></div>
+                </div>
+
+                <div class="q-card" id="q13">
+                    <div class="q-num">Soal 13 — Benar / Salah</div>
+                    <div class="q-text">"Jika Ending Inventory overstated, maka Net Income akan understated."</div>
+                    <div class="tf-options"><label><input type="radio" name="q13" value="b">Benar</label><label><input
+                                type="radio" name="q13" value="s">Salah</label></div>
+                    <div class="q-feedback" id="fb13"></div>
+                </div>
+
+                <div class="q-card" id="q14">
+                    <div class="q-num">Soal 14 — Benar / Salah</div>
+                    <div class="q-text">"Days in Inventory yang tinggi menunjukkan barang cepat terjual."</div>
+                    <div class="tf-options"><label><input type="radio" name="q14" value="b">Benar</label><label><input
+                                type="radio" name="q14" value="s">Salah</label></div>
+                    <div class="q-feedback" id="fb14"></div>
+                </div>
+
+                <div class="q-card" id="q15">
+                    <div class="q-num">Soal 15 — Benar / Salah</div>
+                    <div class="q-text">"Inventory yang dititipkan ke consignee harus dikeluarkan dari inventory
+                        consignor."</div>
+                    <div class="tf-options"><label><input type="radio" name="q15" value="b">Benar</label><label><input
+                                type="radio" name="q15" value="s">Salah</label></div>
+                    <div class="q-feedback" id="fb15"></div>
+                </div>
+
+                <div style="text-align:center;margin-top:32px;">
+                    <button type="button" class="btn btn-primary" onclick="checkQuiz()">📊 Lihat Hasil</button>
+                    <button type="button" class="btn btn-secondary" onclick="resetQuiz()" style="margin-left:12px;">🔄
+                        Reset</button>
+                </div>
+            </form>
+            <div class="results-box" id="resultsBox">
+                <div class="score-display">
+                    <div class="score-num" id="scoreNum">0/15</div>
+                    <div class="score-label" id="scoreLabel"></div>
+                </div>
+            </div>
+        </div>
+
+        <div class="bottom-nav">
+            <a href="ch05.html">← Chapter 5: Merchandising Operations</a>
+            <a href="uas-simulation.html">Simulasi UAS →</a>
+        </div>
+    </div>
+
+    <script>
+        const answers = { q1: 'c', q2: 'b', q3: 'b', q4: 'b', q5: 'b', q6: 'c', q7: 'b', q8: 'b', q9: 'b', q10: 'b', q11: 's', q12: 'b', q13: 's', q14: 's', q15: 's' };
+        const explanations = {
+            q1: 'Perusahaan manufaktur memiliki 3 klasifikasi: Raw Materials, Work in Process (WIP), dan Finished Goods.',
+            q2: 'FOB Shipping Point: kepemilikan berpindah saat barang dikirim. Barang masuk inventory PEMBELI meskipun masih di perjalanan.',
+            q3: 'FIFO (First-In, First-Out): barang yang DIBELI PERTAMA dianggap DIJUAL PERTAMA. Ending inventory terdiri dari harga terbaru.',
+            q4: 'Average-Cost per unit = Total Cost ÷ Total Units = €12,000 ÷ 1,000 = €12 per unit.',
+            q5: 'Saat harga naik, FIFO menghasilkan COGS terendah (pakai harga lama) → Net Income tertinggi.',
+            q6: 'LCNRV: inventory dinilai pada yang LEBIH RENDAH antara Cost dan Net Realizable Value. Prinsip konservatisme.',
+            q7: 'EI understated → COGS overstated (karena COGS = BI + Purchases - EI, jika EI turun maka COGS naik).',
+            q8: 'Inventory Turnover = COGS ÷ Average Inventory. Mengukur berapa kali inventory terjual dalam satu periode.',
+            q9: 'Consigned goods tetap milik CONSIGNOR (pemilik). Consignee hanya menjualkan, tidak memiliki barangnya.',
+            q10: 'Self-correcting: Ending Inventory tahun ini menjadi Beginning Inventory tahun depan. Efek kesalahan berbalik, sehingga total NI 2 tahun tetap benar.',
+            q11: 'SALAH. Cost flow assumption TIDAK harus sama dengan physical flow. Misalnya, FIFO bisa dipakai meskipun secara fisik barang baru yang diambil duluan.',
+            q12: 'BENAR. FIFO: Ending Inventory terdiri dari barang yang paling baru dibeli, sehingga nilainya paling mendekati harga pasar saat ini (current cost).',
+            q13: 'SALAH. Jika EI OVERSTATED → COGS understated → Net Income OVERSTATED (bukan understated). EI dan NI bergerak searah.',
+            q14: 'SALAH. Days in Inventory TINGGI artinya barang butuh waktu LAMA untuk terjual (buruk). Yang bagus adalah Days in Inventory RENDAH.',
+            q15: 'SALAH. Inventory yang dititipkan ke consignee TETAP masuk inventory consignor (pemilik). Tidak boleh dikeluarkan.'
+        };
+        function checkQuiz() { let s = 0; const t = Object.keys(answers).length; for (let k in answers) { const sel = document.querySelector(`input[name="${k}"]:checked`); const fb = document.getElementById('fb' + k.replace('q', '')); const card = document.getElementById(k); if (sel) { if (sel.value === answers[k]) { s++; fb.className = 'q-feedback show correct-fb'; fb.innerHTML = '✅ <strong>Benar!</strong> ' + explanations[k]; card.classList.add('correct'); card.classList.remove('wrong'); } else { fb.className = 'q-feedback show wrong-fb'; fb.innerHTML = '❌ <strong>Salah.</strong> ' + explanations[k]; card.classList.add('wrong'); card.classList.remove('correct'); } } else { fb.className = 'q-feedback show wrong-fb'; fb.innerHTML = '⚠️ <strong>Tidak dijawab.</strong> ' + explanations[k]; card.classList.add('wrong'); card.classList.remove('correct'); } } const box = document.getElementById('resultsBox'); const num = document.getElementById('scoreNum'); const label = document.getElementById('scoreLabel'); num.textContent = s + '/' + t; const pct = (s / t) * 100; num.className = 'score-num ' + (pct >= 80 ? 'good' : pct >= 50 ? 'ok' : 'bad'); label.textContent = pct >= 80 ? '🎉 Mantap! Inventory sudah dikuasai!' : pct >= 50 ? '👍 Lumayan, pelajari lagi FIFO vs Average-Cost dan inventory errors.' : '📖 Perlu belajar lebih banyak. Fokus ke metode costing dan efek kesalahan.'; box.classList.add('show'); box.scrollIntoView({ behavior: 'smooth', block: 'center' }); }
+        function resetQuiz() { document.getElementById('quizForm').reset(); for (let k in answers) { document.getElementById('fb' + k.replace('q', '')).className = 'q-feedback'; document.getElementById('fb' + k.replace('q', '')).innerHTML = ''; document.getElementById(k).classList.remove('correct', 'wrong'); } document.getElementById('resultsBox').classList.remove('show'); window.scrollTo({ top: document.getElementById('quiz').offsetTop - 20, behavior: 'smooth' }); }
+    </script>
 </body>
+
 </html>
