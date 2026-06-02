@@ -1,0 +1,929 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chapter 1: Accounting in Action — Belajar Akuntansi</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <style>
+        *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+        :root {
+            --bg: #0a0e1a; --bg2: #111827; --bg-card: rgba(17,24,39,0.7);
+            --border: rgba(99,102,241,0.15); --border-h: rgba(99,102,241,0.4);
+            --text: #f1f5f9; --text2: #94a3b8; --text3: #64748b;
+            --blue: #6366f1; --cyan: #06b6d4; --violet: #8b5cf6;
+            --emerald: #10b981; --amber: #f59e0b; --rose: #f43f5e;
+            --grad: linear-gradient(135deg, #6366f1, #06b6d4);
+        }
+        body { font-family:'Inter',sans-serif; background:var(--bg); color:var(--text); line-height:1.8; }
+        .bg-orbs { position:fixed; top:0; left:0; width:100%; height:100%; z-index:0; overflow:hidden; pointer-events:none; }
+        .bg-orbs span { position:absolute; border-radius:50%; filter:blur(80px); opacity:0.1; }
+        .bg-orbs span:nth-child(1) { width:500px; height:500px; background:var(--blue); top:-10%; left:-5%; }
+        .bg-orbs span:nth-child(2) { width:400px; height:400px; background:var(--violet); bottom:10%; right:-5%; }
+
+        .wrapper { position:relative; z-index:1; max-width:900px; margin:0 auto; padding:40px 24px 80px; }
+
+        /* Top Nav */
+        .topnav { display:flex; align-items:center; gap:12px; margin-bottom:48px; flex-wrap:wrap; }
+        .topnav a { color:var(--text2); text-decoration:none; font-size:0.85rem; font-weight:500; transition:color 0.3s; }
+        .topnav a:hover { color:var(--blue); }
+        .topnav .sep { color:var(--text3); }
+
+        /* Header */
+        .ch-header { margin-bottom:48px; animation:fadeUp .6s ease-out; }
+        .ch-badge { display:inline-block; padding:5px 14px; border-radius:100px; background:rgba(99,102,241,0.12); border:1px solid rgba(99,102,241,0.25); color:var(--blue); font-size:0.75rem; font-weight:700; letter-spacing:1.5px; text-transform:uppercase; margin-bottom:16px; }
+        .ch-header h1 { font-size:clamp(1.8rem,4vw,2.6rem); font-weight:900; background:var(--grad); -webkit-background-clip:text; -webkit-text-fill-color:transparent; background-clip:text; margin-bottom:12px; }
+        .ch-header p { color:var(--text2); font-size:1rem; max-width:700px; }
+
+        /* TOC */
+        .toc { background:var(--bg-card); backdrop-filter:blur(16px); border:1px solid var(--border); border-radius:16px; padding:28px 32px; margin-bottom:48px; animation:fadeUp .6s ease-out .1s both; }
+        .toc h3 { font-size:0.85rem; font-weight:700; text-transform:uppercase; letter-spacing:1.5px; color:var(--blue); margin-bottom:16px; }
+        .toc ol { padding-left:20px; }
+        .toc li { margin-bottom:8px; }
+        .toc a { color:var(--text2); text-decoration:none; font-size:0.9rem; transition:color 0.3s; }
+        .toc a:hover { color:var(--cyan); }
+
+        /* Section */
+        .section { background:var(--bg-card); backdrop-filter:blur(16px); border:1px solid var(--border); border-radius:20px; padding:36px 36px; margin-bottom:32px; animation:fadeUp .6s ease-out both; }
+        .section h2 { font-size:1.5rem; font-weight:800; margin-bottom:20px; display:flex; align-items:center; gap:12px; }
+        .section h2 .icon { font-size:1.3rem; }
+        .section h3 { font-size:1.15rem; font-weight:700; margin:28px 0 12px; color:var(--cyan); }
+        .section h4 { font-size:1rem; font-weight:600; margin:20px 0 10px; color:var(--violet); }
+        .section p { color:var(--text2); margin-bottom:14px; font-size:0.95rem; }
+        .section ul, .section ol { padding-left:24px; margin-bottom:14px; }
+        .section li { color:var(--text2); margin-bottom:8px; font-size:0.95rem; }
+        .section li strong { color:var(--text); }
+
+        /* Highlight boxes */
+        .highlight { border-radius:12px; padding:20px 24px; margin:20px 0; }
+        .highlight.blue { background:rgba(99,102,241,0.08); border-left:4px solid var(--blue); }
+        .highlight.emerald { background:rgba(16,185,129,0.08); border-left:4px solid var(--emerald); }
+        .highlight.amber { background:rgba(245,158,11,0.08); border-left:4px solid var(--amber); }
+        .highlight.rose { background:rgba(244,63,94,0.08); border-left:4px solid var(--rose); }
+        .highlight.violet { background:rgba(139,92,246,0.08); border-left:4px solid var(--violet); }
+        .highlight h4 { margin-top:0 !important; }
+        .highlight p, .highlight li { color:var(--text2); }
+
+        /* Tables */
+        .table-wrap { overflow-x:auto; margin:20px 0; }
+        table { width:100%; border-collapse:collapse; font-size:0.88rem; }
+        th { background:rgba(99,102,241,0.12); color:var(--blue); font-weight:700; padding:12px 16px; text-align:left; border-bottom:2px solid rgba(99,102,241,0.2); }
+        td { padding:11px 16px; border-bottom:1px solid rgba(148,163,184,0.08); color:var(--text2); }
+        tr:hover td { background:rgba(99,102,241,0.04); }
+
+        /* Equation box */
+        .equation { text-align:center; padding:28px; margin:24px 0; background:linear-gradient(135deg, rgba(99,102,241,0.1), rgba(6,182,212,0.1)); border:1px solid rgba(99,102,241,0.2); border-radius:16px; }
+        .equation .formula { font-size:1.4rem; font-weight:800; color:var(--text); letter-spacing:1px; }
+        .equation .formula span.eq-blue { color:var(--blue); }
+        .equation .formula span.eq-rose { color:var(--rose); }
+        .equation .formula span.eq-emerald { color:var(--emerald); }
+        .equation .sub { font-size:0.82rem; color:var(--text2); margin-top:10px; }
+
+        /* Key Points */
+        .key-points { background:linear-gradient(135deg, rgba(16,185,129,0.06), rgba(6,182,212,0.06)); border:1px solid rgba(16,185,129,0.2); border-radius:16px; padding:28px 32px; margin:28px 0; }
+        .key-points h3 { color:var(--emerald); font-size:1rem; margin-bottom:16px; }
+        .key-points li { margin-bottom:10px; }
+
+        /* Memory Tips */
+        .memory-tips { background:linear-gradient(135deg, rgba(245,158,11,0.06), rgba(244,63,94,0.06)); border:1px solid rgba(245,158,11,0.2); border-radius:16px; padding:28px 32px; margin:28px 0; }
+        .memory-tips h3 { color:var(--amber); font-size:1rem; margin-bottom:16px; }
+        .memory-tips li { margin-bottom:10px; }
+
+        /* Example */
+        .example { background:rgba(139,92,246,0.06); border:1px solid rgba(139,92,246,0.2); border-radius:16px; padding:28px 32px; margin:28px 0; }
+        .example h3 { color:var(--violet); margin-top:0; margin-bottom:16px; }
+
+        /* Quiz Section */
+        .quiz-section { margin-top:48px; }
+        .quiz-section h2 { font-size:1.5rem; font-weight:800; margin-bottom:8px; }
+        .quiz-section .subtitle { color:var(--text2); margin-bottom:24px; }
+        .q-card { background:var(--bg-card); backdrop-filter:blur(16px); border:1px solid var(--border); border-radius:16px; padding:28px 30px; margin-bottom:20px; transition:border-color 0.3s; }
+        .q-card.correct { border-color:var(--emerald) !important; }
+        .q-card.wrong { border-color:var(--rose) !important; }
+        .q-num { font-size:0.75rem; font-weight:700; color:var(--blue); text-transform:uppercase; letter-spacing:1.5px; margin-bottom:10px; }
+        .q-text { font-size:0.95rem; font-weight:600; color:var(--text); margin-bottom:16px; line-height:1.6; }
+        .q-options label { display:flex; align-items:flex-start; gap:12px; padding:10px 14px; margin-bottom:8px; border-radius:10px; cursor:pointer; transition:background 0.2s; font-size:0.9rem; color:var(--text2); }
+        .q-options label:hover { background:rgba(99,102,241,0.06); }
+        .q-options input[type="radio"] { margin-top:3px; accent-color:var(--blue); }
+        .q-feedback { margin-top:14px; padding:14px 18px; border-radius:10px; font-size:0.88rem; display:none; }
+        .q-feedback.show { display:block; }
+        .q-feedback.correct-fb { background:rgba(16,185,129,0.1); border:1px solid rgba(16,185,129,0.25); color:var(--emerald); }
+        .q-feedback.wrong-fb { background:rgba(244,63,94,0.1); border:1px solid rgba(244,63,94,0.25); color:var(--rose); }
+
+        /* TF Questions */
+        .tf-options { display:flex; gap:12px; margin-bottom:8px; }
+        .tf-options label { flex:1; display:flex; align-items:center; justify-content:center; gap:8px; padding:12px; border-radius:10px; cursor:pointer; border:1px solid var(--border); transition:all 0.2s; font-size:0.9rem; font-weight:600; }
+        .tf-options label:hover { border-color:var(--border-h); background:rgba(99,102,241,0.06); }
+        .tf-options input[type="radio"] { accent-color:var(--blue); }
+
+        /* Buttons */
+        .btn { display:inline-flex; align-items:center; gap:8px; padding:14px 32px; border:none; border-radius:12px; font-family:inherit; font-size:0.9rem; font-weight:700; cursor:pointer; transition:all 0.3s; }
+        .btn-primary { background:var(--grad); color:#fff; }
+        .btn-primary:hover { transform:translateY(-2px); box-shadow:0 8px 24px rgba(99,102,241,0.3); }
+        .btn-secondary { background:rgba(148,163,184,0.1); color:var(--text2); border:1px solid var(--border); }
+        .btn-secondary:hover { border-color:var(--border-h); color:var(--text); }
+
+        /* Results */
+        .results-box { background:var(--bg-card); backdrop-filter:blur(16px); border:1px solid var(--border); border-radius:16px; padding:32px; margin-top:24px; display:none; }
+        .results-box.show { display:block; animation:fadeUp .4s ease-out; }
+        .score-display { text-align:center; margin-bottom:24px; }
+        .score-display .score-num { font-size:3rem; font-weight:900; }
+        .score-display .score-num.good { color:var(--emerald); }
+        .score-display .score-num.ok { color:var(--amber); }
+        .score-display .score-num.bad { color:var(--rose); }
+        .score-display .score-label { color:var(--text2); font-size:0.9rem; }
+
+        /* Nav bottom */
+        .bottom-nav { display:flex; justify-content:space-between; align-items:center; margin-top:48px; padding-top:32px; border-top:1px solid var(--border); }
+        .bottom-nav a { color:var(--text2); text-decoration:none; font-weight:600; font-size:0.9rem; transition:color 0.3s; }
+        .bottom-nav a:hover { color:var(--blue); }
+
+        @keyframes fadeUp { from { opacity:0; transform:translateY(20px); } to { opacity:1; transform:translateY(0); } }
+
+        @media (max-width:768px) {
+            .wrapper { padding:24px 16px 60px; }
+            .section { padding:24px 20px; }
+            .toc { padding:20px 24px; }
+        }
+    </style>
+</head>
+<body>
+<div class="bg-orbs"><span></span><span></span></div>
+<div class="wrapper">
+
+<!-- Navigation -->
+<nav class="topnav">
+    <a href="index.html">🏠 Home</a>
+    <span class="sep">/</span>
+    <a href="ch01.html" style="color:var(--blue);">Chapter 1</a>
+    <span class="sep">/</span>
+    <a href="ch02.html">Chapter 2 →</a>
+    <span class="watermark" style="margin-left:auto; font-size:0.75rem; color:var(--blue); font-weight:600; letter-spacing:0.5px; background:rgba(99,102,241,0.08); padding:4px 10px; border-radius:8px; border:1px solid rgba(99,102,241,0.2);">✨ Made by Chill House</span>
+</nav>
+
+<!-- Header -->
+<div class="ch-header">
+    <div class="ch-badge">Chapter 01</div>
+    <h1>Accounting in Action</h1>
+    <p>Bab pertama dan paling fundamental. Di sini kamu akan belajar apa itu akuntansi, persamaan dasar akuntansi, cara menganalisis transaksi, dan cara membuat laporan keuangan. Semua bab berikutnya dibangun di atas dasar ini.</p>
+</div>
+
+<!-- TOC -->
+<div class="toc">
+    <h3>📑 Daftar Isi</h3>
+    <ol>
+        <li><a href="#s1">Apa Itu Akuntansi?</a></li>
+        <li><a href="#s2">Pengguna Informasi Akuntansi</a></li>
+        <li><a href="#s3">Etika dalam Bisnis & Akuntansi</a></li>
+        <li><a href="#s4">Standar Akuntansi: IFRS & GAAP</a></li>
+        <li><a href="#s5">Prinsip dan Asumsi Dasar Akuntansi</a></li>
+        <li><a href="#s6">Bentuk-Bentuk Organisasi Bisnis</a></li>
+        <li><a href="#s7">Persamaan Dasar Akuntansi (The Accounting Equation)</a></li>
+        <li><a href="#s8">Analisis Transaksi (Transaction Analysis)</a></li>
+        <li><a href="#s9">Laporan Keuangan (Financial Statements)</a></li>
+        <li><a href="#s10">Poin-Poin Penting</a></li>
+        <li><a href="#s11">Tips Menghafal</a></li>
+        <li><a href="#s12">Contoh Soal & Pembahasan</a></li>
+        <li><a href="#quiz">Latihan Soal Interaktif</a></li>
+    </ol>
+</div>
+
+<!-- ===================== SECTION 1 ===================== -->
+<div class="section" id="s1">
+    <h2><span class="icon">📖</span> 1. Apa Itu Akuntansi?</h2>
+    <p>Bayangkan kamu punya toko kecil. Setiap hari ada uang masuk dari pelanggan, ada juga uang keluar untuk bayar sewa, beli barang, gaji karyawan. Akuntansi adalah <strong>sistem</strong> yang membantu kamu mencatat, melacak, dan melaporkan semua aktivitas keuangan itu agar kamu tahu: apakah bisnis kamu untung atau rugi? Berapa total harta? Berapa hutang?</p>
+
+    <div class="highlight blue">
+        <h4>💡 Definisi Resmi</h4>
+        <p><strong>Accounting</strong> adalah proses yang terdiri dari tiga aktivitas utama: <strong>identifying</strong> (mengidentifikasi), <strong>recording</strong> (mencatat), dan <strong>communicating</strong> (mengkomunikasikan) peristiwa ekonomi dari suatu organisasi kepada pihak-pihak yang berkepentingan.</p>
+    </div>
+
+    <h3>Tiga Aktivitas Utama Akuntansi</h3>
+    <ol>
+        <li><strong>Identifying (Mengidentifikasi)</strong> — Memilih peristiwa mana yang dianggap sebagai <em>transaksi ekonomi</em>. Tidak semua kejadian dicatat. Hanya yang melibatkan uang/nilai ekonomi. Contoh: pembelian peralatan dicatat ✅, tapi mempekerjakan karyawan baru belum dicatat sampai ada gaji yang dibayar ❌.</li>
+        <li><strong>Recording (Mencatat)</strong> — Setelah diidentifikasi, transaksi dicatat secara sistematis dan kronologis. Ini mencakup <em>journalizing</em> (jurnal), <em>posting</em> (ke buku besar), dan <em>classifying</em> (mengelompokkan ke akun yang tepat).</li>
+        <li><strong>Communicating (Mengkomunikasikan)</strong> — Data yang sudah dicatat dikumpulkan dan disajikan dalam bentuk <strong>laporan keuangan (Financial Statements)</strong> agar dapat digunakan oleh pihak-pihak yang membutuhkan.</li>
+    </ol>
+
+    <div class="highlight emerald">
+        <h4>🔑 Perbedaan Bookkeeping vs Accounting</h4>
+        <p><strong>Bookkeeping</strong> hanya bagian dari akuntansi, yaitu aktivitas <em>recording</em> (pencatatan) saja. <strong>Accounting</strong> jauh lebih luas — mencakup analisis, interpretasi, dan pelaporan data keuangan untuk pengambilan keputusan.</p>
+    </div>
+</div>
+
+<!-- ===================== SECTION 2 ===================== -->
+<div class="section" id="s2">
+    <h2><span class="icon">👥</span> 2. Pengguna Informasi Akuntansi</h2>
+    <p>Informasi akuntansi dibutuhkan oleh banyak pihak. Mereka dibagi menjadi dua kelompok besar:</p>
+
+    <h3>A. Internal Users (Pengguna Internal)</h3>
+    <p>Orang-orang <strong>di dalam</strong> perusahaan yang menggunakan informasi akuntansi untuk mengelola bisnis:</p>
+    <ul>
+        <li><strong>Manajer Pemasaran</strong> — Butuh data untuk menentukan harga jual, anggaran iklan</li>
+        <li><strong>Manajer Produksi</strong> — Butuh data biaya produksi untuk menentukan apakah membuat sendiri atau beli dari luar</li>
+        <li><strong>Manajer Keuangan</strong> — Butuh data cash flow untuk menentukan apakah perlu pinjam uang atau tidak</li>
+        <li><strong>Manajer Sumber Daya Manusia</strong> — Butuh data gaji dan benefit karyawan</li>
+    </ul>
+    <p>Untuk internal users, akuntansi menyediakan <strong>Managerial Accounting</strong> (laporan internal yang lebih detail dan fleksibel).</p>
+
+    <h3>B. External Users (Pengguna Eksternal)</h3>
+    <p>Orang-orang <strong>di luar</strong> perusahaan yang membutuhkan informasi keuangan:</p>
+    <ul>
+        <li><strong>Investors (Penanam Modal)</strong> — Ingin tahu apakah perusahaan menguntungkan sebelum membeli saham</li>
+        <li><strong>Creditors (Kreditur/Bank)</strong> — Ingin tahu apakah perusahaan mampu membayar hutang</li>
+        <li><strong>Tax Authorities (Otoritas Pajak)</strong> — Ingin tahu penghasilan perusahaan untuk menghitung pajak</li>
+        <li><strong>Customers (Pelanggan)</strong> — Ingin tahu apakah perusahaan akan tetap beroperasi (garansi, layanan)</li>
+        <li><strong>Labour Unions (Serikat Pekerja)</strong> — Ingin tahu kondisi keuangan untuk negosiasi gaji</li>
+        <li><strong>Regulatory Agencies (Badan Pengatur)</strong> — Memastikan perusahaan mematuhi aturan</li>
+    </ul>
+    <p>Untuk external users, akuntansi menyediakan <strong>Financial Accounting</strong> — laporan keuangan yang distandarisasi (mengikuti IFRS atau GAAP).</p>
+</div>
+
+<!-- ===================== SECTION 3 ===================== -->
+<div class="section" id="s3">
+    <h2><span class="icon">⚖️</span> 3. Etika dalam Bisnis & Akuntansi</h2>
+    <p>Etika sangat penting dalam akuntansi karena keputusan bisnis bergantung pada kejujuran laporan keuangan. Jika laporan dipalsukan, banyak pihak dirugikan (investor kehilangan uang, karyawan kehilangan pekerjaan, dll).</p>
+
+    <div class="highlight rose">
+        <h4>⚠️ Skandal Besar yang Pernah Terjadi</h4>
+        <p>Kasus seperti <strong>Enron</strong> dan <strong>WorldCom</strong> menunjukkan betapa bahayanya ketika etika diabaikan. Perusahaan-perusahaan ini memalsukan laporan keuangan mereka, menyebabkan kerugian miliaran dolar bagi investor dan runtuhnya perusahaan.</p>
+    </div>
+
+    <p>Untuk menjaga integritas, ada standar etika yang harus dipatuhi oleh akuntan. Contohnya, <strong>Sarbanes-Oxley Act (SOX)</strong> di AS yang mewajibkan perusahaan publik memiliki kontrol internal yang ketat dan CEO/CFO bertanggung jawab secara personal atas keakuratan laporan keuangan.</p>
+</div>
+
+<!-- ===================== SECTION 4 ===================== -->
+<div class="section" id="s4">
+    <h2><span class="icon">🌐</span> 4. Standar Akuntansi: IFRS & GAAP</h2>
+    <p>Agar laporan keuangan bisa dipahami dan dibandingkan secara konsisten, diperlukan <strong>standar</strong> yang sama. Bayangkan kalau setiap perusahaan punya aturan sendiri — tidak mungkin bisa dibandingkan!</p>
+
+    <h3>IFRS (International Financial Reporting Standards)</h3>
+    <ul>
+        <li>Dikeluarkan oleh <strong>IASB (International Accounting Standards Board)</strong></li>
+        <li>Digunakan oleh <strong>lebih dari 115 negara</strong> di dunia (termasuk Uni Eropa, Australia, Indonesia)</li>
+        <li>Bersifat <strong>principles-based</strong> — memberikan panduan umum dan lebih fleksibel</li>
+    </ul>
+
+    <h3>GAAP (Generally Accepted Accounting Principles)</h3>
+    <ul>
+        <li>Dikeluarkan oleh <strong>FASB (Financial Accounting Standards Board)</strong></li>
+        <li>Digunakan terutama oleh <strong>Amerika Serikat</strong></li>
+        <li>Bersifat <strong>rules-based</strong> — lebih detail dan spesifik aturannya</li>
+    </ul>
+
+    <div class="highlight blue">
+        <h4>🔄 Konvergensi IFRS & GAAP</h4>
+        <p>IASB dan FASB bekerja sama untuk menyatukan kedua standar ini agar seluruh dunia menggunakan satu "bahasa akuntansi" yang sama. Proses ini disebut <strong>convergence</strong>. Mata kuliah ini menggunakan <strong>IFRS</strong>.</p>
+    </div>
+</div>
+
+<!-- ===================== SECTION 5 ===================== -->
+<div class="section" id="s5">
+    <h2><span class="icon">📐</span> 5. Prinsip dan Asumsi Dasar Akuntansi</h2>
+    <p>Sebelum mulai mencatat transaksi, kamu harus paham dulu "aturan main"-nya. Ada beberapa prinsip dan asumsi fundamental:</p>
+
+    <h3>A. Measurement Principles (Prinsip Pengukuran)</h3>
+
+    <h4>1. Historical Cost Principle (Prinsip Biaya Historis)</h4>
+    <p>Aset dicatat berdasarkan <strong>harga saat pertama kali dibeli</strong>. Contoh: kamu beli gedung seharga Rp 1 Miliar. Meskipun 5 tahun kemudian harganya naik jadi Rp 1,5 Miliar, di buku kamu tetap tercatat Rp 1 Miliar (harga asal).</p>
+    <p><strong>Kenapa?</strong> Karena harga beli bisa dibuktikan dan diverifikasi (ada bukti transaksi). Ini disebut juga sebagai informasi yang <em>faithfully represented</em>.</p>
+
+    <h4>2. Fair Value Principle (Prinsip Nilai Wajar)</h4>
+    <p>Beberapa aset boleh dicatat berdasarkan <strong>harga pasar saat ini</strong> (berapa harganya kalau dijual sekarang). Contoh: investasi saham sering dicatat pada fair value karena harganya mudah diketahui dari bursa saham.</p>
+    <p><strong>Kenapa?</strong> Karena informasi harga terkini lebih <em>relevant</em> (relevan) untuk pengambilan keputusan.</p>
+
+    <div class="table-wrap">
+        <table>
+            <tr><th>Aspek</th><th>Historical Cost</th><th>Fair Value</th></tr>
+            <tr><td>Dicatat berdasarkan</td><td>Harga beli awal</td><td>Harga pasar saat ini</td></tr>
+            <tr><td>Kelebihan</td><td>Bisa dibuktikan (reliable)</td><td>Lebih relevan</td></tr>
+            <tr><td>Contoh penggunaan</td><td>Tanah, gedung, peralatan</td><td>Investasi saham</td></tr>
+        </table>
+    </div>
+
+    <h3>B. Assumptions (Asumsi Dasar)</h3>
+
+    <h4>1. Monetary Unit Assumption</h4>
+    <p>Hanya transaksi yang bisa diukur dengan <strong>satuan uang</strong> yang dicatat. Contoh: beli peralatan Rp 5 juta → dicatat ✅. Kualitas kepemimpinan CEO yang bagus → tidak dicatat ❌ (karena tidak bisa diukur dengan uang). Mata uang yang dipakai juga diasumsikan <strong>stabil nilainya</strong> (tidak memperhitungkan inflasi).</p>
+
+    <h4>2. Economic Entity Assumption</h4>
+    <p>Aktivitas keuangan <strong>perusahaan harus dipisahkan</strong> dari aktivitas keuangan pemiliknya atau perusahaan lain. Contoh: jika kamu punya toko roti, uang toko roti tidak boleh dicampur dengan uang pribadimu. Ini disebut juga <strong>"separate entity concept"</strong>.</p>
+
+    <h4>3. Going Concern Assumption</h4>
+    <p>Diasumsikan perusahaan akan <strong>terus beroperasi</strong> dalam waktu yang cukup lama (tidak akan segera bangkrut). Asumsi ini penting karena memengaruhi cara kita menilai aset — jika perusahaan mau tutup, aset harus dinilai berdasarkan harga jual cepat (biasanya lebih rendah).</p>
+</div>
+
+<!-- ===================== SECTION 6 ===================== -->
+<div class="section" id="s6">
+    <h2><span class="icon">🏢</span> 6. Bentuk-Bentuk Organisasi Bisnis</h2>
+    <p>Ada tiga bentuk utama organisasi bisnis. Perbedaannya terletak pada kepemilikan, tanggung jawab, dan cara perpajakan:</p>
+
+    <div class="table-wrap">
+        <table>
+            <tr>
+                <th>Aspek</th>
+                <th>Proprietorship</th>
+                <th>Partnership</th>
+                <th>Corporation</th>
+            </tr>
+            <tr>
+                <td><strong>Pemilik</strong></td>
+                <td>1 orang</td>
+                <td>2 orang atau lebih</td>
+                <td>Banyak pemegang saham (shareholders)</td>
+            </tr>
+            <tr>
+                <td><strong>Tanggung jawab</strong></td>
+                <td>Unlimited (harta pribadi bisa disita)</td>
+                <td>Unlimited (harta pribadi bisa disita)</td>
+                <td>Limited (hanya sebatas investasi)</td>
+            </tr>
+            <tr>
+                <td><strong>Badan hukum terpisah?</strong></td>
+                <td>Tidak</td>
+                <td>Tidak</td>
+                <td>Ya (badan hukum sendiri)</td>
+            </tr>
+            <tr>
+                <td><strong>Pajak</strong></td>
+                <td>Pajak pribadi pemilik</td>
+                <td>Pajak pribadi masing-masing partner</td>
+                <td>Pajak ganda (perusahaan + dividen pemegang saham)</td>
+            </tr>
+            <tr>
+                <td><strong>Contoh</strong></td>
+                <td>Warung makan, salon</td>
+                <td>Firma hukum, kantor akuntan</td>
+                <td>PT Telkom, Apple Inc.</td>
+            </tr>
+        </table>
+    </div>
+
+    <div class="highlight amber">
+        <h4>📌 Catatan Penting</h4>
+        <p>Dalam mata kuliah ini, fokus utama adalah pada <strong>Corporation</strong> karena bentuk bisnis inilah yang paling banyak diatur oleh standar akuntansi (IFRS). Ekuitas pada corporation disebut <strong>Share Capital</strong> (modal saham) dan <strong>Retained Earnings</strong> (laba ditahan).</p>
+    </div>
+</div>
+
+<!-- ===================== SECTION 7 ===================== -->
+<div class="section" id="s7">
+    <h2><span class="icon">⚡</span> 7. Persamaan Dasar Akuntansi (The Accounting Equation)</h2>
+    <p>Ini adalah <strong>jantung dari seluruh akuntansi</strong>. Semua yang kamu pelajari dari chapter 1 sampai 5 dibangun di atas persamaan ini. Kamu WAJIB paham 100%.</p>
+
+    <div class="equation">
+        <div class="formula">
+            <span class="eq-blue">Assets</span> = <span class="eq-rose">Liabilities</span> + <span class="eq-emerald">Equity</span>
+        </div>
+        <div class="sub">Harta = Kewajiban + Modal Pemilik</div>
+    </div>
+
+    <h3>Penjelasan Setiap Komponen</h3>
+
+    <h4>Assets (Harta/Aset)</h4>
+    <p>Semua sumber daya yang <strong>dimiliki perusahaan</strong> dan memiliki nilai ekonomi di masa depan. Contoh:</p>
+    <ul>
+        <li><strong>Cash</strong> — Uang tunai / di bank</li>
+        <li><strong>Accounts Receivable</strong> — Piutang (uang yang belum diterima dari pelanggan)</li>
+        <li><strong>Supplies</strong> — Perlengkapan (kertas, tinta, dll)</li>
+        <li><strong>Equipment</strong> — Peralatan (komputer, mesin, furniture)</li>
+        <li><strong>Prepaid Insurance</strong> — Asuransi dibayar di muka</li>
+    </ul>
+
+    <h4>Liabilities (Kewajiban/Hutang)</h4>
+    <p>Semua <strong>hutang atau kewajiban</strong> perusahaan kepada pihak lain. Ini adalah klaim dari <em>kreditur</em> atas aset perusahaan. Contoh:</p>
+    <ul>
+        <li><strong>Accounts Payable</strong> — Hutang usaha (belum bayar ke pemasok)</li>
+        <li><strong>Notes Payable</strong> — Hutang wesel (hutang tertulis/pinjaman bank)</li>
+        <li><strong>Salaries and Wages Payable</strong> — Gaji yang masih harus dibayar</li>
+        <li><strong>Unearned Revenue</strong> — Pendapatan diterima di muka (sudah terima uang tapi belum memberikan jasa/barang)</li>
+        <li><strong>Interest Payable</strong> — Bunga yang masih harus dibayar</li>
+    </ul>
+
+    <h4>Equity (Ekuitas/Modal)</h4>
+    <p>Klaim <strong>pemilik</strong> atas aset perusahaan setelah dikurangi semua kewajiban. Ini terdiri dari:</p>
+    <ul>
+        <li><strong>Share Capital (Ordinary)</strong> — Modal yang disetorkan oleh pemegang saham saat membeli saham perusahaan</li>
+        <li><strong>Retained Earnings</strong> — Laba bersih yang <em>ditahan</em> (tidak dibagikan sebagai dividen) dan diakumulasi dari tahun ke tahun</li>
+    </ul>
+
+    <div class="highlight blue">
+        <h4>📌 Apa yang Memengaruhi Retained Earnings?</h4>
+        <p>Retained Earnings dipengaruhi oleh tiga hal:</p>
+        <ul>
+            <li><strong>Revenues (+)</strong> — Pendapatan dari kegiatan utama bisnis → <strong>menambah</strong> Retained Earnings</li>
+            <li><strong>Expenses (−)</strong> — Biaya yang dikeluarkan untuk menjalankan bisnis → <strong>mengurangi</strong> Retained Earnings</li>
+            <li><strong>Dividends (−)</strong> — Pembagian laba kepada pemegang saham → <strong>mengurangi</strong> Retained Earnings</li>
+        </ul>
+    </div>
+
+    <h3>Persamaan Akuntansi yang Diperluas</h3>
+    <div class="equation">
+        <div class="formula" style="font-size:1.1rem;">
+            <span class="eq-blue">Assets</span> = <span class="eq-rose">Liabilities</span> + <span class="eq-emerald">Share Capital</span> + <span class="eq-emerald">Retained Earnings</span> + <span class="eq-emerald">Revenues</span> − <span class="eq-emerald">Expenses</span> − <span class="eq-emerald">Dividends</span>
+        </div>
+    </div>
+
+    <div class="highlight emerald">
+        <h4>🔑 Aturan Fundamental</h4>
+        <p>Persamaan ini <strong>SELALU harus seimbang</strong> setelah setiap transaksi. Jika sisi kiri berubah, sisi kanan juga harus berubah dengan jumlah yang sama agar tetap balance. Ini disebut <strong>dual effect</strong> (efek ganda) — setiap transaksi minimal memengaruhi dua akun.</p>
+    </div>
+</div>
+
+<!-- ===================== SECTION 8 ===================== -->
+<div class="section" id="s8">
+    <h2><span class="icon">🔍</span> 8. Analisis Transaksi (Transaction Analysis)</h2>
+    <p>Sekarang kita praktikkan persamaan akuntansi dengan menganalisis transaksi bisnis nyata. Setiap transaksi harus dianalisis efeknya terhadap Assets, Liabilities, dan Equity.</p>
+
+    <div class="highlight amber">
+        <h4>📌 Aturan Penting</h4>
+        <ul>
+            <li>Setiap transaksi memiliki <strong>dual effect</strong> (minimal memengaruhi 2 akun)</li>
+            <li>Persamaan <strong>SELALU harus tetap seimbang</strong> setelah setiap transaksi</li>
+        </ul>
+    </div>
+
+    <h3>Contoh Kasus: Perusahaan Jasa "Softbyte"</h3>
+
+    <div class="example">
+        <h3>Transaksi 1: Investasi Pemilik</h3>
+        <p><strong>Kejadian:</strong> Ray Neal menginvestasikan uang tunai €15,000 ke perusahaan Softbyte dengan mendapatkan ordinary shares.</p>
+        <p><strong>Analisis:</strong></p>
+        <ul>
+            <li>Cash (Asset) <strong>bertambah</strong> +€15,000</li>
+            <li>Share Capital—Ordinary (Equity) <strong>bertambah</strong> +€15,000</li>
+        </ul>
+        <p>✅ Assets (€15,000) = Liabilities (€0) + Equity (€15,000) → <strong>SEIMBANG</strong></p>
+    </div>
+
+    <div class="example">
+        <h3>Transaksi 2: Beli Komputer Secara Kredit</h3>
+        <p><strong>Kejadian:</strong> Softbyte membeli peralatan komputer seharga €7,000 secara kredit (hutang).</p>
+        <p><strong>Analisis:</strong></p>
+        <ul>
+            <li>Equipment (Asset) <strong>bertambah</strong> +€7,000</li>
+            <li>Accounts Payable (Liability) <strong>bertambah</strong> +€7,000</li>
+        </ul>
+        <p>✅ Assets (€22,000) = Liabilities (€7,000) + Equity (€15,000) → <strong>SEIMBANG</strong></p>
+    </div>
+
+    <div class="example">
+        <h3>Transaksi 3: Menerima Pendapatan Tunai</h3>
+        <p><strong>Kejadian:</strong> Softbyte menerima €1,200 tunai dari jasa yang telah diberikan kepada pelanggan.</p>
+        <p><strong>Analisis:</strong></p>
+        <ul>
+            <li>Cash (Asset) <strong>bertambah</strong> +€1,200</li>
+            <li>Service Revenue (Revenue → Equity) <strong>bertambah</strong> +€1,200</li>
+        </ul>
+        <p><em>Revenue menambah Retained Earnings → menambah Equity</em></p>
+    </div>
+
+    <div class="example">
+        <h3>Transaksi 4: Membayar Beban</h3>
+        <p><strong>Kejadian:</strong> Softbyte membayar beban sewa €600, gaji €900, dan utilitas (listrik/air) €200.</p>
+        <p><strong>Analisis setiap pembayaran beban:</strong></p>
+        <ul>
+            <li>Cash (Asset) <strong>berkurang</strong></li>
+            <li>Expense (→ mengurangi Equity) <strong>bertambah</strong></li>
+        </ul>
+        <p><em>Expenses mengurangi Retained Earnings → mengurangi Equity</em></p>
+    </div>
+
+    <div class="example">
+        <h3>Transaksi 5: Membayar Dividen</h3>
+        <p><strong>Kejadian:</strong> Softbyte membayar dividen €1,300 kepada pemegang saham.</p>
+        <p><strong>Analisis:</strong></p>
+        <ul>
+            <li>Cash (Asset) <strong>berkurang</strong> −€1,300</li>
+            <li>Dividends (→ mengurangi Equity) <strong>bertambah</strong> +€1,300</li>
+        </ul>
+        <p><em>Dividends BUKAN expense! Dividen adalah pembagian laba, bukan biaya operasional.</em></p>
+    </div>
+
+    <div class="highlight rose">
+        <h4>⚠️ Hati-hati!</h4>
+        <p><strong>Dividends ≠ Expenses.</strong> Dividends adalah pembagian laba kepada pemegang saham, BUKAN biaya menjalankan bisnis. Keduanya memang mengurangi Equity, tapi perlakuannya berbeda di laporan keuangan.</p>
+    </div>
+</div>
+
+<!-- ===================== SECTION 9 ===================== -->
+<div class="section" id="s9">
+    <h2><span class="icon">📊</span> 9. Laporan Keuangan (Financial Statements)</h2>
+    <p>Setelah semua transaksi dianalisis dan dicatat, hasilnya disajikan dalam <strong>4 laporan keuangan utama + 1 laporan tambahan</strong>. Urutan pembuatannya penting karena satu laporan menyediakan data untuk laporan berikutnya.</p>
+
+    <div class="highlight blue">
+        <h4>📌 Urutan Pembuatan (WAJIB diingat!)</h4>
+        <ol>
+            <li><strong>Income Statement</strong> → menghasilkan angka Net Income/Loss</li>
+            <li><strong>Retained Earnings Statement</strong> → menggunakan Net Income dari langkah 1</li>
+            <li><strong>Statement of Financial Position</strong> → menggunakan ending Retained Earnings dari langkah 2</li>
+            <li><strong>Statement of Cash Flows</strong> → melengkapi informasi arus kas</li>
+        </ol>
+    </div>
+
+    <h3>1. Income Statement (Laporan Laba Rugi)</h3>
+    <p>Melaporkan <strong>revenues</strong> dan <strong>expenses</strong> selama satu periode tertentu untuk menghitung <strong>laba bersih (Net Income)</strong> atau rugi bersih (Net Loss).</p>
+    <ul>
+        <li>Heading: Nama perusahaan, "Income Statement", Periode (contoh: "For the Month Ended September 30, 2025")</li>
+        <li>Rumus: <strong>Revenues − Expenses = Net Income (atau Net Loss)</strong></li>
+    </ul>
+
+    <h3>2. Retained Earnings Statement</h3>
+    <p>Melaporkan <strong>perubahan pada Retained Earnings</strong> selama satu periode.</p>
+    <ul>
+        <li>Dimulai dari <strong>Beginning Retained Earnings</strong> (saldo awal)</li>
+        <li>Ditambah <strong>Net Income</strong> (atau dikurangi Net Loss)</li>
+        <li>Dikurangi <strong>Dividends</strong></li>
+        <li>Menghasilkan <strong>Ending Retained Earnings</strong></li>
+    </ul>
+
+    <h3>3. Statement of Financial Position / Balance Sheet (Neraca)</h3>
+    <p>Melaporkan <strong>Assets, Liabilities, dan Equity</strong> pada <strong>satu titik waktu tertentu</strong> (bukan selama periode).</p>
+    <ul>
+        <li>Heading menggunakan "As at [tanggal]" (bukan "For the Month Ended...")</li>
+        <li>Harus memenuhi persamaan: <strong>Assets = Liabilities + Equity</strong></li>
+    </ul>
+
+    <h3>4. Statement of Cash Flows (Laporan Arus Kas)</h3>
+    <p>Melaporkan <strong>aliran masuk dan keluar uang tunai</strong> selama satu periode, dikelompokkan menjadi:</p>
+    <ul>
+        <li><strong>Operating Activities</strong> — Arus kas dari kegiatan operasional utama (terima pembayaran dari pelanggan, bayar gaji, dll)</li>
+        <li><strong>Investing Activities</strong> — Arus kas dari pembelian/penjualan aset jangka panjang (beli/jual peralatan, tanah, dll)</li>
+        <li><strong>Financing Activities</strong> — Arus kas dari pendanaan (terima investasi dari pemilik, pinjam dari bank, bayar dividen, dll)</li>
+    </ul>
+
+    <h3>5. Comprehensive Income Statement</h3>
+    <p>Laporan yang menunjukkan Net Income <strong>ditambah</strong> item-item pendapatan komprehensif lainnya (Other Comprehensive Income), seperti keuntungan/kerugian dari perubahan kurs mata uang asing yang belum direalisasi.</p>
+
+    <div class="highlight amber">
+        <h4>📌 Perbedaan Penting: Periode vs Titik Waktu</h4>
+        <ul>
+            <li><strong>"For the Month Ended..."</strong> → digunakan oleh Income Statement, Retained Earnings Statement, Statement of Cash Flows (mencakup PERIODE waktu)</li>
+            <li><strong>"As at [tanggal]..."</strong> → digunakan oleh Statement of Financial Position (menunjukkan kondisi pada SATU TITIK waktu)</li>
+        </ul>
+    </div>
+</div>
+
+<!-- ===================== SECTION 10 ===================== -->
+<div class="section" id="s10">
+    <div class="key-points">
+        <h3>🔑 POIN-POIN PENTING CHAPTER 1</h3>
+        <ol>
+            <li><strong>Accounting = Identifying + Recording + Communicating</strong> peristiwa ekonomi</li>
+            <li><strong>Internal Users</strong> menggunakan managerial accounting; <strong>External Users</strong> menggunakan financial accounting</li>
+            <li><strong>IFRS</strong> (IASB) digunakan global; <strong>GAAP</strong> (FASB) digunakan AS</li>
+            <li><strong>Historical Cost</strong> = catat harga beli awal; <strong>Fair Value</strong> = catat harga pasar saat ini</li>
+            <li><strong>Monetary Unit Assumption</strong>: hanya yang bisa diukur uang yang dicatat</li>
+            <li><strong>Economic Entity Assumption</strong>: keuangan bisnis & pribadi HARUS dipisah</li>
+            <li><strong>Assets = Liabilities + Equity</strong> — ini HARUS SELALU BALANCE</li>
+            <li><strong>Revenue menambah Equity</strong>; <strong>Expenses & Dividends mengurangi Equity</strong></li>
+            <li><strong>Dividends ≠ Expenses</strong> — dividen adalah pembagian laba, bukan biaya operasional</li>
+            <li>Urutan laporan: <strong>Income Statement → Retained Earnings → Statement of Financial Position → Cash Flows</strong></li>
+            <li>Statement of Financial Position menggunakan <strong>"As at"</strong> (titik waktu), bukan "For the period"</li>
+            <li>Setiap transaksi memiliki <strong>dual effect</strong> — minimal memengaruhi 2 akun</li>
+        </ol>
+    </div>
+</div>
+
+<!-- ===================== SECTION 11 ===================== -->
+<div class="section" id="s11">
+    <div class="memory-tips">
+        <h3>🧠 TIPS MENGHAFAL</h3>
+        <ol>
+            <li><strong>"ALE"</strong> → Assets = Liabilities + Equity. Ingat rumus ini seperti menghafal nama orang: <em>ALE</em>.</li>
+            <li><strong>"RED"</strong> → Revenues (+), Expenses (−), Dividends (−) memengaruhi Retained Earnings. Revenue menambah, sisanya mengurangi. <em>Expenses & Dividends = pengurangan, keduanya huruf awalnya E & D!</em></li>
+            <li><strong>"IRC"</strong> → Identifying, Recording, Communicating — tiga aktivitas akuntansi.</li>
+            <li><strong>"I sebelum R sebelum B sebelum C"</strong> → Urutan laporan keuangan: <em>Income Statement → Retained Earnings → Balance Sheet (Statement of Financial Position) → Cash Flows</em>.</li>
+            <li><strong>Analogi Kue</strong> → Bayangkan perusahaan punya kue (Assets). Kue ini milik dua pihak: kreditur (Liabilities = potongan mereka) dan pemilik (Equity = sisa potongan). Total kue selalu utuh = Liabilities + Equity.</li>
+            <li><strong>"Proprietorship = 1 orang, Partnership = 2+ orang, Corporation = Banyak saham"</strong> — ingat dari yang paling sederhana.</li>
+            <li><strong>"As at" = Foto/Snapshot</strong> → Statement of Financial Position seperti foto kondisi keuangan pada satu tanggal. <strong>"For the period" = Video</strong> → Income Statement seperti video yang merekam apa yang terjadi selama periode.</li>
+        </ol>
+    </div>
+</div>
+
+<!-- ===================== SECTION 12 ===================== -->
+<div class="section" id="s12">
+    <h2><span class="icon">📝</span> 12. Contoh Soal & Pembahasan</h2>
+
+    <div class="example">
+        <h3>Soal PG 1</h3>
+        <p><strong>Manakah yang termasuk aktivitas akuntansi?</strong></p>
+        <p>A. Identifying, Recording, Communicating<br>
+        B. Planning, Organizing, Controlling<br>
+        C. Analyzing, Investing, Operating<br>
+        D. Recording, Classifying, Investing</p>
+        <p><strong>Jawaban: A</strong></p>
+        <p><strong>Pembahasan:</strong> Tiga aktivitas utama akuntansi adalah Identifying (mengidentifikasi transaksi ekonomi), Recording (mencatatnya secara sistematis), dan Communicating (menyajikan hasilnya melalui laporan keuangan). Pilihan B adalah fungsi manajemen, bukan akuntansi.</p>
+    </div>
+
+    <div class="example">
+        <h3>Soal PG 2</h3>
+        <p><strong>Jika total Assets adalah €50,000 dan total Liabilities adalah €20,000, berapa Equity?</strong></p>
+        <p>A. €70,000 &nbsp; B. €30,000 &nbsp; C. €20,000 &nbsp; D. €50,000</p>
+        <p><strong>Jawaban: B (€30,000)</strong></p>
+        <p><strong>Pembahasan:</strong> Menggunakan persamaan A = L + E → €50,000 = €20,000 + E → E = €30,000.</p>
+    </div>
+
+    <div class="example">
+        <h3>Soal Benar/Salah 1</h3>
+        <p><strong>"Dividends dianggap sebagai Expenses karena keduanya mengurangi Equity."</strong></p>
+        <p><strong>Jawaban: SALAH</strong></p>
+        <p><strong>Alasan:</strong> Meskipun Dividends dan Expenses sama-sama mengurangi Equity (khususnya Retained Earnings), keduanya berbeda sifatnya. Expenses adalah biaya yang terjadi untuk menghasilkan pendapatan (biaya operasional). Dividends adalah pembagian laba kepada pemegang saham dan BUKAN biaya operasional. Dividends tidak dilaporkan di Income Statement.</p>
+    </div>
+
+    <div class="example">
+        <h3>Soal Benar/Salah 2</h3>
+        <p><strong>"Statement of Financial Position melaporkan Assets, Liabilities, dan Equity untuk satu periode waktu tertentu."</strong></p>
+        <p><strong>Jawaban: SALAH</strong></p>
+        <p><strong>Alasan:</strong> Statement of Financial Position (Neraca) melaporkan posisi keuangan pada <strong>satu titik waktu</strong> tertentu (misalnya "As at December 31, 2025"), BUKAN untuk satu periode waktu. Yang melaporkan untuk satu periode adalah Income Statement, Retained Earnings Statement, dan Statement of Cash Flows.</p>
+    </div>
+</div>
+
+<!-- ===================== QUIZ SECTION ===================== -->
+<div class="quiz-section" id="quiz">
+    <h2>🎯 Latihan Soal Interaktif — Chapter 1</h2>
+    <p class="subtitle">Kerjakan semua soal, lalu klik "Lihat Hasil" untuk melihat skor dan pembahasanmu.</p>
+
+    <form id="quizForm">
+        <!-- Q1 -->
+        <div class="q-card" id="q1">
+            <div class="q-num">Soal 1 — Pilihan Ganda</div>
+            <div class="q-text">Accounting terdiri dari tiga aktivitas utama. Manakah urutan yang benar?</div>
+            <div class="q-options">
+                <label><input type="radio" name="q1" value="a"> Recording, Identifying, Communicating</label>
+                <label><input type="radio" name="q1" value="b"> Identifying, Recording, Communicating</label>
+                <label><input type="radio" name="q1" value="c"> Communicating, Recording, Identifying</label>
+                <label><input type="radio" name="q1" value="d"> Investing, Recording, Reporting</label>
+            </div>
+            <div class="q-feedback" id="fb1"></div>
+        </div>
+
+        <!-- Q2 -->
+        <div class="q-card" id="q2">
+            <div class="q-num">Soal 2 — Pilihan Ganda</div>
+            <div class="q-text">Siapakah yang termasuk External Users dari informasi akuntansi?</div>
+            <div class="q-options">
+                <label><input type="radio" name="q2" value="a"> Manajer Produksi</label>
+                <label><input type="radio" name="q2" value="b"> CEO Perusahaan</label>
+                <label><input type="radio" name="q2" value="c"> Investors dan Creditors</label>
+                <label><input type="radio" name="q2" value="d"> Manajer Keuangan</label>
+            </div>
+            <div class="q-feedback" id="fb2"></div>
+        </div>
+
+        <!-- Q3 -->
+        <div class="q-card" id="q3">
+            <div class="q-num">Soal 3 — Pilihan Ganda</div>
+            <div class="q-text">IFRS dikeluarkan oleh lembaga mana?</div>
+            <div class="q-options">
+                <label><input type="radio" name="q3" value="a"> FASB (Financial Accounting Standards Board)</label>
+                <label><input type="radio" name="q3" value="b"> IASB (International Accounting Standards Board)</label>
+                <label><input type="radio" name="q3" value="c"> SEC (Securities and Exchange Commission)</label>
+                <label><input type="radio" name="q3" value="d"> AICPA (American Institute of CPAs)</label>
+            </div>
+            <div class="q-feedback" id="fb3"></div>
+        </div>
+
+        <!-- Q4 -->
+        <div class="q-card" id="q4">
+            <div class="q-num">Soal 4 — Pilihan Ganda</div>
+            <div class="q-text">Berdasarkan Historical Cost Principle, sebuah gedung yang dibeli seharga Rp 500 juta dan sekarang bernilai pasar Rp 700 juta, dicatat di buku sebesar...</div>
+            <div class="q-options">
+                <label><input type="radio" name="q4" value="a"> Rp 700 juta</label>
+                <label><input type="radio" name="q4" value="b"> Rp 500 juta</label>
+                <label><input type="radio" name="q4" value="c"> Rp 600 juta (rata-rata)</label>
+                <label><input type="radio" name="q4" value="d"> Rp 200 juta (selisih)</label>
+            </div>
+            <div class="q-feedback" id="fb4"></div>
+        </div>
+
+        <!-- Q5 -->
+        <div class="q-card" id="q5">
+            <div class="q-num">Soal 5 — Pilihan Ganda</div>
+            <div class="q-text">Economic Entity Assumption mengharuskan bahwa...</div>
+            <div class="q-options">
+                <label><input type="radio" name="q5" value="a"> Semua transaksi dicatat dalam satuan uang</label>
+                <label><input type="radio" name="q5" value="b"> Perusahaan akan terus beroperasi selamanya</label>
+                <label><input type="radio" name="q5" value="c"> Keuangan perusahaan harus dipisahkan dari keuangan pemilik</label>
+                <label><input type="radio" name="q5" value="d"> Semua aset dicatat pada harga beli</label>
+            </div>
+            <div class="q-feedback" id="fb5"></div>
+        </div>
+
+        <!-- Q6 -->
+        <div class="q-card" id="q6">
+            <div class="q-num">Soal 6 — Pilihan Ganda</div>
+            <div class="q-text">Jika Assets = €80,000, Liabilities = €35,000, dan Share Capital = €20,000, berapakah Retained Earnings?</div>
+            <div class="q-options">
+                <label><input type="radio" name="q6" value="a"> €45,000</label>
+                <label><input type="radio" name="q6" value="b"> €25,000</label>
+                <label><input type="radio" name="q6" value="c"> €55,000</label>
+                <label><input type="radio" name="q6" value="d"> €15,000</label>
+            </div>
+            <div class="q-feedback" id="fb6"></div>
+        </div>
+
+        <!-- Q7 -->
+        <div class="q-card" id="q7">
+            <div class="q-num">Soal 7 — Pilihan Ganda</div>
+            <div class="q-text">Manakah yang MENAMBAH Retained Earnings?</div>
+            <div class="q-options">
+                <label><input type="radio" name="q7" value="a"> Expenses</label>
+                <label><input type="radio" name="q7" value="b"> Dividends</label>
+                <label><input type="radio" name="q7" value="c"> Revenues</label>
+                <label><input type="radio" name="q7" value="d"> Liabilities</label>
+            </div>
+            <div class="q-feedback" id="fb7"></div>
+        </div>
+
+        <!-- Q8 -->
+        <div class="q-card" id="q8">
+            <div class="q-num">Soal 8 — Pilihan Ganda</div>
+            <div class="q-text">Laporan keuangan yang menunjukkan posisi Assets, Liabilities, dan Equity pada satu titik waktu tertentu adalah...</div>
+            <div class="q-options">
+                <label><input type="radio" name="q8" value="a"> Income Statement</label>
+                <label><input type="radio" name="q8" value="b"> Statement of Cash Flows</label>
+                <label><input type="radio" name="q8" value="c"> Retained Earnings Statement</label>
+                <label><input type="radio" name="q8" value="d"> Statement of Financial Position</label>
+            </div>
+            <div class="q-feedback" id="fb8"></div>
+        </div>
+
+        <!-- Q9 -->
+        <div class="q-card" id="q9">
+            <div class="q-num">Soal 9 — Pilihan Ganda</div>
+            <div class="q-text">Pada Corporation, tanggung jawab pemegang saham atas hutang perusahaan bersifat...</div>
+            <div class="q-options">
+                <label><input type="radio" name="q9" value="a"> Unlimited liability</label>
+                <label><input type="radio" name="q9" value="b"> Limited liability (sebatas investasi)</label>
+                <label><input type="radio" name="q9" value="c"> Tidak ada tanggung jawab sama sekali</label>
+                <label><input type="radio" name="q9" value="d"> Bergantung pada kontrak</label>
+            </div>
+            <div class="q-feedback" id="fb9"></div>
+        </div>
+
+        <!-- Q10 -->
+        <div class="q-card" id="q10">
+            <div class="q-num">Soal 10 — Pilihan Ganda</div>
+            <div class="q-text">Perusahaan membeli peralatan €5,000 secara tunai. Apa pengaruhnya terhadap persamaan akuntansi?</div>
+            <div class="q-options">
+                <label><input type="radio" name="q10" value="a"> Assets bertambah €5,000 dan Equity bertambah €5,000</label>
+                <label><input type="radio" name="q10" value="b"> Assets bertambah €5,000 dan Liabilities bertambah €5,000</label>
+                <label><input type="radio" name="q10" value="c"> Total Assets tidak berubah (satu naik, satu turun)</label>
+                <label><input type="radio" name="q10" value="d"> Assets berkurang €5,000 dan Equity berkurang €5,000</label>
+            </div>
+            <div class="q-feedback" id="fb10"></div>
+        </div>
+
+        <!-- TF1 -->
+        <div class="q-card" id="q11">
+            <div class="q-num">Soal 11 — Benar / Salah</div>
+            <div class="q-text">"Bookkeeping dan Accounting adalah hal yang sama."</div>
+            <div class="tf-options">
+                <label><input type="radio" name="q11" value="b"> Benar</label>
+                <label><input type="radio" name="q11" value="s"> Salah</label>
+            </div>
+            <div class="q-feedback" id="fb11"></div>
+        </div>
+
+        <!-- TF2 -->
+        <div class="q-card" id="q12">
+            <div class="q-num">Soal 12 — Benar / Salah</div>
+            <div class="q-text">"Revenue mengurangi Equity karena merupakan pengeluaran perusahaan."</div>
+            <div class="tf-options">
+                <label><input type="radio" name="q12" value="b"> Benar</label>
+                <label><input type="radio" name="q12" value="s"> Salah</label>
+            </div>
+            <div class="q-feedback" id="fb12"></div>
+        </div>
+
+        <!-- TF3 -->
+        <div class="q-card" id="q13">
+            <div class="q-num">Soal 13 — Benar / Salah</div>
+            <div class="q-text">"Income Statement harus dibuat terlebih dahulu sebelum Retained Earnings Statement."</div>
+            <div class="tf-options">
+                <label><input type="radio" name="q13" value="b"> Benar</label>
+                <label><input type="radio" name="q13" value="s"> Salah</label>
+            </div>
+            <div class="q-feedback" id="fb13"></div>
+        </div>
+
+        <!-- TF4 -->
+        <div class="q-card" id="q14">
+            <div class="q-num">Soal 14 — Benar / Salah</div>
+            <div class="q-text">"Pada Proprietorship, pemilik memiliki Limited Liability atas hutang perusahaan."</div>
+            <div class="tf-options">
+                <label><input type="radio" name="q14" value="b"> Benar</label>
+                <label><input type="radio" name="q14" value="s"> Salah</label>
+            </div>
+            <div class="q-feedback" id="fb14"></div>
+        </div>
+
+        <!-- TF5 -->
+        <div class="q-card" id="q15">
+            <div class="q-num">Soal 15 — Benar / Salah</div>
+            <div class="q-text">"Persamaan akuntansi bisa saja tidak seimbang setelah suatu transaksi dicatat."</div>
+            <div class="tf-options">
+                <label><input type="radio" name="q15" value="b"> Benar</label>
+                <label><input type="radio" name="q15" value="s"> Salah</label>
+            </div>
+            <div class="q-feedback" id="fb15"></div>
+        </div>
+
+        <div style="text-align:center; margin-top:32px;">
+            <button type="button" class="btn btn-primary" onclick="checkQuiz()">📊 Lihat Hasil</button>
+            <button type="button" class="btn btn-secondary" onclick="resetQuiz()" style="margin-left:12px;">🔄 Reset</button>
+        </div>
+    </form>
+
+    <div class="results-box" id="resultsBox">
+        <div class="score-display">
+            <div class="score-num" id="scoreNum">0/15</div>
+            <div class="score-label" id="scoreLabel">Skor kamu</div>
+        </div>
+    </div>
+</div>
+
+<!-- Bottom Nav -->
+<div class="bottom-nav">
+    <a href="index.html">← Kembali ke Home</a>
+    <a href="ch02.html">Chapter 2: The Recording Process →</a>
+</div>
+
+</div>
+
+<script>
+const answers = {
+    q1:'b', q2:'c', q3:'b', q4:'b', q5:'c', q6:'b', q7:'c', q8:'d', q9:'b', q10:'c',
+    q11:'s', q12:'s', q13:'b', q14:'s', q15:'s'
+};
+const explanations = {
+    q1:'Urutan yang benar adalah Identifying → Recording → Communicating. Pertama mengidentifikasi transaksi ekonomi, lalu mencatatnya, lalu mengkomunikasikan melalui laporan keuangan.',
+    q2:'Investors dan Creditors adalah External Users. Mereka berada di luar perusahaan dan membutuhkan financial accounting. Manajer Produksi, CEO, dan Manajer Keuangan adalah Internal Users.',
+    q3:'IFRS dikeluarkan oleh IASB (International Accounting Standards Board). FASB mengeluarkan GAAP (digunakan di AS). SEC adalah badan pengawas pasar modal AS.',
+    q4:'Berdasarkan Historical Cost Principle, aset dicatat pada harga beli awal (Rp 500 juta), bukan harga pasar saat ini.',
+    q5:'Economic Entity Assumption mengharuskan keuangan perusahaan dipisahkan dari keuangan pribadi pemilik. Monetary Unit Assumption terkait satuan uang. Going Concern terkait kelangsungan usaha.',
+    q6:'Equity = Assets − Liabilities = €80,000 − €35,000 = €45,000. Retained Earnings = Equity − Share Capital = €45,000 − €20,000 = €25,000.',
+    q7:'Revenues menambah Retained Earnings (dan Equity). Expenses dan Dividends mengurangi Retained Earnings. Liabilities bukan bagian dari Equity.',
+    q8:'Statement of Financial Position (Balance Sheet) menunjukkan posisi A=L+E pada satu titik waktu ("As at..."). Income Statement menunjukkan pendapatan dan beban selama satu periode.',
+    q9:'Pada Corporation, pemegang saham memiliki Limited Liability — tanggung jawab mereka hanya sebatas jumlah yang diinvestasikan. Harta pribadi mereka tidak bisa disita.',
+    q10:'Beli peralatan secara tunai: Equipment (Asset) naik €5,000 dan Cash (Asset) turun €5,000. Total Assets tidak berubah karena terjadi perpindahan antar aset.',
+    q11:'SALAH. Bookkeeping hanya bagian dari accounting (hanya recording/pencatatan). Accounting mencakup analisis, interpretasi, dan pelaporan yang lebih luas.',
+    q12:'SALAH. Revenue MENAMBAH Equity (melalui Retained Earnings). Revenue adalah pendapatan, bukan pengeluaran. Yang mengurangi Equity adalah Expenses dan Dividends.',
+    q13:'BENAR. Income Statement harus dibuat lebih dulu karena menghasilkan angka Net Income yang diperlukan oleh Retained Earnings Statement.',
+    q14:'SALAH. Pada Proprietorship, pemilik memiliki UNLIMITED Liability. Artinya harta pribadi pemilik bisa disita untuk melunasi hutang perusahaan. Yang memiliki Limited Liability adalah Corporation.',
+    q15:'SALAH. Persamaan akuntansi (A=L+E) SELALU harus seimbang setelah setiap transaksi. Jika tidak seimbang, berarti ada kesalahan pencatatan.'
+};
+
+function checkQuiz() {
+    let score = 0;
+    const total = Object.keys(answers).length;
+    for (let key in answers) {
+        const selected = document.querySelector(`input[name="${key}"]:checked`);
+        const fb = document.getElementById('fb' + key.replace('q',''));
+        const card = document.getElementById(key);
+        if (selected) {
+            if (selected.value === answers[key]) {
+                score++;
+                fb.className = 'q-feedback show correct-fb';
+                fb.innerHTML = '✅ <strong>Benar!</strong> ' + explanations[key];
+                card.classList.add('correct');
+                card.classList.remove('wrong');
+            } else {
+                fb.className = 'q-feedback show wrong-fb';
+                fb.innerHTML = '❌ <strong>Salah.</strong> ' + explanations[key];
+                card.classList.add('wrong');
+                card.classList.remove('correct');
+            }
+        } else {
+            fb.className = 'q-feedback show wrong-fb';
+            fb.innerHTML = '⚠️ <strong>Tidak dijawab.</strong> ' + explanations[key];
+            card.classList.add('wrong');
+            card.classList.remove('correct');
+        }
+    }
+    const box = document.getElementById('resultsBox');
+    const num = document.getElementById('scoreNum');
+    const label = document.getElementById('scoreLabel');
+    num.textContent = score + '/' + total;
+    const pct = (score/total)*100;
+    num.className = 'score-num ' + (pct >= 80 ? 'good' : pct >= 50 ? 'ok' : 'bad');
+    label.textContent = pct >= 80 ? '🎉 Hebat! Kamu sudah paham Chapter 1!' : pct >= 50 ? '👍 Lumayan, tapi masih perlu belajar lagi.' : '📖 Perlu belajar lebih banyak. Baca ulang materinya ya!';
+    box.classList.add('show');
+    box.scrollIntoView({ behavior: 'smooth', block: 'center' });
+}
+
+function resetQuiz() {
+    document.getElementById('quizForm').reset();
+    for (let key in answers) {
+        const fb = document.getElementById('fb' + key.replace('q',''));
+        fb.className = 'q-feedback';
+        fb.innerHTML = '';
+        const card = document.getElementById(key);
+        card.classList.remove('correct','wrong');
+    }
+    document.getElementById('resultsBox').classList.remove('show');
+    window.scrollTo({ top: document.getElementById('quiz').offsetTop - 20, behavior: 'smooth' });
+}
+</script>
+</body>
+</html>

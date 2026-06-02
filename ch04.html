@@ -1,0 +1,527 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chapter 4: Completing the Accounting Cycle — Belajar Akuntansi</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <style>
+        *, *::before, *::after{box-sizing:border-box;margin:0;padding:0}
+        :root{--bg:#0a0e1a;--bg-card:rgba(17,24,39,0.7);--border:rgba(245,158,11,0.15);--border-h:rgba(245,158,11,0.4);--text:#f1f5f9;--text2:#94a3b8;--text3:#64748b;--blue:#6366f1;--cyan:#06b6d4;--violet:#8b5cf6;--emerald:#10b981;--amber:#f59e0b;--rose:#f43f5e;--grad:linear-gradient(135deg,#f59e0b,#ef4444)}
+        body{font-family:'Inter',sans-serif;background:var(--bg);color:var(--text);line-height:1.8}
+        .bg-orbs{position:fixed;top:0;left:0;width:100%;height:100%;z-index:0;overflow:hidden;pointer-events:none}
+        .bg-orbs span{position:absolute;border-radius:50%;filter:blur(80px);opacity:0.1}
+        .bg-orbs span:nth-child(1){width:500px;height:500px;background:var(--amber);top:-10%;left:40%}
+        .bg-orbs span:nth-child(2){width:400px;height:400px;background:var(--rose);bottom:5%;left:-5%}
+        .wrapper{position:relative;z-index:1;max-width:900px;margin:0 auto;padding:40px 24px 80px}
+        .topnav{display:flex;align-items:center;gap:12px;margin-bottom:48px;flex-wrap:wrap}
+        .topnav a{color:var(--text2);text-decoration:none;font-size:0.85rem;font-weight:500;transition:color 0.3s}
+        .topnav a:hover{color:var(--amber)}
+        .topnav .sep{color:var(--text3)}
+        .ch-header{margin-bottom:48px}
+        .ch-badge{display:inline-block;padding:5px 14px;border-radius:100px;background:rgba(245,158,11,0.12);border:1px solid rgba(245,158,11,0.25);color:var(--amber);font-size:0.75rem;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;margin-bottom:16px}
+        .ch-header h1{font-size:clamp(1.8rem,4vw,2.6rem);font-weight:900;background:var(--grad);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;margin-bottom:12px}
+        .ch-header p{color:var(--text2);font-size:1rem;max-width:700px}
+        .toc{background:var(--bg-card);border:1px solid var(--border);border-radius:16px;padding:28px 32px;margin-bottom:48px}
+        .toc h3{font-size:0.85rem;font-weight:700;text-transform:uppercase;letter-spacing:1.5px;color:var(--amber);margin-bottom:16px}
+        .toc ol{padding-left:20px}.toc li{margin-bottom:8px}
+        .toc a{color:var(--text2);text-decoration:none;font-size:0.9rem;transition:color 0.3s}
+        .toc a:hover{color:var(--amber)}
+        .section{background:var(--bg-card);border:1px solid var(--border);border-radius:20px;padding:36px;margin-bottom:32px}
+        .section h2{font-size:1.5rem;font-weight:800;margin-bottom:20px;display:flex;align-items:center;gap:12px}
+        .section h3{font-size:1.15rem;font-weight:700;margin:28px 0 12px;color:var(--cyan)}
+        .section h4{font-size:1rem;font-weight:600;margin:20px 0 10px;color:var(--violet)}
+        .section p{color:var(--text2);margin-bottom:14px;font-size:0.95rem}
+        .section ul,.section ol{padding-left:24px;margin-bottom:14px}
+        .section li{color:var(--text2);margin-bottom:8px;font-size:0.95rem}
+        .section li strong{color:var(--text)}
+        .highlight{border-radius:12px;padding:20px 24px;margin:20px 0}
+        .highlight.blue{background:rgba(99,102,241,0.08);border-left:4px solid var(--blue)}
+        .highlight.emerald{background:rgba(16,185,129,0.08);border-left:4px solid var(--emerald)}
+        .highlight.amber{background:rgba(245,158,11,0.08);border-left:4px solid var(--amber)}
+        .highlight.rose{background:rgba(244,63,94,0.08);border-left:4px solid var(--rose)}
+        .highlight.violet{background:rgba(139,92,246,0.08);border-left:4px solid var(--violet)}
+        .highlight h4{margin-top:0!important}
+        .table-wrap{overflow-x:auto;margin:20px 0}
+        table{width:100%;border-collapse:collapse;font-size:0.88rem}
+        th{background:rgba(245,158,11,0.12);color:var(--amber);font-weight:700;padding:12px 16px;text-align:left;border-bottom:2px solid rgba(245,158,11,0.2)}
+        td{padding:11px 16px;border-bottom:1px solid rgba(148,163,184,0.08);color:var(--text2)}
+        tr:hover td{background:rgba(245,158,11,0.04)}
+        .journal-table{width:100%;border-collapse:collapse;font-size:0.85rem;margin:16px 0}
+        .journal-table th{background:rgba(245,158,11,0.12);color:var(--amber);padding:10px 14px;text-align:left;font-weight:700;border-bottom:2px solid rgba(245,158,11,0.2)}
+        .journal-table td{padding:8px 14px;border-bottom:1px solid rgba(148,163,184,0.08);color:var(--text2)}
+        .journal-table .indent{padding-left:40px}
+        .equation{text-align:center;padding:24px;margin:20px 0;background:linear-gradient(135deg,rgba(245,158,11,0.1),rgba(239,68,68,0.1));border:1px solid rgba(245,158,11,0.2);border-radius:16px}
+        .equation .formula{font-size:1.2rem;font-weight:800}
+        .equation .sub{font-size:0.82rem;color:var(--text2);margin-top:8px}
+        .key-points{background:linear-gradient(135deg,rgba(16,185,129,0.06),rgba(6,182,212,0.06));border:1px solid rgba(16,185,129,0.2);border-radius:16px;padding:28px 32px;margin:28px 0}
+        .key-points h3{color:var(--emerald);font-size:1rem;margin-bottom:16px}
+        .memory-tips{background:linear-gradient(135deg,rgba(245,158,11,0.06),rgba(244,63,94,0.06));border:1px solid rgba(245,158,11,0.2);border-radius:16px;padding:28px 32px;margin:28px 0}
+        .memory-tips h3{color:var(--amber);font-size:1rem;margin-bottom:16px}
+        .example{background:rgba(139,92,246,0.06);border:1px solid rgba(139,92,246,0.2);border-radius:16px;padding:28px 32px;margin:28px 0}
+        .example h3{color:var(--violet);margin-top:0;margin-bottom:16px}
+        .quiz-section{margin-top:48px}
+        .quiz-section h2{font-size:1.5rem;font-weight:800;margin-bottom:8px}
+        .quiz-section .subtitle{color:var(--text2);margin-bottom:24px}
+        .q-card{background:var(--bg-card);border:1px solid var(--border);border-radius:16px;padding:28px 30px;margin-bottom:20px;transition:border-color 0.3s}
+        .q-card.correct{border-color:var(--emerald)!important}.q-card.wrong{border-color:var(--rose)!important}
+        .q-num{font-size:0.75rem;font-weight:700;color:var(--amber);text-transform:uppercase;letter-spacing:1.5px;margin-bottom:10px}
+        .q-text{font-size:0.95rem;font-weight:600;color:var(--text);margin-bottom:16px;line-height:1.6}
+        .q-options label{display:flex;align-items:flex-start;gap:12px;padding:10px 14px;margin-bottom:8px;border-radius:10px;cursor:pointer;transition:background 0.2s;font-size:0.9rem;color:var(--text2)}
+        .q-options label:hover{background:rgba(245,158,11,0.06)}
+        .q-options input[type="radio"]{margin-top:3px;accent-color:var(--amber)}
+        .q-feedback{margin-top:14px;padding:14px 18px;border-radius:10px;font-size:0.88rem;display:none;line-height:1.6}
+        .q-feedback.show{display:block}
+        .q-feedback.correct-fb{background:rgba(16,185,129,0.1);border:1px solid rgba(16,185,129,0.25);color:var(--emerald)}
+        .q-feedback.wrong-fb{background:rgba(244,63,94,0.1);border:1px solid rgba(244,63,94,0.25);color:var(--rose)}
+        .tf-options{display:flex;gap:12px;margin-bottom:8px}
+        .tf-options label{flex:1;display:flex;align-items:center;justify-content:center;gap:8px;padding:12px;border-radius:10px;cursor:pointer;border:1px solid var(--border);transition:all 0.2s;font-size:0.9rem;font-weight:600}
+        .tf-options label:hover{border-color:var(--border-h)}
+        .tf-options input[type="radio"]{accent-color:var(--amber)}
+        .btn{display:inline-flex;align-items:center;gap:8px;padding:14px 32px;border:none;border-radius:12px;font-family:inherit;font-size:0.9rem;font-weight:700;cursor:pointer;transition:all 0.3s}
+        .btn-primary{background:var(--grad);color:#fff}
+        .btn-primary:hover{transform:translateY(-2px);box-shadow:0 8px 24px rgba(245,158,11,0.3)}
+        .btn-secondary{background:rgba(148,163,184,0.1);color:var(--text2);border:1px solid var(--border)}
+        .results-box{background:var(--bg-card);border:1px solid var(--border);border-radius:16px;padding:32px;margin-top:24px;display:none}
+        .results-box.show{display:block}
+        .score-display{text-align:center;margin-bottom:24px}
+        .score-display .score-num{font-size:3rem;font-weight:900}
+        .score-display .score-num.good{color:var(--emerald)}.score-display .score-num.ok{color:var(--amber)}.score-display .score-num.bad{color:var(--rose)}
+        .score-display .score-label{color:var(--text2);font-size:0.9rem}
+        .bottom-nav{display:flex;justify-content:space-between;margin-top:48px;padding-top:32px;border-top:1px solid var(--border)}
+        .bottom-nav a{color:var(--text2);text-decoration:none;font-weight:600;font-size:0.9rem;transition:color 0.3s}
+        .bottom-nav a:hover{color:var(--amber)}
+        @media(max-width:768px){.wrapper{padding:24px 16px 60px}.section{padding:24px 20px}}
+    </style>
+</head>
+<body>
+<div class="bg-orbs"><span></span><span></span></div>
+<div class="wrapper">
+
+<nav class="topnav">
+    <a href="index.html">🏠 Home</a><span class="sep">/</span>
+    <a href="ch03.html">← Ch 3</a><span class="sep">/</span>
+    <a href="ch04.html" style="color:var(--amber);">Chapter 4</a><span class="sep">/</span>
+    <a href="ch05.html">Ch 5 →</a>
+    <span class="watermark" style="margin-left:auto; font-size:0.75rem; color:var(--amber); font-weight:600; letter-spacing:0.5px; background:rgba(245,158,11,0.08); padding:4px 10px; border-radius:8px; border:1px solid rgba(245,158,11,0.2);">✨ Made by Chill House</span>
+</nav>
+
+<div class="ch-header">
+    <div class="ch-badge">Chapter 04</div>
+    <h1>Completing the Accounting Cycle</h1>
+    <p>Chapter ini menyelesaikan siklus akuntansi: worksheet, closing entries, post-closing trial balance, correcting entries, dan classified statement of financial position. Setelah chapter ini, kamu akan memahami siklus akuntansi secara UTUH dari awal sampai akhir.</p>
+</div>
+
+<div class="toc">
+    <h3>📑 Daftar Isi</h3>
+    <ol>
+        <li><a href="#s1">Worksheet (Kertas Kerja)</a></li>
+        <li><a href="#s2">Closing the Books (Jurnal Penutup)</a></li>
+        <li><a href="#s3">Post-Closing Trial Balance</a></li>
+        <li><a href="#s4">9 Langkah Siklus Akuntansi</a></li>
+        <li><a href="#s5">Correcting Entries (Jurnal Koreksi)</a></li>
+        <li><a href="#s6">Classified Statement of Financial Position</a></li>
+        <li><a href="#s7">Poin Penting & Tips Menghafal</a></li>
+        <li><a href="#quiz">Latihan Soal Interaktif</a></li>
+    </ol>
+</div>
+
+<!-- S1 -->
+<div class="section" id="s1">
+    <h2><span class="icon">📋</span> 1. Worksheet (Kertas Kerja)</h2>
+    <p><strong>Worksheet</strong> adalah alat bantu (bukan catatan resmi!) yang digunakan untuk mempermudah proses penyusunan laporan keuangan. Worksheet memiliki <strong>5 pasang kolom</strong> (masing-masing debit dan credit):</p>
+
+    <div class="table-wrap">
+        <table>
+            <tr><th>#</th><th>Kolom</th><th>Isi</th></tr>
+            <tr><td>1</td><td><strong>Trial Balance</strong></td><td>Saldo akun sebelum penyesuaian</td></tr>
+            <tr><td>2</td><td><strong>Adjustments</strong></td><td>Jurnal penyesuaian (dari Ch3)</td></tr>
+            <tr><td>3</td><td><strong>Adjusted Trial Balance</strong></td><td>Saldo setelah penyesuaian (kolom 1 ± kolom 2)</td></tr>
+            <tr><td>4</td><td><strong>Income Statement</strong></td><td>Akun Revenue dan Expense (dari kolom 3)</td></tr>
+            <tr><td>5</td><td><strong>Statement of Financial Position</strong></td><td>Akun Assets, Liabilities, Equity (dari kolom 3)</td></tr>
+        </table>
+    </div>
+
+    <h3>5 Langkah Mengisi Worksheet</h3>
+    <ol>
+        <li><strong>Siapkan Trial Balance</strong> — isi kolom 1 dengan saldo semua akun</li>
+        <li><strong>Isi kolom Adjustments</strong> — masukkan semua adjusting entries (Ch3)</li>
+        <li><strong>Hitung Adjusted Trial Balance</strong> — Trial Balance ± Adjustments</li>
+        <li><strong>Pindahkan ke kolom Income Statement</strong> — masukkan semua Revenue dan Expense. Hitung selisih Dr & Cr → jika Cr > Dr = <strong>Net Income</strong>, jika Dr > Cr = <strong>Net Loss</strong></li>
+        <li><strong>Pindahkan ke kolom Statement of Financial Position</strong> — masukkan Assets, Liabilities, Equity, Dividends. Net Income/Loss juga dimasukkan di sini agar kolom balance</li>
+    </ol>
+
+    <div class="highlight amber">
+        <h4>📌 Penting!</h4>
+        <p>Worksheet <strong>BUKAN</strong> catatan akuntansi resmi. Ini hanya alat bantu. Adjusting entries tetap harus dicatat secara resmi di Journal dan di-posting ke Ledger.</p>
+    </div>
+</div>
+
+<!-- S2 -->
+<div class="section" id="s2">
+    <h2><span class="icon">🔒</span> 2. Closing the Books (Jurnal Penutup)</h2>
+    <p>Di akhir periode, akun-akun <strong>sementara (temporary)</strong> harus ditutup agar siap untuk periode berikutnya. Bayangkan seperti me-reset counter ke nol.</p>
+
+    <h3>Temporary vs Permanent Accounts</h3>
+    <div class="table-wrap">
+        <table>
+            <tr><th>Temporary Accounts</th><th>Permanent Accounts</th></tr>
+            <tr><td>Revenues</td><td>Assets</td></tr>
+            <tr><td>Expenses</td><td>Liabilities</td></tr>
+            <tr><td>Dividends</td><td>Equity (Share Capital, Retained Earnings)</td></tr>
+            <tr><td colspan="2" style="font-style:italic;color:var(--text3);">Temporary ditutup setiap akhir periode. Permanent berlanjut ke periode berikutnya.</td></tr>
+        </table>
+    </div>
+
+    <h3>4 Langkah Closing Entries</h3>
+    <p>Semua closing entry melalui akun perantara yang bernama <strong>Income Summary</strong>:</p>
+
+    <div class="example">
+        <h3>Langkah 1: Tutup semua Revenue ke Income Summary</h3>
+        <p>Pindahkan semua saldo Revenue ke Income Summary. Revenue normalnya Credit, jadi untuk menutup → Debit Revenue.</p>
+        <div class="table-wrap">
+            <table class="journal-table">
+                <tr><th>Account</th><th>Debit</th><th>Credit</th></tr>
+                <tr><td>Service Revenue</td><td>10,600</td><td></td></tr>
+                <tr><td class="indent">Income Summary</td><td></td><td>10,600</td></tr>
+            </table>
+        </div>
+        <p><em>Revenue menjadi 0 setelah ditutup.</em></p>
+    </div>
+
+    <div class="example">
+        <h3>Langkah 2: Tutup semua Expenses ke Income Summary</h3>
+        <p>Pindahkan semua saldo Expense ke Income Summary. Expenses normalnya Debit, jadi untuk menutup → Credit Expenses.</p>
+        <div class="table-wrap">
+            <table class="journal-table">
+                <tr><th>Account</th><th>Debit</th><th>Credit</th></tr>
+                <tr><td>Income Summary</td><td>7,740</td><td></td></tr>
+                <tr><td class="indent">Salaries Expense</td><td></td><td>5,200</td></tr>
+                <tr><td class="indent">Rent Expense</td><td></td><td>900</td></tr>
+                <tr><td class="indent">Supplies Expense</td><td></td><td>1,500</td></tr>
+                <tr><td class="indent">Depreciation Expense</td><td></td><td>40</td></tr>
+                <tr><td class="indent">Insurance Expense</td><td></td><td>50</td></tr>
+                <tr><td class="indent">Interest Expense</td><td></td><td>50</td></tr>
+            </table>
+        </div>
+    </div>
+
+    <div class="example">
+        <h3>Langkah 3: Tutup Income Summary ke Retained Earnings</h3>
+        <p>Saldo Income Summary sekarang = Revenue − Expenses = Net Income. Pindahkan ke Retained Earnings.</p>
+        <p>Jika <strong>Net Income</strong>: Dr Income Summary, Cr Retained Earnings</p>
+        <p>Jika <strong>Net Loss</strong>: Dr Retained Earnings, Cr Income Summary</p>
+        <div class="table-wrap">
+            <table class="journal-table">
+                <tr><th>Account</th><th>Debit</th><th>Credit</th></tr>
+                <tr><td>Income Summary</td><td>2,860</td><td></td></tr>
+                <tr><td class="indent">Retained Earnings</td><td></td><td>2,860</td></tr>
+            </table>
+        </div>
+    </div>
+
+    <div class="example">
+        <h3>Langkah 4: Tutup Dividends ke Retained Earnings</h3>
+        <p>Dividends normalnya Debit, jadi untuk menutup → Credit Dividends.</p>
+        <div class="table-wrap">
+            <table class="journal-table">
+                <tr><th>Account</th><th>Debit</th><th>Credit</th></tr>
+                <tr><td>Retained Earnings</td><td>500</td><td></td></tr>
+                <tr><td class="indent">Dividends</td><td></td><td>500</td></tr>
+            </table>
+        </div>
+    </div>
+
+    <div class="highlight emerald">
+        <h4>🔑 Setelah Closing: </h4>
+        <ul>
+            <li>Semua akun Revenue, Expenses, dan Dividends saldonya = <strong>€0</strong></li>
+            <li>Income Summary saldonya = <strong>€0</strong></li>
+            <li>Retained Earnings sudah mencerminkan saldo akhir yang benar</li>
+        </ul>
+    </div>
+</div>
+
+<!-- S3 -->
+<div class="section" id="s3">
+    <h2><span class="icon">✅</span> 3. Post-Closing Trial Balance</h2>
+    <p>Setelah semua closing entries di-posting, kita buat <strong>Post-Closing Trial Balance</strong> — daftar saldo HANYA berisi akun-akun <strong>permanent</strong> (Assets, Liabilities, Equity).</p>
+
+    <div class="highlight blue">
+        <h4>💡 Mengapa?</h4>
+        <p>Karena semua akun temporary (Revenue, Expenses, Dividends) sudah ditutup menjadi €0, hanya akun permanent yang tersisa. Ini memastikan buku besar siap untuk periode berikutnya.</p>
+    </div>
+
+    <p><strong>Isinya:</strong> Cash, Accounts Receivable, Supplies, Equipment, Accumulated Depreciation, Accounts Payable, Unearned Revenue, Share Capital, Retained Earnings. Semua akun Revenue, Expense, Dividends, dan Income Summary <strong>TIDAK MUNCUL</strong>.</p>
+</div>
+
+<!-- S4 -->
+<div class="section" id="s4">
+    <h2><span class="icon">🔄</span> 4. 9 Langkah Siklus Akuntansi</h2>
+    <p>Berikut adalah <strong>9 langkah siklus akuntansi yang lengkap</strong> dari awal sampai akhir:</p>
+
+    <div class="table-wrap">
+        <table>
+            <tr><th>No</th><th>Langkah</th><th>Kapan Dilakukan</th></tr>
+            <tr><td>1</td><td><strong>Analyze</strong> business transactions</td><td>Selama periode</td></tr>
+            <tr><td>2</td><td><strong>Journalize</strong> transactions di general journal</td><td>Selama periode</td></tr>
+            <tr><td>3</td><td><strong>Post</strong> ke general ledger</td><td>Selama periode</td></tr>
+            <tr><td>4</td><td>Siapkan <strong>Trial Balance</strong></td><td>Akhir periode</td></tr>
+            <tr><td>5</td><td>Buat <strong>Adjusting Entries</strong> dan posting</td><td>Akhir periode</td></tr>
+            <tr><td>6</td><td>Siapkan <strong>Adjusted Trial Balance</strong></td><td>Akhir periode</td></tr>
+            <tr><td>7</td><td>Siapkan <strong>Financial Statements</strong></td><td>Akhir periode</td></tr>
+            <tr><td>8</td><td>Buat <strong>Closing Entries</strong> dan posting</td><td>Akhir periode</td></tr>
+            <tr><td>9</td><td>Siapkan <strong>Post-Closing Trial Balance</strong></td><td>Akhir periode</td></tr>
+        </table>
+    </div>
+
+    <div class="highlight amber">
+        <h4>📌 Catatan: Langkah 1–3 dilakukan SETIAP HARI (selama periode). Langkah 4–9 dilakukan di AKHIR PERIODE saja.</h4>
+    </div>
+</div>
+
+<!-- S5 -->
+<div class="section" id="s5">
+    <h2><span class="icon">🔧</span> 5. Correcting Entries (Jurnal Koreksi)</h2>
+    <p>Jika ada <strong>kesalahan pencatatan</strong> yang ditemukan, kita perlu membuat <strong>Correcting Entry</strong> untuk memperbaikinya. Ini berbeda dari Adjusting Entry!</p>
+
+    <div class="table-wrap">
+        <table>
+            <tr><th>Aspek</th><th>Adjusting Entry</th><th>Correcting Entry</th></tr>
+            <tr><td>Tujuan</td><td>Menyesuaikan akun agar sesuai periode</td><td>Memperbaiki KESALAHAN pencatatan</td></tr>
+            <tr><td>Kapan</td><td>Hanya di akhir periode</td><td>Kapan saja saat kesalahan ditemukan</td></tr>
+            <tr><td>Wajib?</td><td>Ya, selalu diperlukan</td><td>Hanya jika ada kesalahan</td></tr>
+        </table>
+    </div>
+
+    <div class="example">
+        <h3>Contoh Correcting Entry</h3>
+        <p><strong>Kesalahan:</strong> Pembayaran gaji €1,500 salah dicatat sebagai Dr Equipment €1,500, Cr Cash €1,500.</p>
+        <p><strong>Seharusnya:</strong> Dr Salaries Expense €1,500, Cr Cash €1,500.</p>
+        <p><strong>Correcting Entry:</strong></p>
+        <div class="table-wrap">
+            <table class="journal-table">
+                <tr><th>Account</th><th>Debit</th><th>Credit</th></tr>
+                <tr><td>Salaries and Wages Expense</td><td>1,500</td><td></td></tr>
+                <tr><td class="indent">Equipment</td><td></td><td>1,500</td></tr>
+            </table>
+        </div>
+        <p><em>Kita mendebit akun yang seharusnya (Salaries Expense) dan mengkredit akun yang salah dipakai (Equipment) untuk membatalkannya. Cash tidak perlu dikoreksi karena sudah benar di-credit.</em></p>
+    </div>
+
+    <div class="highlight rose">
+        <h4>⚠️ JANGAN gunakan "reverse entry" + "entry baru". Langsung buat satu Correcting Entry yang menyelesaikan masalah!</h4>
+    </div>
+</div>
+
+<!-- S6 -->
+<div class="section" id="s6">
+    <h2><span class="icon">📊</span> 6. Classified Statement of Financial Position</h2>
+    <p>Pada chapter sebelumnya, Statement of Financial Position (Neraca) masih sederhana. Sekarang kita belajar versi <strong>classified</strong> — yaitu dikelompokkan menjadi kategori yang lebih terorganisir.</p>
+
+    <h3>Kategori Assets</h3>
+    <h4>A. Current Assets (Aset Lancar)</h4>
+    <p>Aset yang diharapkan bisa dikonversi menjadi uang tunai, dijual, atau dipakai <strong>dalam 1 tahun atau 1 siklus operasi</strong> (mana yang lebih lama).</p>
+    <ul>
+        <li>Cash, Accounts Receivable, Notes Receivable, Supplies, Prepaid Insurance, Inventory</li>
+    </ul>
+    <p>Disusun berdasarkan <strong>likuiditas</strong> (yang paling cepat jadi uang ditulis duluan).</p>
+
+    <h4>B. Long-term Investments (Investasi Jangka Panjang)</h4>
+    <p>Investasi saham/obligasi yang dimiliki untuk <strong>jangka panjang</strong> (lebih dari 1 tahun).</p>
+
+    <h4>C. Property, Plant, and Equipment (PPE)</h4>
+    <p>Aset fisik yang digunakan dalam operasi bisnis untuk <strong>jangka panjang</strong>. Contoh: Land, Buildings, Equipment.</p>
+    <p>Ditampilkan dengan format: <strong>Cost − Accumulated Depreciation = Book Value</strong></p>
+    <p><em>Ingat: Land TIDAK didepresiasi.</em></p>
+
+    <h4>D. Intangible Assets (Aset Tak Berwujud)</h4>
+    <p>Aset yang <strong>tidak memiliki bentuk fisik</strong> tapi memiliki nilai. Contoh: Patents (hak paten), Copyrights, Trademarks, Goodwill.</p>
+
+    <h3>Kategori Liabilities</h3>
+    <h4>A. Current Liabilities (Kewajiban Lancar)</h4>
+    <p>Kewajiban yang harus dibayar <strong>dalam 1 tahun</strong>. Contoh: Accounts Payable, Salaries Payable, Unearned Revenue, Notes Payable (jangka pendek), Interest Payable.</p>
+
+    <h4>B. Non-Current Liabilities (Kewajiban Jangka Panjang)</h4>
+    <p>Kewajiban yang jatuh tempo <strong>lebih dari 1 tahun</strong>. Contoh: Mortgage Payable (hutang hipotek), Bonds Payable, Notes Payable (jangka panjang).</p>
+
+    <h3>Equity</h3>
+    <p>Terdiri dari <strong>Share Capital—Ordinary</strong> dan <strong>Retained Earnings</strong>.</p>
+
+    <div class="highlight emerald">
+        <h4>🔑 Urutan di Classified Statement of Financial Position</h4>
+        <p><strong>Assets:</strong> Current Assets → Long-term Investments → Property, Plant & Equipment → Intangible Assets</p>
+        <p><strong>Liabilities:</strong> Current Liabilities → Non-Current Liabilities</p>
+        <p><strong>Equity:</strong> Share Capital + Retained Earnings</p>
+    </div>
+</div>
+
+<!-- POIN PENTING & TIPS -->
+<div class="section" id="s7">
+    <div class="key-points">
+        <h3>🔑 POIN-POIN PENTING CHAPTER 4</h3>
+        <ol>
+            <li><strong>Worksheet</strong> = alat bantu 5 kolom, BUKAN catatan resmi</li>
+            <li><strong>Temporary accounts</strong> (Revenue, Expenses, Dividends) ditutup setiap akhir periode</li>
+            <li><strong>Permanent accounts</strong> (Assets, Liabilities, Equity) tidak ditutup</li>
+            <li><strong>4 langkah closing:</strong> (1) Revenue → Income Summary, (2) Expenses → Income Summary, (3) Income Summary → Retained Earnings, (4) Dividends → Retained Earnings</li>
+            <li><strong>Post-Closing Trial Balance</strong> hanya berisi akun permanent</li>
+            <li><strong>9 langkah siklus akuntansi</strong>: Analyze → Journalize → Post → Trial Balance → Adjust → Adjusted TB → Financial Statements → Close → Post-Closing TB</li>
+            <li><strong>Correcting Entry ≠ Adjusting Entry</strong> — correcting memperbaiki kesalahan, adjusting untuk pengakuan periode</li>
+            <li><strong>Current Assets</strong> = bisa jadi uang dalam 1 tahun; <strong>Non-Current</strong> = lebih dari 1 tahun</li>
+            <li><strong>PPE</strong> = Property, Plant, Equipment → ditampilkan Cost − Accum. Depr. = Book Value</li>
+            <li><strong>Intangible Assets</strong> = tidak berwujud (patents, copyrights, goodwill)</li>
+        </ol>
+    </div>
+
+    <div class="memory-tips">
+        <h3>🧠 TIPS MENGHAFAL</h3>
+        <ol>
+            <li><strong>"RED ditutup"</strong> → Revenue, Expenses, Dividends = akun temporary = harus di-close.</li>
+            <li><strong>"Income Summary = jembatan"</strong> → Income Summary hanya ada saat closing. Dia menjembatani Revenue & Expenses ke Retained Earnings. Setelah closing, saldonya = 0.</li>
+            <li><strong>"1–3 setiap hari, 4–9 akhir periode"</strong> → Langkah 1 (Analyze), 2 (Journalize), 3 (Post) dilakukan setiap kali ada transaksi. Sisanya hanya di akhir periode.</li>
+            <li><strong>"CLIP"</strong> → Current assets, Long-term investments, PPE (Intangible) — urutan di neraca. Atau ingat dari yang paling likuid ke yang paling tidak likuid.</li>
+            <li><strong>"Correcting = Kapan Saja"</strong> → Adjusting hanya di akhir periode. Correcting bisa kapan saja saat kesalahan ditemukan.</li>
+            <li><strong>"Post-Closing = Permanent Only"</strong> → Setelah closing, semua akun temporary sudah 0. Jadi Post-Closing Trial Balance hanya berisi akun permanent.</li>
+        </ol>
+    </div>
+</div>
+
+<!-- QUIZ -->
+<div class="quiz-section" id="quiz">
+    <h2>🎯 Latihan Soal Interaktif — Chapter 4</h2>
+    <p class="subtitle">Kerjakan semua soal, lalu klik "Lihat Hasil".</p>
+    <form id="quizForm">
+        <div class="q-card" id="q1"><div class="q-num">Soal 1 — PG</div><div class="q-text">Manakah yang termasuk Temporary Account?</div><div class="q-options">
+            <label><input type="radio" name="q1" value="a"> Cash</label>
+            <label><input type="radio" name="q1" value="b"> Accounts Payable</label>
+            <label><input type="radio" name="q1" value="c"> Service Revenue</label>
+            <label><input type="radio" name="q1" value="d"> Retained Earnings</label>
+        </div><div class="q-feedback" id="fb1"></div></div>
+
+        <div class="q-card" id="q2"><div class="q-num">Soal 2 — PG</div><div class="q-text">Langkah pertama dalam closing entries adalah...</div><div class="q-options">
+            <label><input type="radio" name="q2" value="a"> Tutup Dividends ke Retained Earnings</label>
+            <label><input type="radio" name="q2" value="b"> Tutup Income Summary ke Retained Earnings</label>
+            <label><input type="radio" name="q2" value="c"> Tutup Revenues ke Income Summary</label>
+            <label><input type="radio" name="q2" value="d"> Tutup Expenses ke Income Summary</label>
+        </div><div class="q-feedback" id="fb2"></div></div>
+
+        <div class="q-card" id="q3"><div class="q-num">Soal 3 — PG</div><div class="q-text">Post-Closing Trial Balance berisi akun-akun apa saja?</div><div class="q-options">
+            <label><input type="radio" name="q3" value="a"> Revenue dan Expenses saja</label>
+            <label><input type="radio" name="q3" value="b"> Semua akun termasuk temporary</label>
+            <label><input type="radio" name="q3" value="c"> Hanya akun permanent (Assets, Liabilities, Equity)</label>
+            <label><input type="radio" name="q3" value="d"> Hanya akun Assets</label>
+        </div><div class="q-feedback" id="fb3"></div></div>
+
+        <div class="q-card" id="q4"><div class="q-num">Soal 4 — PG</div><div class="q-text">Worksheet adalah...</div><div class="q-options">
+            <label><input type="radio" name="q4" value="a"> Catatan akuntansi resmi yang wajib disimpan</label>
+            <label><input type="radio" name="q4" value="b"> Alat bantu yang tidak wajib, bukan catatan resmi</label>
+            <label><input type="radio" name="q4" value="c"> Laporan keuangan utama</label>
+            <label><input type="radio" name="q4" value="d"> Pengganti Journal dan Ledger</label>
+        </div><div class="q-feedback" id="fb4"></div></div>
+
+        <div class="q-card" id="q5"><div class="q-num">Soal 5 — PG</div><div class="q-text">Manakah urutan siklus akuntansi yang benar?</div><div class="q-options">
+            <label><input type="radio" name="q5" value="a"> Adjust → Journalize → Post → Close</label>
+            <label><input type="radio" name="q5" value="b"> Journalize → Post → Trial Balance → Adjust → Financial Statements → Close</label>
+            <label><input type="radio" name="q5" value="c"> Close → Adjust → Journalize → Post</label>
+            <label><input type="radio" name="q5" value="d"> Trial Balance → Journalize → Adjust → Close</label>
+        </div><div class="q-feedback" id="fb5"></div></div>
+
+        <div class="q-card" id="q6"><div class="q-num">Soal 6 — PG</div><div class="q-text">Setelah closing entries, saldo akun "Income Summary" adalah...</div><div class="q-options">
+            <label><input type="radio" name="q6" value="a"> Sama dengan Net Income</label>
+            <label><input type="radio" name="q6" value="b"> Sama dengan total Revenue</label>
+            <label><input type="radio" name="q6" value="c"> €0 (nol)</label>
+            <label><input type="radio" name="q6" value="d"> Sama dengan Retained Earnings</label>
+        </div><div class="q-feedback" id="fb6"></div></div>
+
+        <div class="q-card" id="q7"><div class="q-num">Soal 7 — PG</div><div class="q-text">"Patent" termasuk kategori apa di Classified Statement of Financial Position?</div><div class="q-options">
+            <label><input type="radio" name="q7" value="a"> Current Assets</label>
+            <label><input type="radio" name="q7" value="b"> Property, Plant, and Equipment</label>
+            <label><input type="radio" name="q7" value="c"> Intangible Assets</label>
+            <label><input type="radio" name="q7" value="d"> Long-term Investments</label>
+        </div><div class="q-feedback" id="fb7"></div></div>
+
+        <div class="q-card" id="q8"><div class="q-num">Soal 8 — PG</div><div class="q-text">Current Assets diurutkan berdasarkan...</div><div class="q-options">
+            <label><input type="radio" name="q8" value="a"> Abjad</label>
+            <label><input type="radio" name="q8" value="b"> Ukuran (dari besar ke kecil)</label>
+            <label><input type="radio" name="q8" value="c"> Likuiditas (dari yang paling cepat jadi uang)</label>
+            <label><input type="radio" name="q8" value="d"> Tanggal pembelian</label>
+        </div><div class="q-feedback" id="fb8"></div></div>
+
+        <div class="q-card" id="q9"><div class="q-num">Soal 9 — PG</div><div class="q-text">Correcting entry bisa dibuat...</div><div class="q-options">
+            <label><input type="radio" name="q9" value="a"> Hanya di akhir periode</label>
+            <label><input type="radio" name="q9" value="b"> Hanya di awal periode</label>
+            <label><input type="radio" name="q9" value="c"> Kapan saja saat kesalahan ditemukan</label>
+            <label><input type="radio" name="q9" value="d"> Hanya sebelum closing entries</label>
+        </div><div class="q-feedback" id="fb9"></div></div>
+
+        <div class="q-card" id="q10"><div class="q-num">Soal 10 — PG</div><div class="q-text">Perusahaan yang mengalami Net Loss, closing entry langkah 3-nya adalah...</div><div class="q-options">
+            <label><input type="radio" name="q10" value="a"> Dr Income Summary, Cr Retained Earnings</label>
+            <label><input type="radio" name="q10" value="b"> Dr Retained Earnings, Cr Income Summary</label>
+            <label><input type="radio" name="q10" value="c"> Dr Revenue, Cr Income Summary</label>
+            <label><input type="radio" name="q10" value="d"> Dr Dividends, Cr Retained Earnings</label>
+        </div><div class="q-feedback" id="fb10"></div></div>
+
+        <div class="q-card" id="q11"><div class="q-num">Soal 11 — Benar / Salah</div><div class="q-text">"Dividends ditutup melalui Income Summary."</div><div class="tf-options">
+            <label><input type="radio" name="q11" value="b"> Benar</label>
+            <label><input type="radio" name="q11" value="s"> Salah</label>
+        </div><div class="q-feedback" id="fb11"></div></div>
+
+        <div class="q-card" id="q12"><div class="q-num">Soal 12 — Benar / Salah</div><div class="q-text">"Worksheet menggantikan kebutuhan untuk membuat journal entries resmi."</div><div class="tf-options">
+            <label><input type="radio" name="q12" value="b"> Benar</label>
+            <label><input type="radio" name="q12" value="s"> Salah</label>
+        </div><div class="q-feedback" id="fb12"></div></div>
+
+        <div class="q-card" id="q13"><div class="q-num">Soal 13 — Benar / Salah</div><div class="q-text">"Retained Earnings adalah Temporary Account karena saldonya berubah setiap periode."</div><div class="tf-options">
+            <label><input type="radio" name="q13" value="b"> Benar</label>
+            <label><input type="radio" name="q13" value="s"> Salah</label>
+        </div><div class="q-feedback" id="fb13"></div></div>
+
+        <div class="q-card" id="q14"><div class="q-num">Soal 14 — Benar / Salah</div><div class="q-text">"Goodwill termasuk Property, Plant, and Equipment."</div><div class="tf-options">
+            <label><input type="radio" name="q14" value="b"> Benar</label>
+            <label><input type="radio" name="q14" value="s"> Salah</label>
+        </div><div class="q-feedback" id="fb14"></div></div>
+
+        <div class="q-card" id="q15"><div class="q-num">Soal 15 — Benar / Salah</div><div class="q-text">"Langkah 1 sampai 3 siklus akuntansi (Analyze, Journalize, Post) dilakukan setiap hari selama periode."</div><div class="tf-options">
+            <label><input type="radio" name="q15" value="b"> Benar</label>
+            <label><input type="radio" name="q15" value="s"> Salah</label>
+        </div><div class="q-feedback" id="fb15"></div></div>
+
+        <div style="text-align:center;margin-top:32px;">
+            <button type="button" class="btn btn-primary" onclick="checkQuiz()">📊 Lihat Hasil</button>
+            <button type="button" class="btn btn-secondary" onclick="resetQuiz()" style="margin-left:12px;">🔄 Reset</button>
+        </div>
+    </form>
+    <div class="results-box" id="resultsBox"><div class="score-display"><div class="score-num" id="scoreNum">0/15</div><div class="score-label" id="scoreLabel"></div></div></div>
+</div>
+
+<div class="bottom-nav">
+    <a href="ch03.html">← Chapter 3: Adjusting the Accounts</a>
+    <a href="ch05.html">Chapter 5: Merchandising Operations →</a>
+</div>
+</div>
+
+<script>
+const answers={q1:'c',q2:'c',q3:'c',q4:'b',q5:'b',q6:'c',q7:'c',q8:'c',q9:'c',q10:'b',q11:'s',q12:'s',q13:'s',q14:'s',q15:'b'};
+const explanations={
+    q1:'Service Revenue adalah Temporary Account (Revenue). Cash dan Accounts Payable adalah Permanent (Asset/Liability). Retained Earnings juga Permanent.',
+    q2:'Langkah pertama closing adalah menutup semua Revenue ke Income Summary (Dr Revenue, Cr Income Summary). Baru kemudian Expenses, Income Summary, dan terakhir Dividends.',
+    q3:'Post-Closing Trial Balance hanya berisi akun permanent (Assets, Liabilities, Equity). Semua temporary accounts sudah ditutup menjadi 0.',
+    q4:'Worksheet adalah alat bantu yang BUKAN catatan resmi. Adjusting entries tetap harus dicatat di Journal dan di-posting ke Ledger meskipun sudah ada di worksheet.',
+    q5:'Urutan yang benar (disederhanakan): Analyze → Journalize → Post → Trial Balance → Adjust → Adjusted TB → Financial Statements → Close → Post-Closing TB.',
+    q6:'Setelah closing, Income Summary saldonya = 0 karena sudah dipindahkan seluruhnya ke Retained Earnings.',
+    q7:'Patent adalah Intangible Asset (aset tak berwujud). PPE adalah aset fisik seperti tanah, gedung, peralatan.',
+    q8:'Current Assets diurutkan berdasarkan likuiditas — dari yang paling cepat bisa dikonversi menjadi uang tunai (Cash pertama).',
+    q9:'Correcting entry bisa dibuat KAPAN SAJA saat kesalahan ditemukan, tidak harus menunggu akhir periode.',
+    q10:'Jika Net Loss, Income Summary saldonya di Debit (Expenses > Revenue). Untuk menutupnya: Dr Retained Earnings, Cr Income Summary. Net Loss mengurangi Retained Earnings.',
+    q11:'SALAH. Dividends ditutup LANGSUNG ke Retained Earnings, TIDAK melalui Income Summary. Hanya Revenue dan Expenses yang melalui Income Summary.',
+    q12:'SALAH. Worksheet BUKAN catatan resmi dan TIDAK menggantikan journal entries. Adjusting dan closing entries tetap harus dicatat resmi di Journal.',
+    q13:'SALAH. Retained Earnings adalah PERMANENT Account. Meskipun saldonya berubah, akun ini tidak ditutup (di-reset ke 0) setiap akhir periode. Yang temporary adalah Revenue, Expenses, dan Dividends.',
+    q14:'SALAH. Goodwill termasuk INTANGIBLE Assets (aset tak berwujud), bukan PPE. PPE adalah aset fisik seperti tanah, gedung, peralatan.',
+    q15:'BENAR. Langkah 1-3 (Analyze, Journalize, Post) dilakukan setiap kali ada transaksi selama periode berjalan. Langkah 4-9 baru dilakukan di akhir periode.'
+};
+function checkQuiz(){let s=0;const t=Object.keys(answers).length;for(let k in answers){const sel=document.querySelector(`input[name="${k}"]:checked`);const fb=document.getElementById('fb'+k.replace('q',''));const card=document.getElementById(k);if(sel){if(sel.value===answers[k]){s++;fb.className='q-feedback show correct-fb';fb.innerHTML='✅ <strong>Benar!</strong> '+explanations[k];card.classList.add('correct');card.classList.remove('wrong');}else{fb.className='q-feedback show wrong-fb';fb.innerHTML='❌ <strong>Salah.</strong> '+explanations[k];card.classList.add('wrong');card.classList.remove('correct');}}else{fb.className='q-feedback show wrong-fb';fb.innerHTML='⚠️ <strong>Tidak dijawab.</strong> '+explanations[k];card.classList.add('wrong');card.classList.remove('correct');}}const box=document.getElementById('resultsBox');const num=document.getElementById('scoreNum');const label=document.getElementById('scoreLabel');num.textContent=s+'/'+t;const pct=(s/t)*100;num.className='score-num '+(pct>=80?'good':pct>=50?'ok':'bad');label.textContent=pct>=80?'🎉 Mantap! Siklus akuntansi sudah kamu kuasai!':pct>=50?'👍 Cukup baik, pelajari lagi closing entries.':'📖 Perlu belajar lebih banyak. Fokus ke 4 langkah closing.';box.classList.add('show');box.scrollIntoView({behavior:'smooth',block:'center'});}
+function resetQuiz(){document.getElementById('quizForm').reset();for(let k in answers){document.getElementById('fb'+k.replace('q','')).className='q-feedback';document.getElementById('fb'+k.replace('q','')).innerHTML='';document.getElementById(k).classList.remove('correct','wrong');}document.getElementById('resultsBox').classList.remove('show');window.scrollTo({top:document.getElementById('quiz').offsetTop-20,behavior:'smooth'});}
+</script>
+</body>
+</html>

@@ -1,0 +1,608 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chapter 3: Adjusting the Accounts — Belajar Akuntansi</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <style>
+        *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+        :root { --bg:#0a0e1a; --bg2:#111827; --bg-card:rgba(17,24,39,0.7); --border:rgba(16,185,129,0.15); --border-h:rgba(16,185,129,0.4); --text:#f1f5f9; --text2:#94a3b8; --text3:#64748b; --blue:#6366f1; --cyan:#06b6d4; --violet:#8b5cf6; --emerald:#10b981; --amber:#f59e0b; --rose:#f43f5e; --grad:linear-gradient(135deg,#10b981,#06b6d4); }
+        body { font-family:'Inter',sans-serif; background:var(--bg); color:var(--text); line-height:1.8; }
+        .bg-orbs { position:fixed; top:0; left:0; width:100%; height:100%; z-index:0; overflow:hidden; pointer-events:none; }
+        .bg-orbs span { position:absolute; border-radius:50%; filter:blur(80px); opacity:0.1; }
+        .bg-orbs span:nth-child(1) { width:500px; height:500px; background:var(--emerald); top:-10%; left:20%; }
+        .bg-orbs span:nth-child(2) { width:400px; height:400px; background:var(--cyan); bottom:10%; right:-5%; }
+        .wrapper { position:relative; z-index:1; max-width:900px; margin:0 auto; padding:40px 24px 80px; }
+        .topnav { display:flex; align-items:center; gap:12px; margin-bottom:48px; flex-wrap:wrap; }
+        .topnav a { color:var(--text2); text-decoration:none; font-size:0.85rem; font-weight:500; transition:color 0.3s; }
+        .topnav a:hover { color:var(--emerald); }
+        .topnav .sep { color:var(--text3); }
+        .ch-header { margin-bottom:48px; }
+        .ch-badge { display:inline-block; padding:5px 14px; border-radius:100px; background:rgba(16,185,129,0.12); border:1px solid rgba(16,185,129,0.25); color:var(--emerald); font-size:0.75rem; font-weight:700; letter-spacing:1.5px; text-transform:uppercase; margin-bottom:16px; }
+        .ch-header h1 { font-size:clamp(1.8rem,4vw,2.6rem); font-weight:900; background:var(--grad); -webkit-background-clip:text; -webkit-text-fill-color:transparent; background-clip:text; margin-bottom:12px; }
+        .ch-header p { color:var(--text2); font-size:1rem; max-width:700px; }
+        .toc { background:var(--bg-card); backdrop-filter:blur(16px); border:1px solid var(--border); border-radius:16px; padding:28px 32px; margin-bottom:48px; }
+        .toc h3 { font-size:0.85rem; font-weight:700; text-transform:uppercase; letter-spacing:1.5px; color:var(--emerald); margin-bottom:16px; }
+        .toc ol { padding-left:20px; } .toc li { margin-bottom:8px; }
+        .toc a { color:var(--text2); text-decoration:none; font-size:0.9rem; transition:color 0.3s; }
+        .toc a:hover { color:var(--emerald); }
+        .section { background:var(--bg-card); backdrop-filter:blur(16px); border:1px solid var(--border); border-radius:20px; padding:36px; margin-bottom:32px; }
+        .section h2 { font-size:1.5rem; font-weight:800; margin-bottom:20px; display:flex; align-items:center; gap:12px; }
+        .section h3 { font-size:1.15rem; font-weight:700; margin:28px 0 12px; color:var(--cyan); }
+        .section h4 { font-size:1rem; font-weight:600; margin:20px 0 10px; color:var(--violet); }
+        .section p { color:var(--text2); margin-bottom:14px; font-size:0.95rem; }
+        .section ul, .section ol { padding-left:24px; margin-bottom:14px; }
+        .section li { color:var(--text2); margin-bottom:8px; font-size:0.95rem; }
+        .section li strong { color:var(--text); }
+        .highlight { border-radius:12px; padding:20px 24px; margin:20px 0; }
+        .highlight.blue { background:rgba(99,102,241,0.08); border-left:4px solid var(--blue); }
+        .highlight.emerald { background:rgba(16,185,129,0.08); border-left:4px solid var(--emerald); }
+        .highlight.amber { background:rgba(245,158,11,0.08); border-left:4px solid var(--amber); }
+        .highlight.rose { background:rgba(244,63,94,0.08); border-left:4px solid var(--rose); }
+        .highlight.violet { background:rgba(139,92,246,0.08); border-left:4px solid var(--violet); }
+        .highlight h4 { margin-top:0 !important; }
+        .table-wrap { overflow-x:auto; margin:20px 0; }
+        table { width:100%; border-collapse:collapse; font-size:0.88rem; }
+        th { background:rgba(16,185,129,0.12); color:var(--emerald); font-weight:700; padding:12px 16px; text-align:left; border-bottom:2px solid rgba(16,185,129,0.2); }
+        td { padding:11px 16px; border-bottom:1px solid rgba(148,163,184,0.08); color:var(--text2); }
+        tr:hover td { background:rgba(16,185,129,0.04); }
+        .equation { text-align:center; padding:24px; margin:20px 0; background:linear-gradient(135deg,rgba(16,185,129,0.1),rgba(6,182,212,0.1)); border:1px solid rgba(16,185,129,0.2); border-radius:16px; }
+        .equation .formula { font-size:1.2rem; font-weight:800; }
+        .equation .sub { font-size:0.82rem; color:var(--text2); margin-top:8px; }
+        .journal-table { width:100%; border-collapse:collapse; font-size:0.85rem; margin:16px 0; }
+        .journal-table th { background:rgba(16,185,129,0.12); color:var(--emerald); padding:10px 14px; text-align:left; font-weight:700; border-bottom:2px solid rgba(16,185,129,0.2); }
+        .journal-table td { padding:8px 14px; border-bottom:1px solid rgba(148,163,184,0.08); color:var(--text2); }
+        .journal-table .indent { padding-left:40px; }
+        .key-points { background:linear-gradient(135deg,rgba(16,185,129,0.06),rgba(6,182,212,0.06)); border:1px solid rgba(16,185,129,0.2); border-radius:16px; padding:28px 32px; margin:28px 0; }
+        .key-points h3 { color:var(--emerald); font-size:1rem; margin-bottom:16px; }
+        .memory-tips { background:linear-gradient(135deg,rgba(245,158,11,0.06),rgba(244,63,94,0.06)); border:1px solid rgba(245,158,11,0.2); border-radius:16px; padding:28px 32px; margin:28px 0; }
+        .memory-tips h3 { color:var(--amber); font-size:1rem; margin-bottom:16px; }
+        .example { background:rgba(139,92,246,0.06); border:1px solid rgba(139,92,246,0.2); border-radius:16px; padding:28px 32px; margin:28px 0; }
+        .example h3 { color:var(--violet); margin-top:0; margin-bottom:16px; }
+        .quiz-section { margin-top:48px; }
+        .quiz-section h2 { font-size:1.5rem; font-weight:800; margin-bottom:8px; }
+        .quiz-section .subtitle { color:var(--text2); margin-bottom:24px; }
+        .q-card { background:var(--bg-card); border:1px solid var(--border); border-radius:16px; padding:28px 30px; margin-bottom:20px; transition:border-color 0.3s; }
+        .q-card.correct { border-color:var(--emerald)!important; } .q-card.wrong { border-color:var(--rose)!important; }
+        .q-num { font-size:0.75rem; font-weight:700; color:var(--emerald); text-transform:uppercase; letter-spacing:1.5px; margin-bottom:10px; }
+        .q-text { font-size:0.95rem; font-weight:600; color:var(--text); margin-bottom:16px; line-height:1.6; }
+        .q-options label { display:flex; align-items:flex-start; gap:12px; padding:10px 14px; margin-bottom:8px; border-radius:10px; cursor:pointer; transition:background 0.2s; font-size:0.9rem; color:var(--text2); }
+        .q-options label:hover { background:rgba(16,185,129,0.06); }
+        .q-options input[type="radio"] { margin-top:3px; accent-color:var(--emerald); }
+        .q-feedback { margin-top:14px; padding:14px 18px; border-radius:10px; font-size:0.88rem; display:none; line-height:1.6; }
+        .q-feedback.show { display:block; }
+        .q-feedback.correct-fb { background:rgba(16,185,129,0.1); border:1px solid rgba(16,185,129,0.25); color:var(--emerald); }
+        .q-feedback.wrong-fb { background:rgba(244,63,94,0.1); border:1px solid rgba(244,63,94,0.25); color:var(--rose); }
+        .tf-options { display:flex; gap:12px; margin-bottom:8px; }
+        .tf-options label { flex:1; display:flex; align-items:center; justify-content:center; gap:8px; padding:12px; border-radius:10px; cursor:pointer; border:1px solid var(--border); transition:all 0.2s; font-size:0.9rem; font-weight:600; }
+        .tf-options label:hover { border-color:var(--border-h); }
+        .tf-options input[type="radio"] { accent-color:var(--emerald); }
+        .btn { display:inline-flex; align-items:center; gap:8px; padding:14px 32px; border:none; border-radius:12px; font-family:inherit; font-size:0.9rem; font-weight:700; cursor:pointer; transition:all 0.3s; }
+        .btn-primary { background:var(--grad); color:#fff; }
+        .btn-primary:hover { transform:translateY(-2px); box-shadow:0 8px 24px rgba(16,185,129,0.3); }
+        .btn-secondary { background:rgba(148,163,184,0.1); color:var(--text2); border:1px solid var(--border); }
+        .results-box { background:var(--bg-card); border:1px solid var(--border); border-radius:16px; padding:32px; margin-top:24px; display:none; }
+        .results-box.show { display:block; }
+        .score-display { text-align:center; margin-bottom:24px; }
+        .score-display .score-num { font-size:3rem; font-weight:900; }
+        .score-display .score-num.good { color:var(--emerald); } .score-display .score-num.ok { color:var(--amber); } .score-display .score-num.bad { color:var(--rose); }
+        .score-display .score-label { color:var(--text2); font-size:0.9rem; }
+        .bottom-nav { display:flex; justify-content:space-between; margin-top:48px; padding-top:32px; border-top:1px solid var(--border); }
+        .bottom-nav a { color:var(--text2); text-decoration:none; font-weight:600; font-size:0.9rem; transition:color 0.3s; }
+        .bottom-nav a:hover { color:var(--emerald); }
+        @keyframes fadeUp { from { opacity:0; transform:translateY(20px); } to { opacity:1; transform:translateY(0); } }
+        @media (max-width:768px) { .wrapper { padding:24px 16px 60px; } .section { padding:24px 20px; } }
+    </style>
+</head>
+<body>
+<div class="bg-orbs"><span></span><span></span></div>
+<div class="wrapper">
+
+<nav class="topnav">
+    <a href="index.html">🏠 Home</a><span class="sep">/</span>
+    <a href="ch02.html">← Ch 2</a><span class="sep">/</span>
+    <a href="ch03.html" style="color:var(--emerald);">Chapter 3</a><span class="sep">/</span>
+    <a href="ch04.html">Ch 4 →</a>
+    <span class="watermark" style="margin-left:auto; font-size:0.75rem; color:var(--emerald); font-weight:600; letter-spacing:0.5px; background:rgba(16,185,129,0.08); padding:4px 10px; border-radius:8px; border:1px solid rgba(16,185,129,0.2);">✨ Made by Chill House</span>
+</nav>
+
+<div class="ch-header">
+    <div class="ch-badge">Chapter 03</div>
+    <h1>Adjusting the Accounts</h1>
+    <p>Di chapter ini kamu akan belajar tentang jurnal penyesuaian (adjusting entries) — mengapa diperlukan, jenisnya apa saja, dan bagaimana cara membuatnya. Ini bab yang SANGAT PENTING karena tanpa penyesuaian, laporan keuangan bisa salah besar!</p>
+</div>
+
+<div class="toc">
+    <h3>📑 Daftar Isi</h3>
+    <ol>
+        <li><a href="#s1">Mengapa Perlu Penyesuaian?</a></li>
+        <li><a href="#s2">Accrual Basis vs Cash Basis</a></li>
+        <li><a href="#s3">Revenue Recognition & Expense Recognition</a></li>
+        <li><a href="#s4">Jenis-Jenis Adjusting Entries</a></li>
+        <li><a href="#s5">Deferrals: Prepaid Expenses</a></li>
+        <li><a href="#s6">Deferrals: Unearned Revenues</a></li>
+        <li><a href="#s7">Accruals: Accrued Revenues</a></li>
+        <li><a href="#s8">Accruals: Accrued Expenses</a></li>
+        <li><a href="#s9">Depreciation (Penyusutan)</a></li>
+        <li><a href="#s10">Adjusted Trial Balance</a></li>
+        <li><a href="#s11">Poin-Poin Penting & Tips Menghafal</a></li>
+        <li><a href="#quiz">Latihan Soal Interaktif</a></li>
+    </ol>
+</div>
+
+<!-- S1 -->
+<div class="section" id="s1">
+    <h2><span class="icon">❓</span> 1. Mengapa Perlu Penyesuaian?</h2>
+    <p>Bayangkan kamu bayar asuransi setahun penuh di bulan Januari sebesar Rp 12 juta. Apakah semua Rp 12 juta itu jadi biaya bulan Januari? <strong>Tentu tidak!</strong> Hanya Rp 1 juta (1/12) yang jadi biaya bulan Januari. Sisanya masih "harta" karena belum digunakan.</p>
+    <p>Inilah mengapa diperlukan <strong>Adjusting Entries (Jurnal Penyesuaian)</strong> — untuk memastikan pendapatan dan beban dicatat di <strong>periode yang tepat</strong>, bukan saat uang berpindah tangan.</p>
+
+    <div class="highlight blue">
+        <h4>💡 Kapan Adjusting Entries Dibuat?</h4>
+        <p>Adjusting entries dibuat di <strong>akhir setiap periode akuntansi</strong> (misalnya akhir bulan atau akhir tahun), <strong>SEBELUM</strong> laporan keuangan disusun. Tanpa penyesuaian, pendapatan dan beban bisa tercatat di periode yang salah.</p>
+    </div>
+
+    <div class="highlight amber">
+        <h4>📌 Aturan Penting Adjusting Entries</h4>
+        <ul>
+            <li>Selalu melibatkan <strong>minimal 1 akun Income Statement</strong> (Revenue atau Expense) DAN <strong>1 akun Statement of Financial Position</strong> (Asset atau Liability)</li>
+            <li><strong>TIDAK PERNAH</strong> melibatkan akun <strong>Cash</strong> — karena penyesuaian bukan tentang uang tunai berpindah, tapi tentang pengakuan yang benar</li>
+        </ul>
+    </div>
+</div>
+
+<!-- S2 -->
+<div class="section" id="s2">
+    <h2><span class="icon">📅</span> 2. Accrual Basis vs Cash Basis</h2>
+
+    <h3>Cash Basis Accounting</h3>
+    <p>Pendapatan dicatat <strong>saat uang diterima</strong>, beban dicatat <strong>saat uang dibayarkan</strong>. Sederhana, tapi <strong>TIDAK diperbolehkan oleh IFRS</strong> untuk laporan keuangan resmi karena tidak mencerminkan kondisi ekonomi yang sebenarnya.</p>
+
+    <h3>Accrual Basis Accounting</h3>
+    <p>Pendapatan dicatat <strong>saat diperoleh/diterima haknya</strong> (saat jasa sudah diberikan/barang sudah diserahkan), beban dicatat <strong>saat terjadi</strong> (saat manfaatnya sudah digunakan) — <strong>terlepas kapan uangnya berpindah tangan</strong>.</p>
+
+    <div class="table-wrap">
+        <table>
+            <tr><th>Aspek</th><th>Cash Basis</th><th>Accrual Basis</th></tr>
+            <tr><td>Revenue diakui</td><td>Saat uang diterima</td><td>Saat jasa/barang sudah diberikan</td></tr>
+            <tr><td>Expense diakui</td><td>Saat uang dibayar</td><td>Saat manfaat sudah digunakan</td></tr>
+            <tr><td>Dipakai oleh IFRS?</td><td style="color:var(--rose);font-weight:700;">❌ Tidak</td><td style="color:var(--emerald);font-weight:700;">✅ Ya (WAJIB)</td></tr>
+            <tr><td>Contoh</td><td>Bayar sewa 12 bulan → catat semua sebagai beban sekarang</td><td>Bayar sewa 12 bulan → catat sebagai beban per bulan</td></tr>
+        </table>
+    </div>
+
+    <div class="highlight emerald">
+        <h4>🔑 Periodicity Assumption (Asumsi Periode Waktu)</h4>
+        <p>Umur ekonomi perusahaan bisa dibagi menjadi <strong>periode-periode waktu</strong> (bulan, kuartal, tahun). Setiap periode harus memiliki laporan keuangan sendiri. Inilah mengapa kita perlu adjusting entries — agar setiap periode mencerminkan kondisi yang benar.</p>
+    </div>
+</div>
+
+<!-- S3 -->
+<div class="section" id="s3">
+    <h2><span class="icon">📏</span> 3. Revenue Recognition & Expense Recognition</h2>
+
+    <h3>Revenue Recognition Principle</h3>
+    <p>Pendapatan diakui <strong>saat performance obligation (kewajiban kinerja) terpenuhi</strong> — yaitu saat jasa sudah diberikan atau barang sudah diserahkan kepada pelanggan, <strong>bukan saat uang diterima</strong>.</p>
+    <p><strong>Contoh:</strong> Kamu mengerjakan proyek konsultasi di bulan Desember, tapi pelanggan baru bayar di bulan Januari. Pendapatan dicatat di <strong>Desember</strong> (saat jasa diberikan), bukan Januari.</p>
+
+    <h3>Expense Recognition Principle (Matching Principle)</h3>
+    <p>Beban diakui di <strong>periode yang sama</strong> dengan pendapatan yang dihasilkannya. Ini disebut juga <strong>"Let the expenses follow the revenues"</strong> — biaya harus "mengikuti" pendapatan.</p>
+    <p><strong>Contoh:</strong> Jika karyawan bekerja di bulan Desember tapi gajinya baru dibayar Januari, beban gaji tetap dicatat di <strong>Desember</strong> (saat karyawan memberikan jasanya).</p>
+</div>
+
+<!-- S4 -->
+<div class="section" id="s4">
+    <h2><span class="icon">🗂️</span> 4. Jenis-Jenis Adjusting Entries</h2>
+    <p>Ada <strong>2 kategori besar</strong> dengan masing-masing 2 sub-jenis:</p>
+
+    <div class="table-wrap">
+        <table>
+            <tr><th>Kategori</th><th>Sub-Jenis</th><th>Penjelasan Singkat</th></tr>
+            <tr><td rowspan="2" style="font-weight:700; color:var(--cyan);">DEFERRALS<br><small>(Penangguhan)</small></td><td><strong>Prepaid Expenses</strong></td><td>Biaya yang sudah DIBAYAR tapi belum digunakan → awalnya dicatat sebagai Asset</td></tr>
+            <tr><td><strong>Unearned Revenues</strong></td><td>Uang yang sudah DITERIMA tapi jasanya belum diberikan → awalnya dicatat sebagai Liability</td></tr>
+            <tr><td rowspan="2" style="font-weight:700; color:var(--violet);">ACCRUALS<br><small>(Pengakumulasian)</small></td><td><strong>Accrued Revenues</strong></td><td>Pendapatan yang sudah DIPEROLEH tapi uangnya belum diterima → belum dicatat</td></tr>
+            <tr><td><strong>Accrued Expenses</strong></td><td>Biaya yang sudah TERJADI tapi belum dibayar → belum dicatat</td></tr>
+        </table>
+    </div>
+
+    <div class="highlight blue">
+        <h4>💡 Cara Mudah Membedakan Deferrals vs Accruals</h4>
+        <ul>
+            <li><strong>Deferrals</strong> = Uang berpindah DULUAN, pencatatan pendapatan/beban BELAKANGAN. "Deferral" artinya "ditunda".</li>
+            <li><strong>Accruals</strong> = Pendapatan/beban sudah TERJADI, tapi uang BELUM berpindah. "Accrue" artinya "menumpuk/terakumulasi".</li>
+        </ul>
+    </div>
+</div>
+
+<!-- S5 -->
+<div class="section" id="s5">
+    <h2><span class="icon">💰</span> 5. Deferrals: Prepaid Expenses</h2>
+    <p><strong>Prepaid Expenses</strong> adalah biaya yang <strong>sudah dibayar di muka</strong> tapi manfaatnya belum sepenuhnya digunakan. Saat pertama kali dibayar, dicatat sebagai <strong>Asset</strong> (karena perusahaan masih "punya hak" atas manfaat tersebut).</p>
+    <p>Di akhir periode, bagian yang sudah <strong>terpakai/expire</strong> harus di-adjust menjadi <strong>Expense</strong>.</p>
+
+    <h3>Contoh 1: Prepaid Insurance (Asuransi Dibayar di Muka)</h3>
+    <div class="example">
+        <h3>Kasus</h3>
+        <p>1 Oktober: Perusahaan membayar asuransi 1 tahun (12 bulan) sebesar €2,400.</p>
+        <p><strong>Saat bayar (1 Oktober):</strong></p>
+        <div class="table-wrap">
+            <table class="journal-table">
+                <tr><th>Date</th><th>Account</th><th>Debit</th><th>Credit</th></tr>
+                <tr><td>Oct 1</td><td>Prepaid Insurance</td><td>2,400</td><td></td></tr>
+                <tr><td></td><td class="indent">Cash</td><td></td><td>2,400</td></tr>
+            </table>
+        </div>
+        <p><strong>Adjusting Entry (31 Oktober — akhir bulan):</strong> Sudah lewat 1 bulan → €2,400 ÷ 12 = €200 yang sudah "terpakai".</p>
+        <div class="table-wrap">
+            <table class="journal-table">
+                <tr><th>Date</th><th>Account</th><th>Debit</th><th>Credit</th></tr>
+                <tr><td>Oct 31</td><td>Insurance Expense</td><td>200</td><td></td></tr>
+                <tr><td></td><td class="indent">Prepaid Insurance</td><td></td><td>200</td></tr>
+            </table>
+        </div>
+        <p><em>Insurance Expense naik (Expense ↑ = Debit), Prepaid Insurance turun (Asset ↓ = Credit). Saldo Prepaid Insurance sekarang = €2,200 (sisa 11 bulan).</em></p>
+    </div>
+
+    <h3>Contoh 2: Supplies (Perlengkapan)</h3>
+    <div class="example">
+        <h3>Kasus</h3>
+        <p>Perusahaan membeli supplies €2,500 di awal bulan. Di akhir bulan, setelah dihitung, sisa supplies yang belum terpakai = €1,000.</p>
+        <p><strong>Adjusting Entry:</strong> Yang sudah terpakai = €2,500 − €1,000 = €1,500</p>
+        <div class="table-wrap">
+            <table class="journal-table">
+                <tr><th>Date</th><th>Account</th><th>Debit</th><th>Credit</th></tr>
+                <tr><td>Oct 31</td><td>Supplies Expense</td><td>1,500</td><td></td></tr>
+                <tr><td></td><td class="indent">Supplies</td><td></td><td>1,500</td></tr>
+            </table>
+        </div>
+        <p><em>Supplies Expense naik (Debit), Supplies (Asset) turun (Credit). Saldo Supplies di neraca = €1,000 (sisa yang belum terpakai).</em></p>
+    </div>
+
+    <div class="highlight emerald">
+        <h4>🔑 Pola Prepaid Expenses</h4>
+        <p>Semua prepaid expenses memiliki pola yang sama:<br>
+        <strong>Dr [Nama] Expense ←→ Cr Prepaid [Nama]</strong><br>
+        Bagian yang sudah digunakan berpindah dari Asset ke Expense.</p>
+    </div>
+</div>
+
+<!-- S6 -->
+<div class="section" id="s6">
+    <h2><span class="icon">⏳</span> 6. Deferrals: Unearned Revenues</h2>
+    <p><strong>Unearned Revenue</strong> adalah uang yang <strong>sudah diterima dari pelanggan</strong>, tapi perusahaan <strong>belum memberikan jasa/barang</strong>. Ini adalah <strong>Liability</strong> karena perusahaan masih "berhutang jasa/barang" kepada pelanggan.</p>
+    <p>Di akhir periode, bagian jasa yang <strong>sudah diberikan</strong> harus di-adjust menjadi <strong>Revenue</strong>.</p>
+
+    <div class="example">
+        <h3>Kasus</h3>
+        <p>1 Oktober: Pelanggan membayar €1,200 di muka untuk jasa 4 bulan (Oktober–Januari).</p>
+        <p><strong>Saat terima uang (1 Oktober):</strong></p>
+        <div class="table-wrap">
+            <table class="journal-table">
+                <tr><th>Date</th><th>Account</th><th>Debit</th><th>Credit</th></tr>
+                <tr><td>Oct 1</td><td>Cash</td><td>1,200</td><td></td></tr>
+                <tr><td></td><td class="indent">Unearned Service Revenue</td><td></td><td>1,200</td></tr>
+            </table>
+        </div>
+        <p><strong>Adjusting Entry (31 Oktober):</strong> Sudah berikan jasa 1 bulan → €1,200 ÷ 4 = €300.</p>
+        <div class="table-wrap">
+            <table class="journal-table">
+                <tr><th>Date</th><th>Account</th><th>Debit</th><th>Credit</th></tr>
+                <tr><td>Oct 31</td><td>Unearned Service Revenue</td><td>300</td><td></td></tr>
+                <tr><td></td><td class="indent">Service Revenue</td><td></td><td>300</td></tr>
+            </table>
+        </div>
+        <p><em>Unearned Revenue turun (Liability ↓ = Debit), Service Revenue naik (Revenue ↑ = Credit). Saldo Unearned = €900 (sisa 3 bulan yang belum dikerjakan).</em></p>
+    </div>
+
+    <div class="highlight emerald">
+        <h4>🔑 Pola Unearned Revenue</h4>
+        <p><strong>Dr Unearned Revenue ←→ Cr Revenue</strong><br>
+        Bagian yang sudah dikerjakan berpindah dari Liability ke Revenue.</p>
+    </div>
+</div>
+
+<!-- S7 -->
+<div class="section" id="s7">
+    <h2><span class="icon">📈</span> 7. Accruals: Accrued Revenues</h2>
+    <p><strong>Accrued Revenue</strong> adalah pendapatan yang <strong>sudah diperoleh</strong> (jasa sudah diberikan) tapi <strong>uangnya belum diterima</strong> dan belum dicatat. Ini perlu di-adjust agar pendapatan tercatat di periode yang benar.</p>
+
+    <div class="example">
+        <h3>Kasus</h3>
+        <p>Perusahaan sudah memberikan jasa senilai €200 kepada pelanggan di bulan Oktober, tapi pelanggan belum membayar dan belum ditagih.</p>
+        <p><strong>Adjusting Entry (31 Oktober):</strong></p>
+        <div class="table-wrap">
+            <table class="journal-table">
+                <tr><th>Date</th><th>Account</th><th>Debit</th><th>Credit</th></tr>
+                <tr><td>Oct 31</td><td>Accounts Receivable</td><td>200</td><td></td></tr>
+                <tr><td></td><td class="indent">Service Revenue</td><td></td><td>200</td></tr>
+            </table>
+        </div>
+        <p><em>Accounts Receivable naik (Asset ↑ = Debit) — artinya pelanggan masih berhutang ke kita. Service Revenue naik (Revenue ↑ = Credit) — pendapatan diakui di periode ini.</em></p>
+    </div>
+
+    <div class="highlight emerald">
+        <h4>🔑 Pola Accrued Revenue</h4>
+        <p><strong>Dr Accounts Receivable ←→ Cr Revenue</strong><br>
+        Pendapatan diakui meskipun uang belum masuk.</p>
+    </div>
+</div>
+
+<!-- S8 -->
+<div class="section" id="s8">
+    <h2><span class="icon">📉</span> 8. Accruals: Accrued Expenses</h2>
+    <p><strong>Accrued Expense</strong> adalah biaya yang <strong>sudah terjadi</strong> (manfaat sudah digunakan) tapi <strong>belum dibayar</strong> dan belum dicatat. Ini perlu di-adjust agar beban tercatat di periode yang benar.</p>
+
+    <h3>Contoh 1: Accrued Salaries (Gaji yang Belum Dibayar)</h3>
+    <div class="example">
+        <h3>Kasus</h3>
+        <p>Karyawan bekerja dari Senin–Jumat. Gaji dibayar setiap hari Jumat. Bulan Oktober berakhir di hari Rabu. Gaji Senin–Rabu (3 hari) = €600 belum dibayar.</p>
+        <p><strong>Adjusting Entry (31 Oktober):</strong></p>
+        <div class="table-wrap">
+            <table class="journal-table">
+                <tr><th>Date</th><th>Account</th><th>Debit</th><th>Credit</th></tr>
+                <tr><td>Oct 31</td><td>Salaries and Wages Expense</td><td>600</td><td></td></tr>
+                <tr><td></td><td class="indent">Salaries and Wages Payable</td><td></td><td>600</td></tr>
+            </table>
+        </div>
+        <p><em>Salaries Expense naik (Expense ↑ = Debit). Salaries Payable naik (Liability ↑ = Credit) — perusahaan punya kewajiban bayar gaji.</em></p>
+    </div>
+
+    <h3>Contoh 2: Accrued Interest (Bunga yang Belum Dibayar)</h3>
+    <div class="example">
+        <h3>Kasus</h3>
+        <p>Perusahaan memiliki hutang wesel (Notes Payable) €5,000 dengan bunga 12% per tahun. Bunga bulan Oktober belum dibayar.</p>
+        <p>Bunga 1 bulan = €5,000 × 12% × 1/12 = <strong>€50</strong></p>
+        <p><strong>Adjusting Entry (31 Oktober):</strong></p>
+        <div class="table-wrap">
+            <table class="journal-table">
+                <tr><th>Date</th><th>Account</th><th>Debit</th><th>Credit</th></tr>
+                <tr><td>Oct 31</td><td>Interest Expense</td><td>50</td><td></td></tr>
+                <tr><td></td><td class="indent">Interest Payable</td><td></td><td>50</td></tr>
+            </table>
+        </div>
+    </div>
+
+    <div class="highlight emerald">
+        <h4>🔑 Pola Accrued Expense</h4>
+        <p><strong>Dr Expense ←→ Cr Payable (Liability)</strong><br>
+        Beban diakui meskipun belum dibayar tunai.</p>
+    </div>
+</div>
+
+<!-- S9 -->
+<div class="section" id="s9">
+    <h2><span class="icon">🏗️</span> 9. Depreciation (Penyusutan)</h2>
+    <p><strong>Depreciation</strong> adalah proses mengalokasikan biaya suatu aset tetap (<strong>Property, Plant, and Equipment</strong>) selama masa manfaatnya. Depreciation termasuk jenis <strong>Prepaid Expense</strong> (deferral).</p>
+
+    <p><strong>Mengapa?</strong> Ketika kamu beli peralatan €5,000 yang bisa dipakai 5 tahun, tidak adil kalau seluruh €5,000 jadi beban tahun pertama. Biayanya harus "disebar" selama 5 tahun — masing-masing €1,000/tahun.</p>
+
+    <div class="highlight rose">
+        <h4>⚠️ Yang TIDAK di-depresiasi</h4>
+        <p><strong>Land (Tanah) TIDAK pernah didepresiasi</strong> karena tanah memiliki umur manfaat yang tidak terbatas.</p>
+    </div>
+
+    <h3>Cara Mencatat Depreciation</h3>
+    <p>Depreciation menggunakan <strong>Contra Asset Account</strong> yang disebut <strong>Accumulated Depreciation</strong>.</p>
+
+    <div class="highlight blue">
+        <h4>💡 Apa itu Contra Asset Account?</h4>
+        <p><strong>Contra Asset</strong> adalah akun yang menjadi "lawan" dari akun Asset. Normal balance-nya di <strong>CREDIT</strong> (kebalikan dari Asset yang normal di Debit). Accumulated Depreciation mengurangi nilai aset di neraca, TANPA mengubah akun aset aslinya.</p>
+    </div>
+
+    <div class="example">
+        <h3>Kasus</h3>
+        <p>Perusahaan memiliki Equipment senilai €5,000 dengan estimasi umur 5 tahun, tanpa nilai sisa.</p>
+        <p>Depreciation per bulan = €5,000 ÷ 60 bulan = <strong>€83</strong> (dibulatkan)</p>
+        <p><strong>Adjusting Entry (31 Oktober):</strong></p>
+        <div class="table-wrap">
+            <table class="journal-table">
+                <tr><th>Date</th><th>Account</th><th>Debit</th><th>Credit</th></tr>
+                <tr><td>Oct 31</td><td>Depreciation Expense</td><td>83</td><td></td></tr>
+                <tr><td></td><td class="indent">Accumulated Depreciation—Equipment</td><td></td><td>83</td></tr>
+            </table>
+        </div>
+    </div>
+
+    <h3>Book Value (Nilai Buku)</h3>
+    <div class="equation">
+        <div class="formula">Book Value = Cost − Accumulated Depreciation</div>
+        <div class="sub">Contoh: €5,000 − €83 = €4,917 (setelah 1 bulan)</div>
+    </div>
+    <p>Di Statement of Financial Position, Equipment ditampilkan seperti ini:</p>
+    <div class="table-wrap">
+        <table>
+            <tr><td>Equipment</td><td style="text-align:right;">€5,000</td></tr>
+            <tr><td>Less: Accumulated Depreciation—Equipment</td><td style="text-align:right;">(€83)</td></tr>
+            <tr style="font-weight:700;"><td>Book Value</td><td style="text-align:right;">€4,917</td></tr>
+        </table>
+    </div>
+</div>
+
+<!-- S10 -->
+<div class="section" id="s10">
+    <h2><span class="icon">✅</span> 10. Adjusted Trial Balance</h2>
+    <p>Setelah SEMUA adjusting entries dibuat dan di-posting ke ledger, kita menyusun <strong>Adjusted Trial Balance</strong> — yaitu daftar saldo semua akun <strong>setelah penyesuaian</strong>.</p>
+    <p><strong>Adjusted Trial Balance</strong> inilah yang digunakan untuk menyusun laporan keuangan (Income Statement, Statement of Financial Position, dll). Bukan Trial Balance biasa!</p>
+
+    <div class="highlight emerald">
+        <h4>🔑 Urutan Proses</h4>
+        <p><strong>Trial Balance → Adjusting Entries → Adjusted Trial Balance → Financial Statements</strong></p>
+    </div>
+</div>
+
+<!-- POIN PENTING & TIPS -->
+<div class="section" id="s11">
+    <div class="key-points">
+        <h3>🔑 POIN-POIN PENTING CHAPTER 3</h3>
+        <ol>
+            <li><strong>IFRS mewajibkan Accrual Basis</strong> — pendapatan diakui saat diperoleh, beban diakui saat terjadi</li>
+            <li>Adjusting entries selalu melibatkan <strong>1 akun Income Statement + 1 akun Balance Sheet</strong></li>
+            <li>Adjusting entries <strong>TIDAK PERNAH melibatkan Cash</strong></li>
+            <li><strong>Deferrals</strong> = uang berpindah DULUAN (Prepaid Expenses & Unearned Revenues)</li>
+            <li><strong>Accruals</strong> = kejadian DULUAN, uang belum berpindah (Accrued Revenues & Accrued Expenses)</li>
+            <li><strong>Prepaid Expenses</strong>: Dr Expense, Cr Prepaid (Asset ↓)</li>
+            <li><strong>Unearned Revenue</strong>: Dr Unearned (Liability ↓), Cr Revenue</li>
+            <li><strong>Accrued Revenue</strong>: Dr Receivable (Asset ↑), Cr Revenue</li>
+            <li><strong>Accrued Expense</strong>: Dr Expense, Cr Payable (Liability ↑)</li>
+            <li><strong>Depreciation</strong>: Dr Depreciation Expense, Cr Accumulated Depreciation (contra asset)</li>
+            <li><strong>Land TIDAK didepresiasi</strong></li>
+            <li><strong>Book Value = Cost − Accumulated Depreciation</strong></li>
+            <li>Adjusted Trial Balance dibuat SETELAH adjusting entries, dan menjadi dasar laporan keuangan</li>
+        </ol>
+    </div>
+
+    <div class="memory-tips">
+        <h3>🧠 TIPS MENGHAFAL</h3>
+        <ol>
+            <li><strong>"PAUA"</strong> → 4 jenis adjusting: Prepaid expenses, Accrued expenses, Unearned revenues, Accrued revenues.</li>
+            <li><strong>"Deferral = Delay"</strong> → Uang sudah masuk/keluar, tapi pengakuan pendapatan/beban ditunda.</li>
+            <li><strong>"Accrue = Already happened"</strong> → Kejadian sudah terjadi, tapi uang belum berpindah.</li>
+            <li><strong>"Adjusting entries NEVER touch Cash"</strong> → Kalau ada Cash di adjusting entry, pasti SALAH!</li>
+            <li><strong>"Supplies: sisa jadi Asset, yang terpakai jadi Expense"</strong> → Hitung yang terpakai = awal − sisa.</li>
+            <li><strong>"Contra Asset = kebalikan Asset"</strong> → Asset normal Debit, Contra Asset normal Credit. Accumulated Depreciation mengurangi nilai aset tanpa menghapus akun asetnya.</li>
+            <li><strong>"LAND never depreciates"</strong> → Tanah tidak punya umur, jadi tidak bisa disusutkan.</li>
+        </ol>
+    </div>
+</div>
+
+<!-- QUIZ -->
+<div class="quiz-section" id="quiz">
+    <h2>🎯 Latihan Soal Interaktif — Chapter 3</h2>
+    <p class="subtitle">Kerjakan semua soal, lalu klik "Lihat Hasil".</p>
+
+    <form id="quizForm">
+        <div class="q-card" id="q1"><div class="q-num">Soal 1 — PG</div><div class="q-text">Adjusting entries selalu melibatkan...</div><div class="q-options">
+            <label><input type="radio" name="q1" value="a"> Dua akun Assets</label>
+            <label><input type="radio" name="q1" value="b"> Satu akun Income Statement dan satu akun Balance Sheet</label>
+            <label><input type="radio" name="q1" value="c"> Akun Cash dan satu akun lainnya</label>
+            <label><input type="radio" name="q1" value="d"> Dua akun Equity</label>
+        </div><div class="q-feedback" id="fb1"></div></div>
+
+        <div class="q-card" id="q2"><div class="q-num">Soal 2 — PG</div><div class="q-text">Perusahaan membayar sewa 3 bulan di muka sebesar €6,000 pada 1 November. Adjusting entry pada 30 November adalah...</div><div class="q-options">
+            <label><input type="radio" name="q2" value="a"> Dr Rent Expense €6,000; Cr Cash €6,000</label>
+            <label><input type="radio" name="q2" value="b"> Dr Rent Expense €2,000; Cr Prepaid Rent €2,000</label>
+            <label><input type="radio" name="q2" value="c"> Dr Prepaid Rent €2,000; Cr Rent Expense €2,000</label>
+            <label><input type="radio" name="q2" value="d"> Dr Rent Expense €4,000; Cr Prepaid Rent €4,000</label>
+        </div><div class="q-feedback" id="fb2"></div></div>
+
+        <div class="q-card" id="q3"><div class="q-num">Soal 3 — PG</div><div class="q-text">Akun "Accumulated Depreciation" termasuk jenis akun apa?</div><div class="q-options">
+            <label><input type="radio" name="q3" value="a"> Asset biasa</label>
+            <label><input type="radio" name="q3" value="b"> Expense</label>
+            <label><input type="radio" name="q3" value="c"> Contra Asset</label>
+            <label><input type="radio" name="q3" value="d"> Liability</label>
+        </div><div class="q-feedback" id="fb3"></div></div>
+
+        <div class="q-card" id="q4"><div class="q-num">Soal 4 — PG</div><div class="q-text">Pelanggan membayar €800 di muka untuk jasa 4 bulan. Setelah 1 bulan, adjusting entry-nya adalah...</div><div class="q-options">
+            <label><input type="radio" name="q4" value="a"> Dr Cash €200; Cr Service Revenue €200</label>
+            <label><input type="radio" name="q4" value="b"> Dr Unearned Service Revenue €200; Cr Service Revenue €200</label>
+            <label><input type="radio" name="q4" value="c"> Dr Service Revenue €200; Cr Unearned Service Revenue €200</label>
+            <label><input type="radio" name="q4" value="d"> Dr Unearned Service Revenue €800; Cr Service Revenue €800</label>
+        </div><div class="q-feedback" id="fb4"></div></div>
+
+        <div class="q-card" id="q5"><div class="q-num">Soal 5 — PG</div><div class="q-text">Karyawan sudah bekerja 3 hari tapi belum dibayar. Gaji per hari €300. Adjusting entry-nya...</div><div class="q-options">
+            <label><input type="radio" name="q5" value="a"> Dr Cash €900; Cr Salaries Expense €900</label>
+            <label><input type="radio" name="q5" value="b"> Dr Salaries and Wages Expense €900; Cr Cash €900</label>
+            <label><input type="radio" name="q5" value="c"> Dr Salaries and Wages Expense €900; Cr Salaries and Wages Payable €900</label>
+            <label><input type="radio" name="q5" value="d"> Dr Salaries and Wages Payable €900; Cr Cash €900</label>
+        </div><div class="q-feedback" id="fb5"></div></div>
+
+        <div class="q-card" id="q6"><div class="q-num">Soal 6 — PG</div><div class="q-text">Equipment cost €10,000, Accumulated Depreciation €3,000. Berapa Book Value-nya?</div><div class="q-options">
+            <label><input type="radio" name="q6" value="a"> €10,000</label>
+            <label><input type="radio" name="q6" value="b"> €3,000</label>
+            <label><input type="radio" name="q6" value="c"> €7,000</label>
+            <label><input type="radio" name="q6" value="d"> €13,000</label>
+        </div><div class="q-feedback" id="fb6"></div></div>
+
+        <div class="q-card" id="q7"><div class="q-num">Soal 7 — PG</div><div class="q-text">Accrued Revenue artinya...</div><div class="q-options">
+            <label><input type="radio" name="q7" value="a"> Pendapatan yang sudah diterima uangnya tapi belum dikerjakan</label>
+            <label><input type="radio" name="q7" value="b"> Pendapatan yang sudah diperoleh tapi belum diterima uangnya</label>
+            <label><input type="radio" name="q7" value="c"> Biaya yang sudah dibayar tapi belum digunakan</label>
+            <label><input type="radio" name="q7" value="d"> Biaya yang sudah terjadi tapi belum dibayar</label>
+        </div><div class="q-feedback" id="fb7"></div></div>
+
+        <div class="q-card" id="q8"><div class="q-num">Soal 8 — PG</div><div class="q-text">Manakah yang benar tentang Prepaid Expenses?</div><div class="q-options">
+            <label><input type="radio" name="q8" value="a"> Awalnya dicatat sebagai Liability, lalu di-adjust menjadi Revenue</label>
+            <label><input type="radio" name="q8" value="b"> Awalnya dicatat sebagai Asset, lalu di-adjust menjadi Expense</label>
+            <label><input type="radio" name="q8" value="c"> Awalnya dicatat sebagai Expense, lalu di-adjust menjadi Asset</label>
+            <label><input type="radio" name="q8" value="d"> Awalnya dicatat sebagai Revenue, lalu di-adjust menjadi Liability</label>
+        </div><div class="q-feedback" id="fb8"></div></div>
+
+        <div class="q-card" id="q9"><div class="q-num">Soal 9 — PG</div><div class="q-text">IFRS mewajibkan perusahaan menggunakan basis akuntansi yang mana?</div><div class="q-options">
+            <label><input type="radio" name="q9" value="a"> Cash Basis</label>
+            <label><input type="radio" name="q9" value="b"> Tax Basis</label>
+            <label><input type="radio" name="q9" value="c"> Accrual Basis</label>
+            <label><input type="radio" name="q9" value="d"> Modified Cash Basis</label>
+        </div><div class="q-feedback" id="fb9"></div></div>
+
+        <div class="q-card" id="q10"><div class="q-num">Soal 10 — PG</div><div class="q-text">Sisa Supplies di akhir bulan = €400. Saldo akun Supplies sebelum adjusting = €1,600. Berapa Supplies Expense yang harus dicatat?</div><div class="q-options">
+            <label><input type="radio" name="q10" value="a"> €400</label>
+            <label><input type="radio" name="q10" value="b"> €1,600</label>
+            <label><input type="radio" name="q10" value="c"> €1,200</label>
+            <label><input type="radio" name="q10" value="d"> €2,000</label>
+        </div><div class="q-feedback" id="fb10"></div></div>
+
+        <!-- TF -->
+        <div class="q-card" id="q11"><div class="q-num">Soal 11 — Benar / Salah</div><div class="q-text">"Adjusting entries bisa melibatkan akun Cash."</div><div class="tf-options">
+            <label><input type="radio" name="q11" value="b"> Benar</label>
+            <label><input type="radio" name="q11" value="s"> Salah</label>
+        </div><div class="q-feedback" id="fb11"></div></div>
+
+        <div class="q-card" id="q12"><div class="q-num">Soal 12 — Benar / Salah</div><div class="q-text">"Land (tanah) harus didepresiasi setiap tahun."</div><div class="tf-options">
+            <label><input type="radio" name="q12" value="b"> Benar</label>
+            <label><input type="radio" name="q12" value="s"> Salah</label>
+        </div><div class="q-feedback" id="fb12"></div></div>
+
+        <div class="q-card" id="q13"><div class="q-num">Soal 13 — Benar / Salah</div><div class="q-text">"Unearned Revenue termasuk Liability karena perusahaan belum memberikan jasa."</div><div class="tf-options">
+            <label><input type="radio" name="q13" value="b"> Benar</label>
+            <label><input type="radio" name="q13" value="s"> Salah</label>
+        </div><div class="q-feedback" id="fb13"></div></div>
+
+        <div class="q-card" id="q14"><div class="q-num">Soal 14 — Benar / Salah</div><div class="q-text">"Pada Cash Basis, pendapatan diakui saat jasa diberikan."</div><div class="tf-options">
+            <label><input type="radio" name="q14" value="b"> Benar</label>
+            <label><input type="radio" name="q14" value="s"> Salah</label>
+        </div><div class="q-feedback" id="fb14"></div></div>
+
+        <div class="q-card" id="q15"><div class="q-num">Soal 15 — Benar / Salah</div><div class="q-text">"Accumulated Depreciation memiliki normal balance di sisi Debit."</div><div class="tf-options">
+            <label><input type="radio" name="q15" value="b"> Benar</label>
+            <label><input type="radio" name="q15" value="s"> Salah</label>
+        </div><div class="q-feedback" id="fb15"></div></div>
+
+        <div style="text-align:center; margin-top:32px;">
+            <button type="button" class="btn btn-primary" onclick="checkQuiz()">📊 Lihat Hasil</button>
+            <button type="button" class="btn btn-secondary" onclick="resetQuiz()" style="margin-left:12px;">🔄 Reset</button>
+        </div>
+    </form>
+
+    <div class="results-box" id="resultsBox"><div class="score-display"><div class="score-num" id="scoreNum">0/15</div><div class="score-label" id="scoreLabel"></div></div></div>
+</div>
+
+<div class="bottom-nav">
+    <a href="ch02.html">← Chapter 2: The Recording Process</a>
+    <a href="ch04.html">Chapter 4: Completing the Accounting Cycle →</a>
+</div>
+</div>
+
+<script>
+const answers={q1:'b',q2:'b',q3:'c',q4:'b',q5:'c',q6:'c',q7:'b',q8:'b',q9:'c',q10:'c',q11:'s',q12:'s',q13:'b',q14:'s',q15:'s'};
+const explanations={
+    q1:'Adjusting entries SELALU melibatkan 1 akun Income Statement (Revenue/Expense) dan 1 akun Balance Sheet (Asset/Liability). Tidak pernah melibatkan Cash.',
+    q2:'Sewa 3 bulan €6,000 → per bulan €2,000. Setelah 1 bulan (Nov): Dr Rent Expense €2,000, Cr Prepaid Rent €2,000. Bagian yang sudah terpakai berpindah dari Asset ke Expense.',
+    q3:'Accumulated Depreciation adalah Contra Asset. Normalnya di Credit (kebalikan dari Asset yang di Debit). Berfungsi mengurangi nilai aset di neraca.',
+    q4:'€800 ÷ 4 bulan = €200/bulan. Dr Unearned Service Revenue (Liability turun = Debit) €200, Cr Service Revenue (Revenue naik = Credit) €200. BUKAN Dr Cash karena adjusting tidak melibatkan Cash.',
+    q5:'Gaji sudah terjadi tapi belum dibayar = Accrued Expense. Dr Salaries Expense €900 (Expense naik = Debit), Cr Salaries Payable €900 (Liability naik = Credit). Bukan Cr Cash karena adjusting tidak melibatkan Cash!',
+    q6:'Book Value = Cost − Accumulated Depreciation = €10,000 − €3,000 = €7,000.',
+    q7:'Accrued Revenue = pendapatan yang SUDAH diperoleh tapi uangnya BELUM diterima. Pilihan A adalah Unearned Revenue, C adalah Prepaid Expense, D adalah Accrued Expense.',
+    q8:'Prepaid Expenses awalnya dicatat sebagai Asset (karena manfaatnya belum digunakan). Saat manfaatnya terpakai, di-adjust menjadi Expense.',
+    q9:'IFRS mewajibkan Accrual Basis. Cash Basis tidak diperbolehkan untuk laporan keuangan resmi menurut IFRS.',
+    q10:'Supplies yang terpakai = Saldo awal − Sisa = €1,600 − €400 = €1,200. Jadi Supplies Expense = €1,200.',
+    q11:'SALAH. Adjusting entries TIDAK PERNAH melibatkan akun Cash. Jika ada Cash di adjusting entry, itu pasti salah.',
+    q12:'SALAH. Land (tanah) TIDAK didepresiasi karena memiliki umur manfaat yang tidak terbatas.',
+    q13:'BENAR. Unearned Revenue adalah Liability karena perusahaan sudah menerima uang tapi belum memberikan jasa/barang — masih punya kewajiban.',
+    q14:'SALAH. Pada Cash Basis, pendapatan diakui saat UANG DITERIMA (bukan saat jasa diberikan). Yang mengakui saat jasa diberikan adalah Accrual Basis.',
+    q15:'SALAH. Accumulated Depreciation adalah Contra Asset, normalnya di sisi CREDIT (kebalikan dari Asset yang di Debit).'
+};
+function checkQuiz(){let s=0;const t=Object.keys(answers).length;for(let k in answers){const sel=document.querySelector(`input[name="${k}"]:checked`);const fb=document.getElementById('fb'+k.replace('q',''));const card=document.getElementById(k);if(sel){if(sel.value===answers[k]){s++;fb.className='q-feedback show correct-fb';fb.innerHTML='✅ <strong>Benar!</strong> '+explanations[k];card.classList.add('correct');card.classList.remove('wrong');}else{fb.className='q-feedback show wrong-fb';fb.innerHTML='❌ <strong>Salah.</strong> '+explanations[k];card.classList.add('wrong');card.classList.remove('correct');}}else{fb.className='q-feedback show wrong-fb';fb.innerHTML='⚠️ <strong>Tidak dijawab.</strong> '+explanations[k];card.classList.add('wrong');card.classList.remove('correct');}}const box=document.getElementById('resultsBox');const num=document.getElementById('scoreNum');const label=document.getElementById('scoreLabel');num.textContent=s+'/'+t;const pct=(s/t)*100;num.className='score-num '+(pct>=80?'good':pct>=50?'ok':'bad');label.textContent=pct>=80?'🎉 Luar biasa! Adjusting entries sudah kamu kuasai!':pct>=50?'👍 Lumayan, pelajari lagi bagian deferrals dan accruals.':'📖 Perlu belajar lebih banyak. Fokus ke 4 jenis adjusting entries.';box.classList.add('show');box.scrollIntoView({behavior:'smooth',block:'center'});}
+function resetQuiz(){document.getElementById('quizForm').reset();for(let k in answers){document.getElementById('fb'+k.replace('q','')).className='q-feedback';document.getElementById('fb'+k.replace('q','')).innerHTML='';document.getElementById(k).classList.remove('correct','wrong');}document.getElementById('resultsBox').classList.remove('show');window.scrollTo({top:document.getElementById('quiz').offsetTop-20,behavior:'smooth'});}
+</script>
+</body>
+</html>

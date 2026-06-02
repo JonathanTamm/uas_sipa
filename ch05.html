@@ -1,0 +1,632 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chapter 5: Accounting for Merchandising Operations — Belajar Akuntansi</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <style>
+        *, *::before, *::after{box-sizing:border-box;margin:0;padding:0}
+        :root{--bg:#0a0e1a;--bg-card:rgba(17,24,39,0.7);--border:rgba(6,182,212,0.15);--border-h:rgba(6,182,212,0.4);--text:#f1f5f9;--text2:#94a3b8;--text3:#64748b;--blue:#6366f1;--cyan:#06b6d4;--violet:#8b5cf6;--emerald:#10b981;--amber:#f59e0b;--rose:#f43f5e;--grad:linear-gradient(135deg,#06b6d4,#3b82f6)}
+        body{font-family:'Inter',sans-serif;background:var(--bg);color:var(--text);line-height:1.8}
+        .bg-orbs{position:fixed;top:0;left:0;width:100%;height:100%;z-index:0;overflow:hidden;pointer-events:none}
+        .bg-orbs span{position:absolute;border-radius:50%;filter:blur(80px);opacity:0.1}
+        .bg-orbs span:nth-child(1){width:500px;height:500px;background:var(--cyan);top:-10%;right:10%}
+        .bg-orbs span:nth-child(2){width:400px;height:400px;background:var(--blue);bottom:5%;left:-5%}
+        .wrapper{position:relative;z-index:1;max-width:900px;margin:0 auto;padding:40px 24px 80px}
+        .topnav{display:flex;align-items:center;gap:12px;margin-bottom:48px;flex-wrap:wrap}
+        .topnav a{color:var(--text2);text-decoration:none;font-size:0.85rem;font-weight:500;transition:color 0.3s}
+        .topnav a:hover{color:var(--cyan)}
+        .topnav .sep{color:var(--text3)}
+        .ch-header{margin-bottom:48px}
+        .ch-badge{display:inline-block;padding:5px 14px;border-radius:100px;background:rgba(6,182,212,0.12);border:1px solid rgba(6,182,212,0.25);color:var(--cyan);font-size:0.75rem;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;margin-bottom:16px}
+        .ch-header h1{font-size:clamp(1.8rem,4vw,2.6rem);font-weight:900;background:var(--grad);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;margin-bottom:12px}
+        .ch-header p{color:var(--text2);font-size:1rem;max-width:700px}
+        .toc{background:var(--bg-card);border:1px solid var(--border);border-radius:16px;padding:28px 32px;margin-bottom:48px}
+        .toc h3{font-size:0.85rem;font-weight:700;text-transform:uppercase;letter-spacing:1.5px;color:var(--cyan);margin-bottom:16px}
+        .toc ol{padding-left:20px}.toc li{margin-bottom:8px}
+        .toc a{color:var(--text2);text-decoration:none;font-size:0.9rem;transition:color 0.3s}
+        .toc a:hover{color:var(--cyan)}
+        .section{background:var(--bg-card);border:1px solid var(--border);border-radius:20px;padding:36px;margin-bottom:32px}
+        .section h2{font-size:1.5rem;font-weight:800;margin-bottom:20px;display:flex;align-items:center;gap:12px}
+        .section h3{font-size:1.15rem;font-weight:700;margin:28px 0 12px;color:var(--cyan)}
+        .section h4{font-size:1rem;font-weight:600;margin:20px 0 10px;color:var(--violet)}
+        .section p{color:var(--text2);margin-bottom:14px;font-size:0.95rem}
+        .section ul,.section ol{padding-left:24px;margin-bottom:14px}
+        .section li{color:var(--text2);margin-bottom:8px;font-size:0.95rem}
+        .section li strong{color:var(--text)}
+        .highlight{border-radius:12px;padding:20px 24px;margin:20px 0}
+        .highlight.blue{background:rgba(99,102,241,0.08);border-left:4px solid var(--blue)}
+        .highlight.emerald{background:rgba(16,185,129,0.08);border-left:4px solid var(--emerald)}
+        .highlight.amber{background:rgba(245,158,11,0.08);border-left:4px solid var(--amber)}
+        .highlight.rose{background:rgba(244,63,94,0.08);border-left:4px solid var(--rose)}
+        .highlight.violet{background:rgba(139,92,246,0.08);border-left:4px solid var(--violet)}
+        .highlight.cyan{background:rgba(6,182,212,0.08);border-left:4px solid var(--cyan)}
+        .highlight h4{margin-top:0!important}
+        .table-wrap{overflow-x:auto;margin:20px 0}
+        table{width:100%;border-collapse:collapse;font-size:0.88rem}
+        th{background:rgba(6,182,212,0.12);color:var(--cyan);font-weight:700;padding:12px 16px;text-align:left;border-bottom:2px solid rgba(6,182,212,0.2)}
+        td{padding:11px 16px;border-bottom:1px solid rgba(148,163,184,0.08);color:var(--text2)}
+        tr:hover td{background:rgba(6,182,212,0.04)}
+        .journal-table{width:100%;border-collapse:collapse;font-size:0.85rem;margin:16px 0}
+        .journal-table th{background:rgba(6,182,212,0.12);color:var(--cyan);padding:10px 14px;text-align:left;font-weight:700;border-bottom:2px solid rgba(6,182,212,0.2)}
+        .journal-table td{padding:8px 14px;border-bottom:1px solid rgba(148,163,184,0.08);color:var(--text2)}
+        .journal-table .indent{padding-left:40px}
+        .equation{text-align:center;padding:24px;margin:20px 0;background:linear-gradient(135deg,rgba(6,182,212,0.1),rgba(59,130,246,0.1));border:1px solid rgba(6,182,212,0.2);border-radius:16px}
+        .equation .formula{font-size:1.2rem;font-weight:800}
+        .equation .sub{font-size:0.82rem;color:var(--text2);margin-top:8px}
+        .key-points{background:linear-gradient(135deg,rgba(16,185,129,0.06),rgba(6,182,212,0.06));border:1px solid rgba(16,185,129,0.2);border-radius:16px;padding:28px 32px;margin:28px 0}
+        .key-points h3{color:var(--emerald);font-size:1rem;margin-bottom:16px}
+        .memory-tips{background:linear-gradient(135deg,rgba(245,158,11,0.06),rgba(244,63,94,0.06));border:1px solid rgba(245,158,11,0.2);border-radius:16px;padding:28px 32px;margin:28px 0}
+        .memory-tips h3{color:var(--amber);font-size:1rem;margin-bottom:16px}
+        .example{background:rgba(139,92,246,0.06);border:1px solid rgba(139,92,246,0.2);border-radius:16px;padding:28px 32px;margin:28px 0}
+        .example h3{color:var(--violet);margin-top:0;margin-bottom:16px}
+        .quiz-section{margin-top:48px}.quiz-section h2{font-size:1.5rem;font-weight:800;margin-bottom:8px}.quiz-section .subtitle{color:var(--text2);margin-bottom:24px}
+        .q-card{background:var(--bg-card);border:1px solid var(--border);border-radius:16px;padding:28px 30px;margin-bottom:20px;transition:border-color 0.3s}
+        .q-card.correct{border-color:var(--emerald)!important}.q-card.wrong{border-color:var(--rose)!important}
+        .q-num{font-size:0.75rem;font-weight:700;color:var(--cyan);text-transform:uppercase;letter-spacing:1.5px;margin-bottom:10px}
+        .q-text{font-size:0.95rem;font-weight:600;color:var(--text);margin-bottom:16px;line-height:1.6}
+        .q-options label{display:flex;align-items:flex-start;gap:12px;padding:10px 14px;margin-bottom:8px;border-radius:10px;cursor:pointer;transition:background 0.2s;font-size:0.9rem;color:var(--text2)}
+        .q-options label:hover{background:rgba(6,182,212,0.06)}
+        .q-options input[type="radio"]{margin-top:3px;accent-color:var(--cyan)}
+        .q-feedback{margin-top:14px;padding:14px 18px;border-radius:10px;font-size:0.88rem;display:none;line-height:1.6}
+        .q-feedback.show{display:block}
+        .q-feedback.correct-fb{background:rgba(16,185,129,0.1);border:1px solid rgba(16,185,129,0.25);color:var(--emerald)}
+        .q-feedback.wrong-fb{background:rgba(244,63,94,0.1);border:1px solid rgba(244,63,94,0.25);color:var(--rose)}
+        .tf-options{display:flex;gap:12px;margin-bottom:8px}
+        .tf-options label{flex:1;display:flex;align-items:center;justify-content:center;gap:8px;padding:12px;border-radius:10px;cursor:pointer;border:1px solid var(--border);transition:all 0.2s;font-size:0.9rem;font-weight:600}
+        .tf-options label:hover{border-color:var(--border-h)}
+        .tf-options input[type="radio"]{accent-color:var(--cyan)}
+        .btn{display:inline-flex;align-items:center;gap:8px;padding:14px 32px;border:none;border-radius:12px;font-family:inherit;font-size:0.9rem;font-weight:700;cursor:pointer;transition:all 0.3s}
+        .btn-primary{background:var(--grad);color:#fff}
+        .btn-primary:hover{transform:translateY(-2px);box-shadow:0 8px 24px rgba(6,182,212,0.3)}
+        .btn-secondary{background:rgba(148,163,184,0.1);color:var(--text2);border:1px solid var(--border)}
+        .results-box{background:var(--bg-card);border:1px solid var(--border);border-radius:16px;padding:32px;margin-top:24px;display:none}
+        .results-box.show{display:block}
+        .score-display{text-align:center;margin-bottom:24px}
+        .score-display .score-num{font-size:3rem;font-weight:900}
+        .score-display .score-num.good{color:var(--emerald)}.score-display .score-num.ok{color:var(--amber)}.score-display .score-num.bad{color:var(--rose)}
+        .score-display .score-label{color:var(--text2);font-size:0.9rem}
+        .bottom-nav{display:flex;justify-content:space-between;margin-top:48px;padding-top:32px;border-top:1px solid var(--border)}
+        .bottom-nav a{color:var(--text2);text-decoration:none;font-weight:600;font-size:0.9rem;transition:color 0.3s}
+        .bottom-nav a:hover{color:var(--cyan)}
+        @media(max-width:768px){.wrapper{padding:24px 16px 60px}.section{padding:24px 20px}}
+    </style>
+</head>
+<body>
+<div class="bg-orbs"><span></span><span></span></div>
+<div class="wrapper">
+
+<nav class="topnav">
+    <a href="index.html">🏠 Home</a><span class="sep">/</span>
+    <a href="ch04.html">← Ch 4</a><span class="sep">/</span>
+    <a href="ch05.html" style="color:var(--cyan);">Chapter 5</a><span class="sep">/</span>
+    <a href="uas-simulation.html">Simulasi UAS →</a>
+    <span class="watermark" style="margin-left:auto; font-size:0.75rem; color:var(--cyan); font-weight:600; letter-spacing:0.5px; background:rgba(6,182,212,0.08); padding:4px 10px; border-radius:8px; border:1px solid rgba(6,182,212,0.2);">✨ Made by Chill House</span>
+</nav>
+
+<div class="ch-header">
+    <div class="ch-badge">Chapter 05</div>
+    <h1>Accounting for Merchandising Operations</h1>
+    <p>Chapter 1–4 membahas perusahaan JASA. Sekarang kita masuk ke perusahaan DAGANG — yang membeli dan menjual barang. Ada konsep baru: Inventory, Cost of Goods Sold (COGS), dan Gross Profit.</p>
+</div>
+
+<div class="toc">
+    <h3>📑 Daftar Isi</h3>
+    <ol>
+        <li><a href="#s1">Perusahaan Dagang vs Perusahaan Jasa</a></li>
+        <li><a href="#s2">Sistem Persediaan: Perpetual vs Periodic</a></li>
+        <li><a href="#s3">Pencatatan Pembelian (Purchases)</a></li>
+        <li><a href="#s4">Freight Costs (Biaya Pengiriman)</a></li>
+        <li><a href="#s5">Purchase Returns & Allowances dan Purchase Discounts</a></li>
+        <li><a href="#s6">Pencatatan Penjualan (Sales)</a></li>
+        <li><a href="#s7">Sales Returns & Allowances dan Sales Discounts</a></li>
+        <li><a href="#s8">Income Statement Perusahaan Dagang</a></li>
+        <li><a href="#s9">Classified Statement of Financial Position</a></li>
+        <li><a href="#s10">Poin Penting & Tips Menghafal</a></li>
+        <li><a href="#quiz">Latihan Soal Interaktif</a></li>
+    </ol>
+</div>
+
+<!-- S1 -->
+<div class="section" id="s1">
+    <h2><span class="icon">🏪</span> 1. Perusahaan Dagang vs Perusahaan Jasa</h2>
+    <p>Perbedaan utama antara perusahaan jasa (service company) dan perusahaan dagang (merchandising company):</p>
+
+    <div class="table-wrap">
+        <table>
+            <tr><th>Aspek</th><th>Perusahaan Jasa</th><th>Perusahaan Dagang</th></tr>
+            <tr><td>Apa yang dijual?</td><td>Jasa (konsultasi, desain, dll)</td><td>Barang dagangan (beli → jual)</td></tr>
+            <tr><td>Punya Inventory?</td><td>❌ Tidak</td><td>✅ Ya</td></tr>
+            <tr><td>Punya COGS?</td><td>❌ Tidak</td><td>✅ Ya</td></tr>
+            <tr><td>Revenue</td><td>Service Revenue</td><td>Sales Revenue</td></tr>
+            <tr><td>Rumus Laba</td><td>Revenue − Expenses = Net Income</td><td>Sales − COGS = Gross Profit<br>Gross Profit − Operating Expenses = Net Income</td></tr>
+        </table>
+    </div>
+
+    <h3>Rumus Utama Perusahaan Dagang</h3>
+    <div class="equation">
+        <div class="formula">Sales Revenue − Cost of Goods Sold = Gross Profit</div>
+        <div class="sub">Gross Profit − Operating Expenses = Net Income</div>
+    </div>
+
+    <div class="highlight cyan">
+        <h4>💡 Apa itu COGS (Cost of Goods Sold)?</h4>
+        <p><strong>COGS</strong> adalah total biaya dari barang yang <strong>berhasil terjual</strong> selama periode tersebut. Ini termasuk harga beli barang, biaya pengiriman, dll. COGS muncul di Income Statement sebagai pengurang Sales Revenue.</p>
+    </div>
+</div>
+
+<!-- S2 -->
+<div class="section" id="s2">
+    <h2><span class="icon">📦</span> 2. Sistem Persediaan: Perpetual vs Periodic</h2>
+
+    <div class="table-wrap">
+        <table>
+            <tr><th>Aspek</th><th>Perpetual System</th><th>Periodic System</th></tr>
+            <tr><td>Pencatatan Inventory</td><td>Dicatat <strong>terus-menerus</strong> (real-time) setiap ada pembelian/penjualan</td><td>Dihitung <strong>secara fisik</strong> di akhir periode saja</td></tr>
+            <tr><td>COGS dicatat</td><td>Setiap kali ada penjualan</td><td>Hanya di akhir periode (dihitung dari rumus)</td></tr>
+            <tr><td>Akun yang dipakai saat beli</td><td><strong>Inventory</strong> (Asset)</td><td>Purchases (temporary account)</td></tr>
+            <tr><td>Cocok untuk</td><td>Bisnis modern, toko ritel besar</td><td>Bisnis kecil, barang murah</td></tr>
+            <tr><td>Contoh</td><td>Supermarket dengan barcode scanner</td><td>Toko kelontong kecil</td></tr>
+        </table>
+    </div>
+
+    <div class="highlight amber">
+        <h4>📌 Fokus Mata Kuliah Ini</h4>
+        <p>Dalam mata kuliah ini, fokus utama adalah <strong>Perpetual System</strong>. Semua contoh dan soal menggunakan sistem ini kecuali disebutkan sebaliknya.</p>
+    </div>
+</div>
+
+<!-- S3 -->
+<div class="section" id="s3">
+    <h2><span class="icon">🛍️</span> 3. Pencatatan Pembelian (Purchases) — Perpetual System</h2>
+    <p>Ketika perusahaan dagang membeli barang dagangan untuk dijual kembali, barang tersebut dicatat di akun <strong>Inventory</strong> (Asset).</p>
+
+    <div class="example">
+        <h3>Contoh: Pembelian Secara Kredit</h3>
+        <p>1 Mei: Membeli barang dagangan seharga €3,800 secara kredit.</p>
+        <div class="table-wrap">
+            <table class="journal-table">
+                <tr><th>Date</th><th>Account</th><th>Debit</th><th>Credit</th></tr>
+                <tr><td>May 1</td><td>Inventory</td><td>3,800</td><td></td></tr>
+                <tr><td></td><td class="indent">Accounts Payable</td><td></td><td>3,800</td></tr>
+            </table>
+        </div>
+        <p><em>Inventory (Asset) naik → Debit. Accounts Payable (Liability) naik → Credit.</em></p>
+    </div>
+
+    <div class="example">
+        <h3>Contoh: Pembelian Secara Tunai</h3>
+        <p>3 Mei: Membeli barang dagangan seharga €1,200 secara tunai.</p>
+        <div class="table-wrap">
+            <table class="journal-table">
+                <tr><th>Date</th><th>Account</th><th>Debit</th><th>Credit</th></tr>
+                <tr><td>May 3</td><td>Inventory</td><td>1,200</td><td></td></tr>
+                <tr><td></td><td class="indent">Cash</td><td></td><td>1,200</td></tr>
+            </table>
+        </div>
+    </div>
+</div>
+
+<!-- S4 -->
+<div class="section" id="s4">
+    <h2><span class="icon">🚚</span> 4. Freight Costs (Biaya Pengiriman)</h2>
+    <p>Siapa yang menanggung biaya pengiriman? Tergantung pada syarat penyerahannya (<strong>FOB Terms</strong>):</p>
+
+    <div class="table-wrap">
+        <table>
+            <tr><th>Syarat</th><th>Arti</th><th>Siapa yang bayar ongkir?</th><th>Kepemilikan berpindah di</th></tr>
+            <tr><td><strong>FOB Shipping Point</strong></td><td>Free On Board dari titik pengiriman</td><td><strong>PEMBELI</strong></td><td>Gudang penjual (saat dikirim)</td></tr>
+            <tr><td><strong>FOB Destination</strong></td><td>Free On Board sampai tujuan</td><td><strong>PENJUAL</strong></td><td>Gudang pembeli (saat diterima)</td></tr>
+        </table>
+    </div>
+
+    <h3>Pencatatan oleh PEMBELI (FOB Shipping Point)</h3>
+    <div class="example">
+        <h3>Kasus</h3>
+        <p>Pembeli membayar ongkir €150 (syarat FOB Shipping Point).</p>
+        <div class="table-wrap">
+            <table class="journal-table">
+                <tr><th>Account</th><th>Debit</th><th>Credit</th></tr>
+                <tr><td>Inventory</td><td>150</td><td></td></tr>
+                <tr><td class="indent">Cash</td><td></td><td>150</td></tr>
+            </table>
+        </div>
+        <p><em>Ongkir oleh pembeli → menambah nilai Inventory (karena ini biaya untuk mendapatkan barang).</em></p>
+    </div>
+
+    <h3>Pencatatan oleh PENJUAL (FOB Destination)</h3>
+    <div class="example">
+        <h3>Kasus</h3>
+        <p>Penjual membayar ongkir €150 (syarat FOB Destination).</p>
+        <div class="table-wrap">
+            <table class="journal-table">
+                <tr><th>Account</th><th>Debit</th><th>Credit</th></tr>
+                <tr><td>Freight-Out (Delivery Expense)</td><td>150</td><td></td></tr>
+                <tr><td class="indent">Cash</td><td></td><td>150</td></tr>
+            </table>
+        </div>
+        <p><em>Ongkir oleh penjual → dicatat sebagai Operating Expense (Freight-Out / Delivery Expense), BUKAN mengurangi Inventory.</em></p>
+    </div>
+
+    <div class="highlight rose">
+        <h4>⚠️ Hati-hati!</h4>
+        <p><strong>FOB Shipping Point</strong> → Pembeli bayar ongkir → masuk ke <strong>Inventory</strong> (Asset pembeli)<br>
+        <strong>FOB Destination</strong> → Penjual bayar ongkir → masuk ke <strong>Freight-Out</strong> (Expense penjual)</p>
+    </div>
+</div>
+
+<!-- S5 -->
+<div class="section" id="s5">
+    <h2><span class="icon">↩️</span> 5. Purchase Returns & Allowances dan Purchase Discounts</h2>
+
+    <h3>Purchase Returns and Allowances</h3>
+    <p>Jika barang yang dibeli ternyata <strong>rusak atau tidak sesuai</strong>, pembeli bisa mengembalikan barang (return) atau minta potongan harga (allowance).</p>
+
+    <div class="example">
+        <h3>Contoh: Mengembalikan Barang €300</h3>
+        <div class="table-wrap">
+            <table class="journal-table">
+                <tr><th>Account</th><th>Debit</th><th>Credit</th></tr>
+                <tr><td>Accounts Payable</td><td>300</td><td></td></tr>
+                <tr><td class="indent">Inventory</td><td></td><td>300</td></tr>
+            </table>
+        </div>
+        <p><em>Hutang berkurang (Dr AP), barang berkurang (Cr Inventory). Ini kebalikan dari jurnal pembelian.</em></p>
+    </div>
+
+    <h3>Purchase Discounts (Diskon Pembelian)</h3>
+    <p>Penjual sering memberikan diskon jika pembeli membayar lebih cepat dari jatuh tempo. Syarat ditulis seperti:</p>
+
+    <div class="highlight blue">
+        <h4>💡 Cara Membaca Syarat Termin</h4>
+        <p><strong>2/10, n/30</strong> artinya:</p>
+        <ul>
+            <li><strong>2/10</strong> = dapat diskon <strong>2%</strong> jika bayar dalam <strong>10 hari</strong></li>
+            <li><strong>n/30</strong> = jika tidak, bayar penuh (net) dalam <strong>30 hari</strong></li>
+        </ul>
+        <p>Contoh lain: <strong>1/10, n/30</strong> = diskon 1% jika bayar dalam 10 hari.</p>
+    </div>
+
+    <div class="example">
+        <h3>Contoh: Membayar dalam Periode Diskon</h3>
+        <p>Pembelian €3,500 dengan syarat 2/10, n/30. Dibayar pada hari ke-8 (masih dalam periode diskon).</p>
+        <p>Diskon = 2% × €3,500 = <strong>€70</strong>. Yang dibayar = €3,500 − €70 = <strong>€3,430</strong>.</p>
+        <div class="table-wrap">
+            <table class="journal-table">
+                <tr><th>Account</th><th>Debit</th><th>Credit</th></tr>
+                <tr><td>Accounts Payable</td><td>3,500</td><td></td></tr>
+                <tr><td class="indent">Inventory</td><td></td><td>70</td></tr>
+                <tr><td class="indent">Cash</td><td></td><td>3,430</td></tr>
+            </table>
+        </div>
+        <p><em>AP dilunasi penuh (Debit). Inventory dikurangi sebesar diskon (karena harga beli efektifnya lebih murah). Cash keluar hanya sebesar neto.</em></p>
+    </div>
+
+    <div class="example">
+        <h3>Contoh: Membayar SETELAH Periode Diskon</h3>
+        <p>Jika dibayar pada hari ke-25 (lewat periode diskon) → bayar penuh €3,500, tidak ada diskon.</p>
+        <div class="table-wrap">
+            <table class="journal-table">
+                <tr><th>Account</th><th>Debit</th><th>Credit</th></tr>
+                <tr><td>Accounts Payable</td><td>3,500</td><td></td></tr>
+                <tr><td class="indent">Cash</td><td></td><td>3,500</td></tr>
+            </table>
+        </div>
+    </div>
+</div>
+
+<!-- S6 -->
+<div class="section" id="s6">
+    <h2><span class="icon">💵</span> 6. Pencatatan Penjualan (Sales) — Perpetual System</h2>
+    <p>Saat perusahaan dagang <strong>menjual barang</strong>, ada <strong>DUA journal entry</strong> yang harus dibuat (dalam perpetual system):</p>
+
+    <div class="highlight cyan">
+        <h4>📌 Dua Entry untuk Setiap Penjualan (Perpetual)</h4>
+        <ol>
+            <li><strong>Entry 1:</strong> Catat pendapatan penjualan (Sales Revenue)</li>
+            <li><strong>Entry 2:</strong> Catat harga pokok barang yang terjual (COGS) dan kurangi Inventory</li>
+        </ol>
+    </div>
+
+    <div class="example">
+        <h3>Contoh: Penjualan Secara Kredit</h3>
+        <p>Menjual barang seharga €3,000 secara kredit. Harga pokok barang tersebut (cost) = €1,800.</p>
+        <p><strong>Entry 1 — Catat Penjualan:</strong></p>
+        <div class="table-wrap">
+            <table class="journal-table">
+                <tr><th>Account</th><th>Debit</th><th>Credit</th></tr>
+                <tr><td>Accounts Receivable</td><td>3,000</td><td></td></tr>
+                <tr><td class="indent">Sales Revenue</td><td></td><td>3,000</td></tr>
+            </table>
+        </div>
+        <p><strong>Entry 2 — Catat COGS:</strong></p>
+        <div class="table-wrap">
+            <table class="journal-table">
+                <tr><th>Account</th><th>Debit</th><th>Credit</th></tr>
+                <tr><td>Cost of Goods Sold</td><td>1,800</td><td></td></tr>
+                <tr><td class="indent">Inventory</td><td></td><td>1,800</td></tr>
+            </table>
+        </div>
+        <p><em>Entry 1: Piutang naik (Dr AR) dan Pendapatan naik (Cr Sales Revenue).<br>Entry 2: COGS naik sebagai beban (Dr COGS) dan Inventory turun (Cr Inventory) karena barang sudah keluar.</em></p>
+    </div>
+</div>
+
+<!-- S7 -->
+<div class="section" id="s7">
+    <h2><span class="icon">↩️</span> 7. Sales Returns & Allowances dan Sales Discounts</h2>
+
+    <h3>Sales Returns and Allowances</h3>
+    <p>Jika pelanggan mengembalikan barang atau minta potongan harga. Ini dicatat di akun <strong>contra-revenue</strong> yang disebut <strong>Sales Returns and Allowances</strong>.</p>
+
+    <div class="example">
+        <h3>Contoh: Pelanggan Mengembalikan Barang €300 (cost = €140)</h3>
+        <p><strong>Entry 1 — Catat Return:</strong></p>
+        <div class="table-wrap">
+            <table class="journal-table">
+                <tr><th>Account</th><th>Debit</th><th>Credit</th></tr>
+                <tr><td>Sales Returns and Allowances</td><td>300</td><td></td></tr>
+                <tr><td class="indent">Accounts Receivable</td><td></td><td>300</td></tr>
+            </table>
+        </div>
+        <p><strong>Entry 2 — Barang masuk kembali ke Inventory:</strong></p>
+        <div class="table-wrap">
+            <table class="journal-table">
+                <tr><th>Account</th><th>Debit</th><th>Credit</th></tr>
+                <tr><td>Inventory</td><td>140</td><td></td></tr>
+                <tr><td class="indent">Cost of Goods Sold</td><td></td><td>140</td></tr>
+            </table>
+        </div>
+        <p><em>Sales Returns & Allowances adalah contra-revenue (mengurangi Sales Revenue). COGS juga dikurangi karena barang kembali ke gudang.</em></p>
+    </div>
+
+    <h3>Sales Discounts</h3>
+    <p><strong>Sales Discounts</strong> adalah diskon yang diberikan kepada pelanggan jika mereka membayar lebih cepat. Ini juga <strong>contra-revenue</strong>.</p>
+
+    <div class="example">
+        <h3>Contoh: Pelanggan Membayar dalam Periode Diskon</h3>
+        <p>Penjualan €1,000 dengan syarat 2/10, n/30. Pelanggan bayar pada hari ke-7.</p>
+        <p>Diskon = 2% × €1,000 = <strong>€20</strong>. Uang diterima = €1,000 − €20 = <strong>€980</strong>.</p>
+        <div class="table-wrap">
+            <table class="journal-table">
+                <tr><th>Account</th><th>Debit</th><th>Credit</th></tr>
+                <tr><td>Cash</td><td>980</td><td></td></tr>
+                <tr><td>Sales Discounts</td><td>20</td><td></td></tr>
+                <tr><td class="indent">Accounts Receivable</td><td></td><td>1,000</td></tr>
+            </table>
+        </div>
+        <p><em>Cash diterima €980. Sales Discounts (contra-revenue) mengurangi pendapatan. AR dilunasi penuh.</em></p>
+    </div>
+
+    <div class="highlight emerald">
+        <h4>🔑 Contra-Revenue Accounts</h4>
+        <p>Dua akun ini mengurangi Sales Revenue di Income Statement:</p>
+        <ul>
+            <li><strong>Sales Returns and Allowances</strong> — untuk barang dikembalikan/potongan</li>
+            <li><strong>Sales Discounts</strong> — untuk diskon pembayaran cepat</li>
+        </ul>
+        <p><strong>Net Sales = Sales Revenue − Sales Returns & Allowances − Sales Discounts</strong></p>
+    </div>
+</div>
+
+<!-- S8 -->
+<div class="section" id="s8">
+    <h2><span class="icon">📊</span> 8. Income Statement Perusahaan Dagang (Multiple-Step)</h2>
+    <p><strong>Multiple-Step Income Statement</strong> memisahkan pendapatan operasional dari non-operasional, dan menunjukkan <strong>Gross Profit</strong>:</p>
+
+    <div class="table-wrap">
+        <table>
+            <tr><th colspan="2" style="text-align:center;">MULTIPLE-STEP INCOME STATEMENT</th></tr>
+            <tr><td><strong>Sales Revenue</strong></td><td style="text-align:right;">€X,XXX</td></tr>
+            <tr><td>&nbsp;&nbsp;&nbsp;Less: Sales Returns and Allowances</td><td style="text-align:right;">(€XX)</td></tr>
+            <tr><td>&nbsp;&nbsp;&nbsp;Less: Sales Discounts</td><td style="text-align:right;">(€XX)</td></tr>
+            <tr style="font-weight:700;"><td><strong>Net Sales</strong></td><td style="text-align:right;">€X,XXX</td></tr>
+            <tr><td>Cost of Goods Sold</td><td style="text-align:right;">(€X,XXX)</td></tr>
+            <tr style="font-weight:700; color:var(--cyan);"><td><strong>Gross Profit</strong></td><td style="text-align:right;">€X,XXX</td></tr>
+            <tr><td colspan="2" style="font-weight:700; color:var(--violet);">Operating Expenses:</td></tr>
+            <tr><td>&nbsp;&nbsp;&nbsp;Salaries Expense</td><td style="text-align:right;">€XXX</td></tr>
+            <tr><td>&nbsp;&nbsp;&nbsp;Rent Expense</td><td style="text-align:right;">€XXX</td></tr>
+            <tr><td>&nbsp;&nbsp;&nbsp;Depreciation Expense</td><td style="text-align:right;">€XXX</td></tr>
+            <tr><td>&nbsp;&nbsp;&nbsp;Freight-Out</td><td style="text-align:right;">€XXX</td></tr>
+            <tr><td>&nbsp;&nbsp;&nbsp;Insurance Expense</td><td style="text-align:right;">€XXX</td></tr>
+            <tr style="font-weight:700;"><td><strong>Total Operating Expenses</strong></td><td style="text-align:right;">(€X,XXX)</td></tr>
+            <tr style="font-weight:700; color:var(--emerald); font-size:1rem;"><td><strong>Net Income</strong></td><td style="text-align:right;">€X,XXX</td></tr>
+        </table>
+    </div>
+
+    <div class="equation">
+        <div class="formula">Net Sales − COGS = Gross Profit</div>
+        <div class="sub">Gross Profit − Operating Expenses = Net Income</div>
+    </div>
+
+    <div class="highlight amber">
+        <h4>📌 Gross Profit Rate</h4>
+        <p><strong>Gross Profit Rate = Gross Profit ÷ Net Sales × 100%</strong></p>
+        <p>Rasio ini menunjukkan berapa persen dari setiap penjualan yang tersisa setelah dikurangi harga pokok. Semakin tinggi, semakin baik.</p>
+    </div>
+</div>
+
+<!-- S9 -->
+<div class="section" id="s9">
+    <h2><span class="icon">📋</span> 9. Classified Statement of Financial Position</h2>
+    <p>Perbedaan utama neraca perusahaan dagang vs perusahaan jasa: ada akun <strong>Inventory</strong> (Merchandise Inventory) di bagian <strong>Current Assets</strong>.</p>
+
+    <div class="highlight emerald">
+        <h4>🔑 Inventory = Current Asset</h4>
+        <p>Inventory termasuk <strong>Current Asset</strong> karena diharapkan terjual dalam 1 tahun/1 siklus operasi. Biasanya ditempatkan setelah Accounts Receivable dalam urutan likuiditas.</p>
+    </div>
+</div>
+
+<!-- POIN PENTING & TIPS -->
+<div class="section" id="s10">
+    <div class="key-points">
+        <h3>🔑 POIN-POIN PENTING CHAPTER 5</h3>
+        <ol>
+            <li><strong>Perusahaan dagang</strong> punya Inventory dan COGS; perusahaan jasa tidak</li>
+            <li><strong>Gross Profit = Net Sales − COGS</strong></li>
+            <li><strong>Perpetual System</strong>: Inventory dicatat real-time; <strong>Periodic</strong>: dihitung akhir periode</li>
+            <li>Pembelian di Perpetual → Dr <strong>Inventory</strong> (bukan Purchases)</li>
+            <li><strong>FOB Shipping Point</strong>: pembeli bayar ongkir → masuk Inventory</li>
+            <li><strong>FOB Destination</strong>: penjual bayar ongkir → masuk Freight-Out (Expense)</li>
+            <li><strong>2/10, n/30</strong> = diskon 2% jika bayar dalam 10 hari, bayar penuh dalam 30 hari</li>
+            <li>Purchase Discount → <strong>mengurangi Inventory</strong> (Cr Inventory)</li>
+            <li>Penjualan di Perpetual → buat <strong>2 entry</strong>: (1) Revenue, (2) COGS</li>
+            <li><strong>Sales Returns & Allowances</strong> dan <strong>Sales Discounts</strong> = contra-revenue</li>
+            <li><strong>Net Sales = Sales Revenue − Returns & Allowances − Discounts</strong></li>
+            <li><strong>Multiple-Step Income Statement</strong> menunjukkan Gross Profit secara terpisah</li>
+            <li><strong>Inventory</strong> masuk di Current Assets pada Statement of Financial Position</li>
+        </ol>
+    </div>
+
+    <div class="memory-tips">
+        <h3>🧠 TIPS MENGHAFAL</h3>
+        <ol>
+            <li><strong>"2 entry tiap jual"</strong> → Di perpetual, setiap penjualan butuh 2 journal entry: satu untuk revenue, satu untuk COGS.</li>
+            <li><strong>"FOB SP = Shipping Point = pembeli Bayar"</strong> → Barang sudah jadi milik pembeli sejak dikirim, jadi pembeli bayar ongkir.</li>
+            <li><strong>"FOB D = Destination = penjual Deliver"</strong> → Penjual bertanggung jawab sampai tujuan.</li>
+            <li><strong>"2/10 n/30 = 2% diskon, 10 hari, maksimal 30 hari"</strong> → Angka pertama = persen diskon, angka kedua = deadline diskon, angka ketiga = deadline bayar penuh.</li>
+            <li><strong>"Contra-revenue di DEBIT"</strong> → Sales Returns & Allowances dan Sales Discounts normalnya di Debit (kebalikan dari Revenue yang di Credit).</li>
+            <li><strong>"Gross Profit = Laba Kotor = sebelum Operating Expenses"</strong> → Net Income = Laba Bersih = setelah semua dipotong.</li>
+            <li><strong>"Purchase Discount mengurangi Inventory"</strong> → Karena harga beli efektif jadi lebih murah.</li>
+        </ol>
+    </div>
+</div>
+
+<!-- QUIZ -->
+<div class="quiz-section" id="quiz">
+    <h2>🎯 Latihan Soal Interaktif — Chapter 5</h2>
+    <p class="subtitle">Kerjakan semua soal, lalu klik "Lihat Hasil".</p>
+    <form id="quizForm">
+        <div class="q-card" id="q1"><div class="q-num">Soal 1 — PG</div><div class="q-text">Gross Profit dihitung dengan rumus...</div><div class="q-options">
+            <label><input type="radio" name="q1" value="a"> Net Sales − Operating Expenses</label>
+            <label><input type="radio" name="q1" value="b"> Sales Revenue − Expenses</label>
+            <label><input type="radio" name="q1" value="c"> Net Sales − Cost of Goods Sold</label>
+            <label><input type="radio" name="q1" value="d"> Revenue − Dividends</label>
+        </div><div class="q-feedback" id="fb1"></div></div>
+
+        <div class="q-card" id="q2"><div class="q-num">Soal 2 — PG</div><div class="q-text">Dalam Perpetual Inventory System, pembelian barang dagangan dicatat di akun...</div><div class="q-options">
+            <label><input type="radio" name="q2" value="a"> Purchases</label>
+            <label><input type="radio" name="q2" value="b"> Cost of Goods Sold</label>
+            <label><input type="radio" name="q2" value="c"> Inventory</label>
+            <label><input type="radio" name="q2" value="d"> Supplies</label>
+        </div><div class="q-feedback" id="fb2"></div></div>
+
+        <div class="q-card" id="q3"><div class="q-num">Soal 3 — PG</div><div class="q-text">Syarat FOB Shipping Point berarti...</div><div class="q-options">
+            <label><input type="radio" name="q3" value="a"> Penjual membayar ongkir dan mencatat sebagai Freight-Out</label>
+            <label><input type="radio" name="q3" value="b"> Pembeli membayar ongkir dan mencatat ke Inventory</label>
+            <label><input type="radio" name="q3" value="c"> Tidak ada ongkir yang dibayar</label>
+            <label><input type="radio" name="q3" value="d"> Ongkir ditanggung bersama</label>
+        </div><div class="q-feedback" id="fb3"></div></div>
+
+        <div class="q-card" id="q4"><div class="q-num">Soal 4 — PG</div><div class="q-text">"2/10, n/30" artinya...</div><div class="q-options">
+            <label><input type="radio" name="q4" value="a"> Diskon 10% jika bayar dalam 2 hari</label>
+            <label><input type="radio" name="q4" value="b"> Diskon 2% jika bayar dalam 10 hari, bayar penuh dalam 30 hari</label>
+            <label><input type="radio" name="q4" value="c"> Diskon 30% jika bayar dalam 10 hari</label>
+            <label><input type="radio" name="q4" value="d"> Bayar 2 kali cicilan dalam 30 hari</label>
+        </div><div class="q-feedback" id="fb4"></div></div>
+
+        <div class="q-card" id="q5"><div class="q-num">Soal 5 — PG</div><div class="q-text">Saat penjualan di Perpetual System, berapa journal entry yang dibuat?</div><div class="q-options">
+            <label><input type="radio" name="q5" value="a"> 1 entry</label>
+            <label><input type="radio" name="q5" value="b"> 2 entries</label>
+            <label><input type="radio" name="q5" value="c"> 3 entries</label>
+            <label><input type="radio" name="q5" value="d"> Tidak perlu entry</label>
+        </div><div class="q-feedback" id="fb5"></div></div>
+
+        <div class="q-card" id="q6"><div class="q-num">Soal 6 — PG</div><div class="q-text">Sales Returns and Allowances termasuk jenis akun...</div><div class="q-options">
+            <label><input type="radio" name="q6" value="a"> Revenue biasa</label>
+            <label><input type="radio" name="q6" value="b"> Expense</label>
+            <label><input type="radio" name="q6" value="c"> Contra-Revenue</label>
+            <label><input type="radio" name="q6" value="d"> Asset</label>
+        </div><div class="q-feedback" id="fb6"></div></div>
+
+        <div class="q-card" id="q7"><div class="q-num">Soal 7 — PG</div><div class="q-text">Pembelian €5,000 dengan syarat 2/10, n/30 dibayar hari ke-8. Berapa yang dibayar?</div><div class="q-options">
+            <label><input type="radio" name="q7" value="a"> €5,000</label>
+            <label><input type="radio" name="q7" value="b"> €4,900</label>
+            <label><input type="radio" name="q7" value="c"> €4,500</label>
+            <label><input type="radio" name="q7" value="d"> €4,000</label>
+        </div><div class="q-feedback" id="fb7"></div></div>
+
+        <div class="q-card" id="q8"><div class="q-num">Soal 8 — PG</div><div class="q-text">Net Sales dihitung dengan rumus...</div><div class="q-options">
+            <label><input type="radio" name="q8" value="a"> Sales Revenue + COGS</label>
+            <label><input type="radio" name="q8" value="b"> Sales Revenue − Sales Returns & Allowances − Sales Discounts</label>
+            <label><input type="radio" name="q8" value="c"> Gross Profit − Operating Expenses</label>
+            <label><input type="radio" name="q8" value="d"> Sales Revenue − Operating Expenses</label>
+        </div><div class="q-feedback" id="fb8"></div></div>
+
+        <div class="q-card" id="q9"><div class="q-num">Soal 9 — PG</div><div class="q-text">Pada saat purchase discount diambil (perpetual system), akun Inventory...</div><div class="q-options">
+            <label><input type="radio" name="q9" value="a"> Di-Debit (bertambah)</label>
+            <label><input type="radio" name="q9" value="b"> Di-Credit (berkurang)</label>
+            <label><input type="radio" name="q9" value="c"> Tidak terpengaruh</label>
+            <label><input type="radio" name="q9" value="d"> Dihapus seluruhnya</label>
+        </div><div class="q-feedback" id="fb9"></div></div>
+
+        <div class="q-card" id="q10"><div class="q-num">Soal 10 — PG</div><div class="q-text">Freight-Out (Delivery Expense) dicatat oleh...</div><div class="q-options">
+            <label><input type="radio" name="q10" value="a"> Pembeli pada FOB Shipping Point</label>
+            <label><input type="radio" name="q10" value="b"> Penjual pada FOB Destination</label>
+            <label><input type="radio" name="q10" value="c"> Pembeli pada FOB Destination</label>
+            <label><input type="radio" name="q10" value="d"> Tidak dicatat oleh siapapun</label>
+        </div><div class="q-feedback" id="fb10"></div></div>
+
+        <div class="q-card" id="q11"><div class="q-num">Soal 11 — Benar / Salah</div><div class="q-text">"Perusahaan jasa memiliki akun Cost of Goods Sold di Income Statement."</div><div class="tf-options">
+            <label><input type="radio" name="q11" value="b"> Benar</label>
+            <label><input type="radio" name="q11" value="s"> Salah</label>
+        </div><div class="q-feedback" id="fb11"></div></div>
+
+        <div class="q-card" id="q12"><div class="q-num">Soal 12 — Benar / Salah</div><div class="q-text">"Dalam Perpetual System, COGS dicatat setiap kali terjadi penjualan."</div><div class="tf-options">
+            <label><input type="radio" name="q12" value="b"> Benar</label>
+            <label><input type="radio" name="q12" value="s"> Salah</label>
+        </div><div class="q-feedback" id="fb12"></div></div>
+
+        <div class="q-card" id="q13"><div class="q-num">Soal 13 — Benar / Salah</div><div class="q-text">"Purchase Discount menambah nilai Inventory karena perusahaan membayar lebih sedikit."</div><div class="tf-options">
+            <label><input type="radio" name="q13" value="b"> Benar</label>
+            <label><input type="radio" name="q13" value="s"> Salah</label>
+        </div><div class="q-feedback" id="fb13"></div></div>
+
+        <div class="q-card" id="q14"><div class="q-num">Soal 14 — Benar / Salah</div><div class="q-text">"Inventory termasuk Non-Current Asset di Statement of Financial Position."</div><div class="tf-options">
+            <label><input type="radio" name="q14" value="b"> Benar</label>
+            <label><input type="radio" name="q14" value="s"> Salah</label>
+        </div><div class="q-feedback" id="fb14"></div></div>
+
+        <div class="q-card" id="q15"><div class="q-num">Soal 15 — Benar / Salah</div><div class="q-text">"Sales Discounts memiliki normal balance di sisi Credit karena berkaitan dengan Sales Revenue."</div><div class="tf-options">
+            <label><input type="radio" name="q15" value="b"> Benar</label>
+            <label><input type="radio" name="q15" value="s"> Salah</label>
+        </div><div class="q-feedback" id="fb15"></div></div>
+
+        <div style="text-align:center;margin-top:32px;">
+            <button type="button" class="btn btn-primary" onclick="checkQuiz()">📊 Lihat Hasil</button>
+            <button type="button" class="btn btn-secondary" onclick="resetQuiz()" style="margin-left:12px;">🔄 Reset</button>
+        </div>
+    </form>
+    <div class="results-box" id="resultsBox"><div class="score-display"><div class="score-num" id="scoreNum">0/15</div><div class="score-label" id="scoreLabel"></div></div></div>
+</div>
+
+<div class="bottom-nav">
+    <a href="ch04.html">← Chapter 4: Completing the Accounting Cycle</a>
+    <a href="uas-simulation.html">Simulasi UAS →</a>
+</div>
+</div>
+
+<script>
+const answers={q1:'c',q2:'c',q3:'b',q4:'b',q5:'b',q6:'c',q7:'b',q8:'b',q9:'b',q10:'b',q11:'s',q12:'b',q13:'s',q14:'s',q15:'s'};
+const explanations={
+    q1:'Gross Profit = Net Sales − Cost of Goods Sold. Net Sales dikurangi COGS (harga pokok barang yang terjual) menghasilkan laba kotor.',
+    q2:'Dalam Perpetual System, pembelian dicatat langsung di akun Inventory (Asset). Akun "Purchases" hanya digunakan di Periodic System.',
+    q3:'FOB Shipping Point = kepemilikan berpindah di tempat pengiriman. Pembeli menanggung ongkir dan dicatat ke Inventory (menambah harga pokok).',
+    q4:'2/10, n/30: diskon 2% jika bayar dalam 10 hari, bayar penuh (net) dalam 30 hari. Angka pertama = persen, kedua = deadline diskon, ketiga = deadline penuh.',
+    q5:'Dalam Perpetual System, setiap penjualan membutuhkan 2 entries: (1) Dr Cash/AR, Cr Sales Revenue, dan (2) Dr COGS, Cr Inventory.',
+    q6:'Sales Returns and Allowances adalah Contra-Revenue — mengurangi Sales Revenue di Income Statement. Normal balance-nya di Debit (kebalikan Revenue).',
+    q7:'Diskon 2% × €5,000 = €100. Yang dibayar = €5,000 − €100 = €4,900. Dibayar hari ke-8 (masih dalam 10 hari periode diskon).',
+    q8:'Net Sales = Sales Revenue − Sales Returns & Allowances − Sales Discounts. Ini adalah pendapatan penjualan bersih setelah dikurangi retur dan diskon.',
+    q9:'Purchase Discount mengurangi Inventory (Cr Inventory) karena harga beli efektif menjadi lebih rendah.',
+    q10:'Freight-Out dicatat oleh PENJUAL pada syarat FOB Destination. Penjual bertanggung jawab atas ongkir sampai barang diterima pembeli.',
+    q11:'SALAH. Perusahaan jasa TIDAK memiliki COGS karena mereka menjual jasa, bukan barang dagangan. Hanya perusahaan dagang yang punya COGS.',
+    q12:'BENAR. Dalam Perpetual System, COGS dicatat setiap kali ada penjualan (Entry 2: Dr COGS, Cr Inventory). Berbeda dengan Periodic yang hanya menghitung di akhir periode.',
+    q13:'SALAH. Purchase Discount MENGURANGI Inventory (Cr Inventory), bukan menambah. Karena perusahaan membayar lebih sedikit, harga pokok barang berkurang.',
+    q14:'SALAH. Inventory termasuk CURRENT Asset karena diharapkan terjual dalam 1 tahun atau 1 siklus operasi.',
+    q15:'SALAH. Sales Discounts adalah Contra-Revenue, normalnya di DEBIT (kebalikan dari Revenue yang di Credit). Meskipun berkaitan dengan Sales, ia mengurangi Sales, bukan menambah.'
+};
+function checkQuiz(){let s=0;const t=Object.keys(answers).length;for(let k in answers){const sel=document.querySelector(`input[name="${k}"]:checked`);const fb=document.getElementById('fb'+k.replace('q',''));const card=document.getElementById(k);if(sel){if(sel.value===answers[k]){s++;fb.className='q-feedback show correct-fb';fb.innerHTML='✅ <strong>Benar!</strong> '+explanations[k];card.classList.add('correct');card.classList.remove('wrong');}else{fb.className='q-feedback show wrong-fb';fb.innerHTML='❌ <strong>Salah.</strong> '+explanations[k];card.classList.add('wrong');card.classList.remove('correct');}}else{fb.className='q-feedback show wrong-fb';fb.innerHTML='⚠️ <strong>Tidak dijawab.</strong> '+explanations[k];card.classList.add('wrong');card.classList.remove('correct');}}const box=document.getElementById('resultsBox');const num=document.getElementById('scoreNum');const label=document.getElementById('scoreLabel');num.textContent=s+'/'+t;const pct=(s/t)*100;num.className='score-num '+(pct>=80?'good':pct>=50?'ok':'bad');label.textContent=pct>=80?'🎉 Keren! Merchandising operations sudah dikuasai!':pct>=50?'👍 Lumayan, pelajari lagi FOB dan purchase/sales discounts.':'📖 Perlu belajar lebih banyak. Fokus ke perbedaan perpetual vs periodic.';box.classList.add('show');box.scrollIntoView({behavior:'smooth',block:'center'});}
+function resetQuiz(){document.getElementById('quizForm').reset();for(let k in answers){document.getElementById('fb'+k.replace('q','')).className='q-feedback';document.getElementById('fb'+k.replace('q','')).innerHTML='';document.getElementById(k).classList.remove('correct','wrong');}document.getElementById('resultsBox').classList.remove('show');window.scrollTo({top:document.getElementById('quiz').offsetTop-20,behavior:'smooth'});}
+</script>
+</body>
+</html>

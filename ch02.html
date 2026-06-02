@@ -1,0 +1,837 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chapter 2: The Recording Process — Belajar Akuntansi</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <style>
+        *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+        :root {
+            --bg: #0a0e1a; --bg2: #111827; --bg-card: rgba(17,24,39,0.7);
+            --border: rgba(139,92,246,0.15); --border-h: rgba(139,92,246,0.4);
+            --text: #f1f5f9; --text2: #94a3b8; --text3: #64748b;
+            --blue: #6366f1; --cyan: #06b6d4; --violet: #8b5cf6;
+            --emerald: #10b981; --amber: #f59e0b; --rose: #f43f5e;
+            --grad: linear-gradient(135deg, #8b5cf6, #ec4899);
+        }
+        body { font-family:'Inter',sans-serif; background:var(--bg); color:var(--text); line-height:1.8; }
+        .bg-orbs { position:fixed; top:0; left:0; width:100%; height:100%; z-index:0; overflow:hidden; pointer-events:none; }
+        .bg-orbs span { position:absolute; border-radius:50%; filter:blur(80px); opacity:0.1; }
+        .bg-orbs span:nth-child(1) { width:500px; height:500px; background:var(--violet); top:-10%; right:-5%; }
+        .bg-orbs span:nth-child(2) { width:400px; height:400px; background:#ec4899; bottom:10%; left:-5%; }
+        .wrapper { position:relative; z-index:1; max-width:900px; margin:0 auto; padding:40px 24px 80px; }
+        .topnav { display:flex; align-items:center; gap:12px; margin-bottom:48px; flex-wrap:wrap; }
+        .topnav a { color:var(--text2); text-decoration:none; font-size:0.85rem; font-weight:500; transition:color 0.3s; }
+        .topnav a:hover { color:var(--violet); }
+        .topnav .sep { color:var(--text3); }
+        .ch-header { margin-bottom:48px; animation:fadeUp .6s ease-out; }
+        .ch-badge { display:inline-block; padding:5px 14px; border-radius:100px; background:rgba(139,92,246,0.12); border:1px solid rgba(139,92,246,0.25); color:var(--violet); font-size:0.75rem; font-weight:700; letter-spacing:1.5px; text-transform:uppercase; margin-bottom:16px; }
+        .ch-header h1 { font-size:clamp(1.8rem,4vw,2.6rem); font-weight:900; background:var(--grad); -webkit-background-clip:text; -webkit-text-fill-color:transparent; background-clip:text; margin-bottom:12px; }
+        .ch-header p { color:var(--text2); font-size:1rem; max-width:700px; }
+        .toc { background:var(--bg-card); backdrop-filter:blur(16px); border:1px solid var(--border); border-radius:16px; padding:28px 32px; margin-bottom:48px; }
+        .toc h3 { font-size:0.85rem; font-weight:700; text-transform:uppercase; letter-spacing:1.5px; color:var(--violet); margin-bottom:16px; }
+        .toc ol { padding-left:20px; }
+        .toc li { margin-bottom:8px; }
+        .toc a { color:var(--text2); text-decoration:none; font-size:0.9rem; transition:color 0.3s; }
+        .toc a:hover { color:var(--violet); }
+        .section { background:var(--bg-card); backdrop-filter:blur(16px); border:1px solid var(--border); border-radius:20px; padding:36px; margin-bottom:32px; }
+        .section h2 { font-size:1.5rem; font-weight:800; margin-bottom:20px; display:flex; align-items:center; gap:12px; }
+        .section h3 { font-size:1.15rem; font-weight:700; margin:28px 0 12px; color:var(--cyan); }
+        .section h4 { font-size:1rem; font-weight:600; margin:20px 0 10px; color:var(--violet); }
+        .section p { color:var(--text2); margin-bottom:14px; font-size:0.95rem; }
+        .section ul, .section ol { padding-left:24px; margin-bottom:14px; }
+        .section li { color:var(--text2); margin-bottom:8px; font-size:0.95rem; }
+        .section li strong { color:var(--text); }
+        .highlight { border-radius:12px; padding:20px 24px; margin:20px 0; }
+        .highlight.blue { background:rgba(99,102,241,0.08); border-left:4px solid var(--blue); }
+        .highlight.emerald { background:rgba(16,185,129,0.08); border-left:4px solid var(--emerald); }
+        .highlight.amber { background:rgba(245,158,11,0.08); border-left:4px solid var(--amber); }
+        .highlight.rose { background:rgba(244,63,94,0.08); border-left:4px solid var(--rose); }
+        .highlight.violet { background:rgba(139,92,246,0.08); border-left:4px solid var(--violet); }
+        .highlight h4 { margin-top:0 !important; }
+        .table-wrap { overflow-x:auto; margin:20px 0; }
+        table { width:100%; border-collapse:collapse; font-size:0.88rem; }
+        th { background:rgba(139,92,246,0.12); color:var(--violet); font-weight:700; padding:12px 16px; text-align:left; border-bottom:2px solid rgba(139,92,246,0.2); }
+        td { padding:11px 16px; border-bottom:1px solid rgba(148,163,184,0.08); color:var(--text2); }
+        tr:hover td { background:rgba(139,92,246,0.04); }
+        .equation { text-align:center; padding:28px; margin:24px 0; background:linear-gradient(135deg, rgba(139,92,246,0.1), rgba(236,72,153,0.1)); border:1px solid rgba(139,92,246,0.2); border-radius:16px; }
+        .equation .formula { font-size:1.3rem; font-weight:800; color:var(--text); }
+        .equation .sub { font-size:0.82rem; color:var(--text2); margin-top:10px; }
+        .key-points { background:linear-gradient(135deg, rgba(16,185,129,0.06), rgba(6,182,212,0.06)); border:1px solid rgba(16,185,129,0.2); border-radius:16px; padding:28px 32px; margin:28px 0; }
+        .key-points h3 { color:var(--emerald); font-size:1rem; margin-bottom:16px; }
+        .key-points li { margin-bottom:10px; }
+        .memory-tips { background:linear-gradient(135deg, rgba(245,158,11,0.06), rgba(244,63,94,0.06)); border:1px solid rgba(245,158,11,0.2); border-radius:16px; padding:28px 32px; margin:28px 0; }
+        .memory-tips h3 { color:var(--amber); font-size:1rem; margin-bottom:16px; }
+        .memory-tips li { margin-bottom:10px; }
+        .example { background:rgba(139,92,246,0.06); border:1px solid rgba(139,92,246,0.2); border-radius:16px; padding:28px 32px; margin:28px 0; }
+        .example h3 { color:var(--violet); margin-top:0; margin-bottom:16px; }
+        .t-account { display:inline-block; border:2px solid var(--text3); border-radius:4px; margin:10px auto; min-width:280px; font-size:0.85rem; }
+        .t-account .t-title { text-align:center; font-weight:700; padding:8px; border-bottom:2px solid var(--text3); color:var(--text); background:rgba(139,92,246,0.1); }
+        .t-account .t-body { display:flex; }
+        .t-account .t-left, .t-account .t-right { flex:1; padding:10px 14px; min-height:60px; }
+        .t-account .t-left { border-right:2px solid var(--text3); }
+        .t-account .t-left .lbl, .t-account .t-right .lbl { font-size:0.7rem; font-weight:600; color:var(--text3); text-transform:uppercase; letter-spacing:1px; margin-bottom:6px; }
+        .t-account .entry { margin-bottom:4px; }
+
+        .journal-table { width:100%; border-collapse:collapse; font-size:0.85rem; margin:16px 0; }
+        .journal-table th { background:rgba(139,92,246,0.12); color:var(--violet); padding:10px 14px; text-align:left; font-weight:700; border-bottom:2px solid rgba(139,92,246,0.2); }
+        .journal-table td { padding:8px 14px; border-bottom:1px solid rgba(148,163,184,0.08); color:var(--text2); }
+        .journal-table .indent { padding-left:40px; }
+
+        .quiz-section { margin-top:48px; }
+        .quiz-section h2 { font-size:1.5rem; font-weight:800; margin-bottom:8px; }
+        .quiz-section .subtitle { color:var(--text2); margin-bottom:24px; }
+        .q-card { background:var(--bg-card); backdrop-filter:blur(16px); border:1px solid var(--border); border-radius:16px; padding:28px 30px; margin-bottom:20px; transition:border-color 0.3s; }
+        .q-card.correct { border-color:var(--emerald) !important; }
+        .q-card.wrong { border-color:var(--rose) !important; }
+        .q-num { font-size:0.75rem; font-weight:700; color:var(--violet); text-transform:uppercase; letter-spacing:1.5px; margin-bottom:10px; }
+        .q-text { font-size:0.95rem; font-weight:600; color:var(--text); margin-bottom:16px; line-height:1.6; }
+        .q-options label { display:flex; align-items:flex-start; gap:12px; padding:10px 14px; margin-bottom:8px; border-radius:10px; cursor:pointer; transition:background 0.2s; font-size:0.9rem; color:var(--text2); }
+        .q-options label:hover { background:rgba(139,92,246,0.06); }
+        .q-options input[type="radio"] { margin-top:3px; accent-color:var(--violet); }
+        .q-feedback { margin-top:14px; padding:14px 18px; border-radius:10px; font-size:0.88rem; display:none; line-height:1.6; }
+        .q-feedback.show { display:block; }
+        .q-feedback.correct-fb { background:rgba(16,185,129,0.1); border:1px solid rgba(16,185,129,0.25); color:var(--emerald); }
+        .q-feedback.wrong-fb { background:rgba(244,63,94,0.1); border:1px solid rgba(244,63,94,0.25); color:var(--rose); }
+        .tf-options { display:flex; gap:12px; margin-bottom:8px; }
+        .tf-options label { flex:1; display:flex; align-items:center; justify-content:center; gap:8px; padding:12px; border-radius:10px; cursor:pointer; border:1px solid var(--border); transition:all 0.2s; font-size:0.9rem; font-weight:600; }
+        .tf-options label:hover { border-color:var(--border-h); background:rgba(139,92,246,0.06); }
+        .tf-options input[type="radio"] { accent-color:var(--violet); }
+        .btn { display:inline-flex; align-items:center; gap:8px; padding:14px 32px; border:none; border-radius:12px; font-family:inherit; font-size:0.9rem; font-weight:700; cursor:pointer; transition:all 0.3s; }
+        .btn-primary { background:var(--grad); color:#fff; }
+        .btn-primary:hover { transform:translateY(-2px); box-shadow:0 8px 24px rgba(139,92,246,0.3); }
+        .btn-secondary { background:rgba(148,163,184,0.1); color:var(--text2); border:1px solid var(--border); }
+        .btn-secondary:hover { border-color:var(--border-h); color:var(--text); }
+        .results-box { background:var(--bg-card); backdrop-filter:blur(16px); border:1px solid var(--border); border-radius:16px; padding:32px; margin-top:24px; display:none; }
+        .results-box.show { display:block; animation:fadeUp .4s ease-out; }
+        .score-display { text-align:center; margin-bottom:24px; }
+        .score-display .score-num { font-size:3rem; font-weight:900; }
+        .score-display .score-num.good { color:var(--emerald); }
+        .score-display .score-num.ok { color:var(--amber); }
+        .score-display .score-num.bad { color:var(--rose); }
+        .score-display .score-label { color:var(--text2); font-size:0.9rem; }
+        .bottom-nav { display:flex; justify-content:space-between; align-items:center; margin-top:48px; padding-top:32px; border-top:1px solid var(--border); }
+        .bottom-nav a { color:var(--text2); text-decoration:none; font-weight:600; font-size:0.9rem; transition:color 0.3s; }
+        .bottom-nav a:hover { color:var(--violet); }
+        @keyframes fadeUp { from { opacity:0; transform:translateY(20px); } to { opacity:1; transform:translateY(0); } }
+        @media (max-width:768px) { .wrapper { padding:24px 16px 60px; } .section { padding:24px 20px; } }
+    </style>
+</head>
+<body>
+<div class="bg-orbs"><span></span><span></span></div>
+<div class="wrapper">
+
+<nav class="topnav">
+    <a href="index.html">🏠 Home</a><span class="sep">/</span>
+    <a href="ch01.html">← Ch 1</a><span class="sep">/</span>
+    <a href="ch02.html" style="color:var(--violet);">Chapter 2</a><span class="sep">/</span>
+    <a href="ch03.html">Ch 3 →</a>
+    <span class="watermark" style="margin-left:auto; font-size:0.75rem; color:var(--violet); font-weight:600; letter-spacing:0.5px; background:rgba(139,92,246,0.08); padding:4px 10px; border-radius:8px; border:1px solid rgba(139,92,246,0.2);">✨ Made by Chill House</span>
+</nav>
+
+<div class="ch-header">
+    <div class="ch-badge">Chapter 02</div>
+    <h1>The Recording Process</h1>
+    <p>Di chapter ini kamu akan belajar CARA MENCATAT transaksi bisnis secara akuntansi: mulai dari memahami akun (account), aturan debit-kredit, menulis jurnal, memindahkan ke buku besar, hingga membuat Trial Balance.</p>
+</div>
+
+<div class="toc">
+    <h3>📑 Daftar Isi</h3>
+    <ol>
+        <li><a href="#s1">Apa Itu Account (Akun)?</a></li>
+        <li><a href="#s2">Aturan Debit dan Kredit</a></li>
+        <li><a href="#s3">Langkah-Langkah Recording Process</a></li>
+        <li><a href="#s4">The Journal (Jurnal Umum)</a></li>
+        <li><a href="#s5">The Ledger (Buku Besar)</a></li>
+        <li><a href="#s6">Posting dari Journal ke Ledger</a></li>
+        <li><a href="#s7">Trial Balance</a></li>
+        <li><a href="#s8">Contoh Lengkap: Dari Transaksi sampai Trial Balance</a></li>
+        <li><a href="#s9">Poin-Poin Penting</a></li>
+        <li><a href="#s10">Tips Menghafal</a></li>
+        <li><a href="#s11">Contoh Soal & Pembahasan</a></li>
+        <li><a href="#quiz">Latihan Soal Interaktif</a></li>
+    </ol>
+</div>
+
+<!-- ===================== SECTION 1 ===================== -->
+<div class="section" id="s1">
+    <h2><span class="icon">📂</span> 1. Apa Itu Account (Akun)?</h2>
+    <p>Account (akun) adalah <strong>tempat penyimpanan catatan</strong> untuk setiap jenis item dalam laporan keuangan. Bayangkan seperti folder — setiap folder menyimpan data tentang satu jenis transaksi. Misalnya, semua transaksi yang melibatkan uang tunai dicatat di akun "Cash".</p>
+
+    <h3>Jenis-Jenis Akun</h3>
+    <p>Semua akun dikelompokkan berdasarkan komponen persamaan akuntansi:</p>
+
+    <h4>A. Assets (Harta)</h4>
+    <ul>
+        <li><strong>Cash</strong> — Uang tunai dan saldo bank</li>
+        <li><strong>Accounts Receivable</strong> — Tagihan yang belum diterima dari pelanggan (jasa/barang sudah diberikan, tapi uangnya belum dibayar)</li>
+        <li><strong>Notes Receivable</strong> — Piutang tertulis (ada surat perjanjian)</li>
+        <li><strong>Supplies</strong> — Perlengkapan yang akan digunakan (kertas, tinta, dll)</li>
+        <li><strong>Prepaid Insurance</strong> — Asuransi yang sudah dibayar di muka</li>
+        <li><strong>Equipment</strong> — Peralatan (komputer, mesin, furniture)</li>
+        <li><strong>Buildings</strong> — Gedung/bangunan</li>
+        <li><strong>Land</strong> — Tanah</li>
+    </ul>
+
+    <h4>B. Liabilities (Kewajiban)</h4>
+    <ul>
+        <li><strong>Accounts Payable</strong> — Hutang usaha ke pemasok</li>
+        <li><strong>Notes Payable</strong> — Hutang tertulis/pinjaman bank</li>
+        <li><strong>Salaries and Wages Payable</strong> — Gaji yang belum dibayar ke karyawan</li>
+        <li><strong>Unearned Revenue</strong> — Uang yang sudah diterima dari pelanggan, tapi jasa/barangnya belum diberikan. Ini adalah KEWAJIBAN karena perusahaan masih "berhutang jasa"</li>
+        <li><strong>Interest Payable</strong> — Bunga pinjaman yang belum dibayar</li>
+    </ul>
+
+    <h4>C. Equity (Modal)</h4>
+    <ul>
+        <li><strong>Share Capital—Ordinary</strong> — Modal saham yang disetorkan oleh pemegang saham</li>
+        <li><strong>Retained Earnings</strong> — Laba yang ditahan (tidak dibagi sebagai dividen)</li>
+        <li><strong>Dividends</strong> — Pembagian laba kepada pemegang saham (mengurangi Equity)</li>
+        <li><strong>Revenues</strong> — Pendapatan (menambah Equity). Contoh: Service Revenue, Sales Revenue</li>
+        <li><strong>Expenses</strong> — Beban/biaya (mengurangi Equity). Contoh: Rent Expense, Salaries Expense, Utilities Expense</li>
+    </ul>
+
+    <div class="highlight blue">
+        <h4>💡 Chart of Accounts</h4>
+        <p><strong>Chart of Accounts</strong> adalah daftar lengkap semua akun yang digunakan oleh suatu perusahaan, biasanya diberi nomor. Contoh penomoran:</p>
+        <ul>
+            <li>101–199: Assets</li>
+            <li>200–299: Liabilities</li>
+            <li>300–399: Equity</li>
+            <li>400–499: Revenues</li>
+            <li>500–599: Expenses</li>
+        </ul>
+    </div>
+</div>
+
+<!-- ===================== SECTION 2 ===================== -->
+<div class="section" id="s2">
+    <h2><span class="icon">⚖️</span> 2. Aturan Debit dan Kredit</h2>
+    <p>Ini adalah <strong>bagian terpenting</strong> dari chapter 2 dan akan terus digunakan di semua chapter selanjutnya. Kamu WAJIB paham aturan ini 100%!</p>
+
+    <h3>Konsep Dasar T-Account</h3>
+    <p>Setiap akun memiliki bentuk seperti huruf "T" (disebut <strong>T-Account</strong>):</p>
+    <div style="text-align:center;">
+        <div class="t-account">
+            <div class="t-title">Nama Akun</div>
+            <div class="t-body">
+                <div class="t-left"><div class="lbl">Debit (Dr)</div><div class="entry">Sisi kiri</div></div>
+                <div class="t-right"><div class="lbl">Credit (Cr)</div><div class="entry">Sisi kanan</div></div>
+            </div>
+        </div>
+    </div>
+    <p><strong>Debit (Dr)</strong> = sisi KIRI. <strong>Credit (Cr)</strong> = sisi KANAN. Itu saja! Debit bukan berarti "bertambah" dan kredit bukan berarti "berkurang" — tergantung jenis akunnya.</p>
+
+    <h3>Aturan Debit-Kredit per Jenis Akun</h3>
+    <p>Ini adalah tabel yang HARUS kamu hafal:</p>
+
+    <div class="table-wrap">
+        <table>
+            <tr>
+                <th>Jenis Akun</th>
+                <th>Bertambah di sisi</th>
+                <th>Berkurang di sisi</th>
+                <th>Normal Balance</th>
+            </tr>
+            <tr>
+                <td><strong>Assets</strong></td>
+                <td style="color:var(--emerald); font-weight:700;">DEBIT ←</td>
+                <td style="color:var(--rose);">Credit</td>
+                <td><strong>Debit</strong></td>
+            </tr>
+            <tr>
+                <td><strong>Liabilities</strong></td>
+                <td style="color:var(--rose);">Debit</td>
+                <td style="color:var(--emerald); font-weight:700;">CREDIT →</td>
+                <td><strong>Credit</strong></td>
+            </tr>
+            <tr>
+                <td><strong>Equity (Share Capital)</strong></td>
+                <td style="color:var(--rose);">Debit</td>
+                <td style="color:var(--emerald); font-weight:700;">CREDIT →</td>
+                <td><strong>Credit</strong></td>
+            </tr>
+            <tr>
+                <td><strong>Retained Earnings</strong></td>
+                <td style="color:var(--rose);">Debit</td>
+                <td style="color:var(--emerald); font-weight:700;">CREDIT →</td>
+                <td><strong>Credit</strong></td>
+            </tr>
+            <tr>
+                <td><strong>Revenues</strong></td>
+                <td style="color:var(--rose);">Debit</td>
+                <td style="color:var(--emerald); font-weight:700;">CREDIT →</td>
+                <td><strong>Credit</strong></td>
+            </tr>
+            <tr>
+                <td><strong>Expenses</strong></td>
+                <td style="color:var(--emerald); font-weight:700;">DEBIT ←</td>
+                <td style="color:var(--rose);">Credit</td>
+                <td><strong>Debit</strong></td>
+            </tr>
+            <tr>
+                <td><strong>Dividends</strong></td>
+                <td style="color:var(--emerald); font-weight:700;">DEBIT ←</td>
+                <td style="color:var(--rose);">Credit</td>
+                <td><strong>Debit</strong></td>
+            </tr>
+        </table>
+    </div>
+
+    <div class="highlight emerald">
+        <h4>🔑 Cara Mudah Menghafal</h4>
+        <p>Ingat persamaan: <strong>Assets = Liabilities + Equity</strong></p>
+        <ul>
+            <li>Sisi <strong>KIRI</strong> persamaan (Assets) → bertambah di <strong>DEBIT</strong> (kiri)</li>
+            <li>Sisi <strong>KANAN</strong> persamaan (Liabilities + Equity) → bertambah di <strong>CREDIT</strong> (kanan)</li>
+            <li><strong>Expenses & Dividends</strong> mengurangi Equity → mereka "melawan" Equity → jadi normalnya di <strong>DEBIT</strong> (kebalikan dari Equity)</li>
+            <li><strong>Revenues</strong> menambah Equity → mereka "mengikuti" Equity → normalnya di <strong>CREDIT</strong> (sama dengan Equity)</li>
+        </ul>
+    </div>
+
+    <div class="highlight amber">
+        <h4>📌 Double-Entry System (Sistem Pencatatan Berpasangan)</h4>
+        <p>Setiap transaksi HARUS dicatat <strong>minimal di 2 akun</strong>: satu di sisi debit dan satu di sisi kredit. Dan <strong>total debit HARUS sama dengan total kredit</strong>. Ini disebut sistem <em>double-entry</em>.</p>
+        <p>Contoh: Perusahaan menerima uang tunai €5,000 dari pelanggan untuk jasa → Cash (debit) €5,000 dan Service Revenue (credit) €5,000.</p>
+    </div>
+</div>
+
+<!-- ===================== SECTION 3 ===================== -->
+<div class="section" id="s3">
+    <h2><span class="icon">📋</span> 3. Langkah-Langkah Recording Process</h2>
+    <p>Proses pencatatan transaksi terdiri dari 3 langkah utama:</p>
+
+    <div class="equation">
+        <div class="formula" style="font-size:1.1rem;">
+            Analyze → Journalize → Post to Ledger
+        </div>
+        <div class="sub">Analisis Transaksi → Catat di Jurnal → Pindahkan ke Buku Besar</div>
+    </div>
+
+    <ol>
+        <li><strong>Analyze (Analisis)</strong> — Lihat bukti transaksi (invoice, kwitansi, dll). Tentukan akun apa yang terpengaruh, apakah bertambah atau berkurang, dan di sisi mana (debit/kredit).</li>
+        <li><strong>Journalize (Mencatat di Jurnal)</strong> — Catat transaksi di <strong>General Journal</strong> (Jurnal Umum) secara kronologis (berdasarkan tanggal). Ini disebut <strong>journal entry</strong>.</li>
+        <li><strong>Post to Ledger (Memindahkan ke Buku Besar)</strong> — Pindahkan data dari jurnal ke <strong>General Ledger</strong> (buku besar) — yaitu ke masing-masing T-Account yang terkait.</li>
+    </ol>
+</div>
+
+<!-- ===================== SECTION 4 ===================== -->
+<div class="section" id="s4">
+    <h2><span class="icon">📓</span> 4. The Journal (Jurnal Umum)</h2>
+    <p><strong>General Journal</strong> adalah buku catatan utama di mana SEMUA transaksi pertama kali dicatat secara kronologis. Disebut juga <strong>"book of original entry"</strong> (buku pencatatan pertama).</p>
+
+    <h3>Format Journal Entry</h3>
+    <p>Setiap journal entry memiliki format baku:</p>
+    <div class="table-wrap">
+        <table class="journal-table">
+            <tr><th>Date</th><th>Account Titles and Explanation</th><th>Ref.</th><th>Debit</th><th>Credit</th></tr>
+            <tr><td>Sep 1</td><td>Cash</td><td></td><td>15,000</td><td></td></tr>
+            <tr><td></td><td class="indent">Share Capital—Ordinary</td><td></td><td></td><td>15,000</td></tr>
+            <tr><td></td><td style="font-style:italic; color:var(--text3)">(Pemilik menyetorkan modal tunai)</td><td></td><td></td><td></td></tr>
+        </table>
+    </div>
+
+    <div class="highlight blue">
+        <h4>📌 Aturan Penulisan Journal Entry</h4>
+        <ol>
+            <li>Akun yang di-<strong>DEBIT</strong> ditulis <strong>LEBIH DULU</strong> (di atas), rata kiri</li>
+            <li>Akun yang di-<strong>CREDIT</strong> ditulis <strong>DI BAWAH</strong>, <strong>menjorok ke kanan (indent)</strong></li>
+            <li>Tulis penjelasan singkat di bawahnya (opsional tapi direkomendasikan)</li>
+            <li>Kolom <strong>Ref.</strong> diisi nanti saat posting ke ledger (nomor akun)</li>
+            <li>Total Debit <strong>HARUS sama dengan</strong> total Credit</li>
+        </ol>
+    </div>
+
+    <h3>Compound Entry</h3>
+    <p>Kadang satu transaksi melibatkan lebih dari 2 akun. Ini disebut <strong>compound entry</strong>. Contoh: Perusahaan membeli peralatan €5,000 — membayar tunai €2,000 dan sisanya €3,000 dihutang.</p>
+    <div class="table-wrap">
+        <table class="journal-table">
+            <tr><th>Date</th><th>Account Titles</th><th>Ref.</th><th>Debit</th><th>Credit</th></tr>
+            <tr><td>Sep 5</td><td>Equipment</td><td></td><td>5,000</td><td></td></tr>
+            <tr><td></td><td class="indent">Cash</td><td></td><td></td><td>2,000</td></tr>
+            <tr><td></td><td class="indent">Accounts Payable</td><td></td><td></td><td>3,000</td></tr>
+        </table>
+    </div>
+    <p>Total Debit (5,000) = Total Credit (2,000 + 3,000 = 5,000) ✅</p>
+</div>
+
+<!-- ===================== SECTION 5 ===================== -->
+<div class="section" id="s5">
+    <h2><span class="icon">📚</span> 5. The Ledger (Buku Besar)</h2>
+    <p><strong>General Ledger</strong> adalah kumpulan <strong>semua akun</strong> yang digunakan oleh perusahaan. Setiap akun punya halaman sendiri yang menunjukkan semua transaksi yang memengaruhi akun tersebut.</p>
+
+    <p>Bayangkan jurnal seperti <strong>buku harian</strong> — transaksi dicatat berurutan berdasarkan tanggal. Sementara ledger seperti <strong>folder per kategori</strong> — semua transaksi Cash dikumpulkan di satu tempat, semua transaksi Equipment di tempat lain, dst.</p>
+
+    <h3>Bentuk Standar Akun Buku Besar</h3>
+    <p>Ada dua bentuk umum:</p>
+    <ol>
+        <li><strong>T-Account</strong> — Bentuk sederhana untuk pembelajaran (huruf T)</li>
+        <li><strong>Standard (Three-Column) Form</strong> — Bentuk yang digunakan di praktik nyata, dengan kolom: Date, Explanation, Ref., Debit, Credit, dan <strong>Balance</strong></li>
+    </ol>
+
+    <div class="highlight emerald">
+        <h4>🔑 Perbedaan Journal vs Ledger</h4>
+        <ul>
+            <li><strong>Journal</strong>: Dicatat kronologis (per tanggal), menunjukkan gambaran lengkap satu transaksi</li>
+            <li><strong>Ledger</strong>: Dikelompokkan per akun, menunjukkan semua aktivitas dan saldo suatu akun</li>
+        </ul>
+    </div>
+</div>
+
+<!-- ===================== SECTION 6 ===================== -->
+<div class="section" id="s6">
+    <h2><span class="icon">📤</span> 6. Posting dari Journal ke Ledger</h2>
+    <p><strong>Posting</strong> adalah proses memindahkan informasi dari jurnal ke buku besar. Langkah-langkahnya:</p>
+
+    <ol>
+        <li>Di <strong>Ledger</strong>: Catat tanggal, jumlah (debit/kredit), dan nomor halaman jurnal di kolom Ref.</li>
+        <li>Di <strong>Journal</strong>: Tulis nomor akun ledger di kolom Ref. jurnal (sebagai tanda bahwa entry sudah di-posting)</li>
+    </ol>
+
+    <div class="highlight amber">
+        <h4>📌 Mengapa Posting Penting?</h4>
+        <p>Tanpa posting, data transaksi hanya ada di jurnal secara kronologis. Kamu tidak bisa tahu berapa saldo Cash saat ini, berapa total hutang, dll. Dengan posting ke ledger, kamu bisa melihat <strong>saldo terkini setiap akun</strong>.</p>
+    </div>
+</div>
+
+<!-- ===================== SECTION 7 ===================== -->
+<div class="section" id="s7">
+    <h2><span class="icon">✅</span> 7. Trial Balance</h2>
+    <p><strong>Trial Balance</strong> adalah daftar <strong>semua akun beserta saldonya</strong> pada suatu tanggal tertentu. Tujuan utamanya adalah memastikan <strong>total saldo Debit = total saldo Credit</strong>.</p>
+
+    <h3>Format Trial Balance</h3>
+    <div class="table-wrap">
+        <table>
+            <tr><th colspan="3" style="text-align:center;">SOFTBYTE<br>Trial Balance<br>September 30, 2025</th></tr>
+            <tr><th>Account</th><th>Debit</th><th>Credit</th></tr>
+            <tr><td>Cash</td><td>€15,200</td><td></td></tr>
+            <tr><td>Accounts Receivable</td><td>€200</td><td></td></tr>
+            <tr><td>Supplies</td><td>€1,600</td><td></td></tr>
+            <tr><td>Equipment</td><td>€7,000</td><td></td></tr>
+            <tr><td>Accounts Payable</td><td></td><td>€1,600</td></tr>
+            <tr><td>Unearned Revenue</td><td></td><td>€1,200</td></tr>
+            <tr><td>Share Capital—Ordinary</td><td></td><td>€15,000</td></tr>
+            <tr><td>Dividends</td><td>€1,300</td><td></td></tr>
+            <tr><td>Service Revenue</td><td></td><td>€10,600</td></tr>
+            <tr><td>Salaries and Wages Expense</td><td>€900</td><td></td></tr>
+            <tr><td>Rent Expense</td><td>€600</td><td></td></tr>
+            <tr><td>Utilities Expense</td><td>€1,600</td><td></td></tr>
+            <tr style="font-weight:700;"><td>TOTAL</td><td>€28,400</td><td>€28,400</td></tr>
+        </table>
+    </div>
+
+    <div class="highlight rose">
+        <h4>⚠️ Keterbatasan Trial Balance</h4>
+        <p>Trial Balance yang seimbang <strong>TIDAK menjamin tidak ada kesalahan</strong>! Berikut kesalahan-kesalahan yang TIDAK terdeteksi oleh Trial Balance:</p>
+        <ol>
+            <li><strong>Transaksi terlewat</strong> — tidak dicatat sama sekali</li>
+            <li><strong>Salah akun</strong> — dicatat di akun yang salah (misal: Rent Expense ditulis di Salaries Expense)</li>
+            <li><strong>Compensating errors</strong> — dua kesalahan yang saling mengimbangi</li>
+            <li><strong>Posting double</strong> — satu transaksi di-posting dua kali</li>
+            <li><strong>Jumlah salah tapi debit=kredit</strong> — kedua sisi ditulis €500 padahal seharusnya €5,000</li>
+        </ol>
+    </div>
+</div>
+
+<!-- ===================== SECTION 8 ===================== -->
+<div class="section" id="s8">
+    <h2><span class="icon">📝</span> 8. Contoh Lengkap: Dari Transaksi sampai Trial Balance</h2>
+
+    <div class="example">
+        <h3>Kasus: PT Maju Jaya (Perusahaan Jasa Konsultasi)</h3>
+        <p>Berikut transaksi bulan Oktober 2025:</p>
+
+        <p><strong>1 Okt:</strong> Pemilik menyetor uang tunai €10,000 sebagai modal (Share Capital—Ordinary)</p>
+        <div class="table-wrap">
+            <table class="journal-table">
+                <tr><th>Date</th><th>Account</th><th>Debit</th><th>Credit</th></tr>
+                <tr><td>Oct 1</td><td>Cash</td><td>10,000</td><td></td></tr>
+                <tr><td></td><td class="indent">Share Capital—Ordinary</td><td></td><td>10,000</td></tr>
+            </table>
+        </div>
+        <p><em>Analisis: Cash (Asset) naik → Debit. Share Capital (Equity) naik → Credit.</em></p>
+
+        <p><strong>5 Okt:</strong> Membeli perlengkapan kantor secara kredit €2,500</p>
+        <div class="table-wrap">
+            <table class="journal-table">
+                <tr><th>Date</th><th>Account</th><th>Debit</th><th>Credit</th></tr>
+                <tr><td>Oct 5</td><td>Supplies</td><td>2,500</td><td></td></tr>
+                <tr><td></td><td class="indent">Accounts Payable</td><td></td><td>2,500</td></tr>
+            </table>
+        </div>
+        <p><em>Analisis: Supplies (Asset) naik → Debit. Accounts Payable (Liability) naik → Credit.</em></p>
+
+        <p><strong>15 Okt:</strong> Menerima pembayaran tunai €4,000 dari pelanggan untuk jasa konsultasi</p>
+        <div class="table-wrap">
+            <table class="journal-table">
+                <tr><th>Date</th><th>Account</th><th>Debit</th><th>Credit</th></tr>
+                <tr><td>Oct 15</td><td>Cash</td><td>4,000</td><td></td></tr>
+                <tr><td></td><td class="indent">Service Revenue</td><td></td><td>4,000</td></tr>
+            </table>
+        </div>
+
+        <p><strong>25 Okt:</strong> Membayar gaji karyawan €1,500</p>
+        <div class="table-wrap">
+            <table class="journal-table">
+                <tr><th>Date</th><th>Account</th><th>Debit</th><th>Credit</th></tr>
+                <tr><td>Oct 25</td><td>Salaries and Wages Expense</td><td>1,500</td><td></td></tr>
+                <tr><td></td><td class="indent">Cash</td><td></td><td>1,500</td></tr>
+            </table>
+        </div>
+        <p><em>Analisis: Salaries Expense (Expense) naik → Debit (expense normal di debit). Cash (Asset) turun → Credit.</em></p>
+
+        <p><strong>31 Okt:</strong> Membayar dividen €500 kepada pemegang saham</p>
+        <div class="table-wrap">
+            <table class="journal-table">
+                <tr><th>Date</th><th>Account</th><th>Debit</th><th>Credit</th></tr>
+                <tr><td>Oct 31</td><td>Dividends</td><td>500</td><td></td></tr>
+                <tr><td></td><td class="indent">Cash</td><td></td><td>500</td></tr>
+            </table>
+        </div>
+        <p><em>Analisis: Dividends (mengurangi Equity) naik → Debit. Cash (Asset) turun → Credit.</em></p>
+
+        <h4>Trial Balance PT Maju Jaya — 31 Oktober 2025</h4>
+        <div class="table-wrap">
+            <table>
+                <tr><th>Account</th><th>Debit</th><th>Credit</th></tr>
+                <tr><td>Cash (10,000+4,000−1,500−500)</td><td>€12,000</td><td></td></tr>
+                <tr><td>Supplies</td><td>€2,500</td><td></td></tr>
+                <tr><td>Accounts Payable</td><td></td><td>€2,500</td></tr>
+                <tr><td>Share Capital—Ordinary</td><td></td><td>€10,000</td></tr>
+                <tr><td>Dividends</td><td>€500</td><td></td></tr>
+                <tr><td>Service Revenue</td><td></td><td>€4,000</td></tr>
+                <tr><td>Salaries and Wages Expense</td><td>€1,500</td><td></td></tr>
+                <tr style="font-weight:700; border-top:2px solid var(--violet);"><td>TOTAL</td><td>€16,500</td><td>€16,500</td></tr>
+            </table>
+        </div>
+        <p>✅ Total Debit = Total Credit = €16,500 → <strong>BALANCE!</strong></p>
+    </div>
+</div>
+
+<!-- ===================== POIN PENTING ===================== -->
+<div class="section" id="s9">
+    <div class="key-points">
+        <h3>🔑 POIN-POIN PENTING CHAPTER 2</h3>
+        <ol>
+            <li><strong>Account</strong> = tempat catatan per jenis item (Cash, Equipment, Revenue, dll)</li>
+            <li><strong>Debit = Kiri, Credit = Kanan</strong> — bukan berarti tambah/kurang!</li>
+            <li><strong>Assets, Expenses, Dividends</strong> → normal balance di <strong>DEBIT</strong></li>
+            <li><strong>Liabilities, Equity, Revenues</strong> → normal balance di <strong>CREDIT</strong></li>
+            <li>Setiap transaksi: <strong>Total Debit = Total Credit</strong> (double-entry system)</li>
+            <li><strong>Journal</strong> = buku pencatatan kronologis (book of original entry)</li>
+            <li><strong>Ledger</strong> = kumpulan semua akun (dikelompokkan per akun)</li>
+            <li>Akun yang di-debit ditulis <strong>lebih dulu</strong>, akun di-kredit <strong>indent ke kanan</strong></li>
+            <li><strong>Posting</strong> = memindahkan data dari Journal ke Ledger</li>
+            <li><strong>Trial Balance</strong> = daftar saldo semua akun untuk cek keseimbangan</li>
+            <li>Trial Balance yang balance <strong>TIDAK menjamin bebas kesalahan</strong></li>
+            <li><strong>Compound entry</strong> = journal entry yang melibatkan lebih dari 2 akun</li>
+        </ol>
+    </div>
+</div>
+
+<!-- ===================== TIPS MENGHAFAL ===================== -->
+<div class="section" id="s10">
+    <div class="memory-tips">
+        <h3>🧠 TIPS MENGHAFAL</h3>
+        <ol>
+            <li><strong>"DEADCLiC"</strong> → Debit: Expenses, Assets, Dividends | Credit: Liabilities, income (Revenue), Capital. Ini untuk mengingat normal balance.</li>
+            <li><strong>"AED = Debit boys"</strong> → Assets, Expenses, Dividends = normal balance Debit. Sisanya (Liabilities, Share Capital, Retained Earnings, Revenue) = Credit.</li>
+            <li><strong>Kiri Persamaan = Kiri T-Account</strong> → Assets ada di sisi kiri persamaan (A=L+E), jadi bertambah di sisi kiri (Debit).</li>
+            <li><strong>"Analisis → Jurnal → Posting"</strong> → AJP — ingat tiga langkah pencatatan.</li>
+            <li><strong>"Journal = Diary, Ledger = Folder"</strong> → Journal mencatat berdasarkan urutan waktu (seperti buku harian). Ledger mengumpulkan berdasarkan kategori (seperti folder arsip).</li>
+            <li><strong>Debit ditulis DULUAN dan RATA KIRI</strong> → ingat: Debit = Duluan = ditulis di atas.</li>
+            <li><strong>Trial Balance bisa "bohong"</strong> → meskipun seimbang, bisa saja ada kesalahan yang tersembunyi (salah akun, transaksi hilang, dll).</li>
+        </ol>
+    </div>
+</div>
+
+<!-- ===================== CONTOH SOAL ===================== -->
+<div class="section" id="s11">
+    <h2><span class="icon">📝</span> 11. Contoh Soal & Pembahasan</h2>
+
+    <div class="example">
+        <h3>Soal PG 1</h3>
+        <p><strong>Jika perusahaan membayar sewa kantor secara tunai, akun mana yang didebit?</strong></p>
+        <p>A. Cash &nbsp; B. Rent Expense &nbsp; C. Accounts Payable &nbsp; D. Service Revenue</p>
+        <p><strong>Jawaban: B (Rent Expense)</strong></p>
+        <p><strong>Pembahasan:</strong> Membayar sewa = menimbulkan beban (expense). Rent Expense bertambah → didebit (expenses normal balance di debit). Cash berkurang → dikredit.</p>
+    </div>
+
+    <div class="example">
+        <h3>Soal Benar/Salah</h3>
+        <p><strong>"Jika Trial Balance seimbang (total debit = total credit), maka dapat dipastikan tidak ada kesalahan pencatatan."</strong></p>
+        <p><strong>Jawaban: SALAH</strong></p>
+        <p><strong>Alasan:</strong> Trial Balance yang seimbang tidak menjamin bebas kesalahan. Kesalahan seperti transaksi tidak dicatat, salah akun, posting ganda, atau compensating errors tidak akan terdeteksi oleh Trial Balance.</p>
+    </div>
+</div>
+
+<!-- ===================== QUIZ ===================== -->
+<div class="quiz-section" id="quiz">
+    <h2>🎯 Latihan Soal Interaktif — Chapter 2</h2>
+    <p class="subtitle">Kerjakan semua soal, lalu klik "Lihat Hasil" untuk melihat skor dan pembahasan.</p>
+
+    <form id="quizForm">
+        <div class="q-card" id="q1">
+            <div class="q-num">Soal 1 — Pilihan Ganda</div>
+            <div class="q-text">Normal balance dari akun "Equipment" adalah...</div>
+            <div class="q-options">
+                <label><input type="radio" name="q1" value="a"> Credit</label>
+                <label><input type="radio" name="q1" value="b"> Debit</label>
+                <label><input type="radio" name="q1" value="c"> Bisa keduanya</label>
+                <label><input type="radio" name="q1" value="d"> Tidak memiliki normal balance</label>
+            </div>
+            <div class="q-feedback" id="fb1"></div>
+        </div>
+
+        <div class="q-card" id="q2">
+            <div class="q-num">Soal 2 — Pilihan Ganda</div>
+            <div class="q-text">Perusahaan menerima uang tunai €3,000 dari pelanggan untuk jasa yang sudah diberikan. Journal entry yang benar adalah...</div>
+            <div class="q-options">
+                <label><input type="radio" name="q2" value="a"> Debit Service Revenue, Credit Cash</label>
+                <label><input type="radio" name="q2" value="b"> Debit Cash, Credit Accounts Receivable</label>
+                <label><input type="radio" name="q2" value="c"> Debit Cash, Credit Service Revenue</label>
+                <label><input type="radio" name="q2" value="d"> Debit Accounts Receivable, Credit Service Revenue</label>
+            </div>
+            <div class="q-feedback" id="fb2"></div>
+        </div>
+
+        <div class="q-card" id="q3">
+            <div class="q-num">Soal 3 — Pilihan Ganda</div>
+            <div class="q-text">Manakah yang merupakan "book of original entry"?</div>
+            <div class="q-options">
+                <label><input type="radio" name="q3" value="a"> Ledger</label>
+                <label><input type="radio" name="q3" value="b"> Trial Balance</label>
+                <label><input type="radio" name="q3" value="c"> Journal</label>
+                <label><input type="radio" name="q3" value="d"> Statement of Financial Position</label>
+            </div>
+            <div class="q-feedback" id="fb3"></div>
+        </div>
+
+        <div class="q-card" id="q4">
+            <div class="q-num">Soal 4 — Pilihan Ganda</div>
+            <div class="q-text">Perusahaan membeli peralatan €8,000 — bayar tunai €3,000, sisanya dihutang. Journal entry yang benar adalah...</div>
+            <div class="q-options">
+                <label><input type="radio" name="q4" value="a"> Dr Equipment 8,000; Cr Cash 8,000</label>
+                <label><input type="radio" name="q4" value="b"> Dr Equipment 8,000; Cr Cash 3,000; Cr Accounts Payable 5,000</label>
+                <label><input type="radio" name="q4" value="c"> Dr Cash 3,000; Dr Accounts Payable 5,000; Cr Equipment 8,000</label>
+                <label><input type="radio" name="q4" value="d"> Dr Equipment 3,000; Dr Accounts Payable 5,000; Cr Cash 8,000</label>
+            </div>
+            <div class="q-feedback" id="fb4"></div>
+        </div>
+
+        <div class="q-card" id="q5">
+            <div class="q-num">Soal 5 — Pilihan Ganda</div>
+            <div class="q-text">Dalam journal entry, akun yang dikredit ditulis dengan cara...</div>
+            <div class="q-options">
+                <label><input type="radio" name="q5" value="a"> Ditulis lebih dulu (di atas), rata kiri</label>
+                <label><input type="radio" name="q5" value="b"> Ditulis di bawah akun debit, menjorok ke kanan (indent)</label>
+                <label><input type="radio" name="q5" value="c"> Ditulis dengan warna merah</label>
+                <label><input type="radio" name="q5" value="d"> Ditulis di halaman terpisah</label>
+            </div>
+            <div class="q-feedback" id="fb5"></div>
+        </div>
+
+        <div class="q-card" id="q6">
+            <div class="q-num">Soal 6 — Pilihan Ganda</div>
+            <div class="q-text">Normal balance dari "Accounts Payable" dan "Service Revenue" masing-masing adalah...</div>
+            <div class="q-options">
+                <label><input type="radio" name="q6" value="a"> Debit; Debit</label>
+                <label><input type="radio" name="q6" value="b"> Credit; Debit</label>
+                <label><input type="radio" name="q6" value="c"> Credit; Credit</label>
+                <label><input type="radio" name="q6" value="d"> Debit; Credit</label>
+            </div>
+            <div class="q-feedback" id="fb6"></div>
+        </div>
+
+        <div class="q-card" id="q7">
+            <div class="q-num">Soal 7 — Pilihan Ganda</div>
+            <div class="q-text">Proses memindahkan data dari Journal ke Ledger disebut...</div>
+            <div class="q-options">
+                <label><input type="radio" name="q7" value="a"> Journalizing</label>
+                <label><input type="radio" name="q7" value="b"> Posting</label>
+                <label><input type="radio" name="q7" value="c"> Balancing</label>
+                <label><input type="radio" name="q7" value="d"> Adjusting</label>
+            </div>
+            <div class="q-feedback" id="fb7"></div>
+        </div>
+
+        <div class="q-card" id="q8">
+            <div class="q-num">Soal 8 — Pilihan Ganda</div>
+            <div class="q-text">Perusahaan membayar hutang usaha €2,000 secara tunai. Efek terhadap persamaan akuntansi adalah...</div>
+            <div class="q-options">
+                <label><input type="radio" name="q8" value="a"> Assets naik, Liabilities naik</label>
+                <label><input type="radio" name="q8" value="b"> Assets turun, Liabilities turun</label>
+                <label><input type="radio" name="q8" value="c"> Assets turun, Equity turun</label>
+                <label><input type="radio" name="q8" value="d"> Liabilities turun, Equity naik</label>
+            </div>
+            <div class="q-feedback" id="fb8"></div>
+        </div>
+
+        <div class="q-card" id="q9">
+            <div class="q-num">Soal 9 — Pilihan Ganda</div>
+            <div class="q-text">Manakah kesalahan yang TIDAK bisa dideteksi oleh Trial Balance?</div>
+            <div class="q-options">
+                <label><input type="radio" name="q9" value="a"> Lupa memposting satu sisi (debit saja atau credit saja)</label>
+                <label><input type="radio" name="q9" value="b"> Transaksi dicatat di akun yang salah (Rent Expense di Salaries Expense)</label>
+                <label><input type="radio" name="q9" value="c"> Salah penjumlahan di satu akun</label>
+                <label><input type="radio" name="q9" value="d"> Memposting debit sebagai credit</label>
+            </div>
+            <div class="q-feedback" id="fb9"></div>
+        </div>
+
+        <div class="q-card" id="q10">
+            <div class="q-num">Soal 10 — Pilihan Ganda</div>
+            <div class="q-text">Dalam double-entry system, jika akun Supplies didebit €500, maka...</div>
+            <div class="q-options">
+                <label><input type="radio" name="q10" value="a"> Harus ada akun lain yang dikredit €500</label>
+                <label><input type="radio" name="q10" value="b"> Supplies berkurang €500</label>
+                <label><input type="radio" name="q10" value="c"> Tidak perlu ada entry lain</label>
+                <label><input type="radio" name="q10" value="d"> Cash otomatis dikredit €500</label>
+            </div>
+            <div class="q-feedback" id="fb10"></div>
+        </div>
+
+        <!-- TF -->
+        <div class="q-card" id="q11">
+            <div class="q-num">Soal 11 — Benar / Salah</div>
+            <div class="q-text">"Debit selalu berarti bertambah dan Credit selalu berarti berkurang."</div>
+            <div class="tf-options">
+                <label><input type="radio" name="q11" value="b"> Benar</label>
+                <label><input type="radio" name="q11" value="s"> Salah</label>
+            </div>
+            <div class="q-feedback" id="fb11"></div>
+        </div>
+
+        <div class="q-card" id="q12">
+            <div class="q-num">Soal 12 — Benar / Salah</div>
+            <div class="q-text">"Revenue memiliki normal balance di sisi Credit karena Revenue menambah Equity."</div>
+            <div class="tf-options">
+                <label><input type="radio" name="q12" value="b"> Benar</label>
+                <label><input type="radio" name="q12" value="s"> Salah</label>
+            </div>
+            <div class="q-feedback" id="fb12"></div>
+        </div>
+
+        <div class="q-card" id="q13">
+            <div class="q-num">Soal 13 — Benar / Salah</div>
+            <div class="q-text">"Ledger disebut sebagai book of original entry karena transaksi pertama kali dicatat di sana."</div>
+            <div class="tf-options">
+                <label><input type="radio" name="q13" value="b"> Benar</label>
+                <label><input type="radio" name="q13" value="s"> Salah</label>
+            </div>
+            <div class="q-feedback" id="fb13"></div>
+        </div>
+
+        <div class="q-card" id="q14">
+            <div class="q-num">Soal 14 — Benar / Salah</div>
+            <div class="q-text">"Compound entry adalah journal entry yang melibatkan lebih dari dua akun."</div>
+            <div class="tf-options">
+                <label><input type="radio" name="q14" value="b"> Benar</label>
+                <label><input type="radio" name="q14" value="s"> Salah</label>
+            </div>
+            <div class="q-feedback" id="fb14"></div>
+        </div>
+
+        <div class="q-card" id="q15">
+            <div class="q-num">Soal 15 — Benar / Salah</div>
+            <div class="q-text">"Dividends memiliki normal balance di sisi Credit karena merupakan bagian dari Equity."</div>
+            <div class="tf-options">
+                <label><input type="radio" name="q15" value="b"> Benar</label>
+                <label><input type="radio" name="q15" value="s"> Salah</label>
+            </div>
+            <div class="q-feedback" id="fb15"></div>
+        </div>
+
+        <div style="text-align:center; margin-top:32px;">
+            <button type="button" class="btn btn-primary" onclick="checkQuiz()">📊 Lihat Hasil</button>
+            <button type="button" class="btn btn-secondary" onclick="resetQuiz()" style="margin-left:12px;">🔄 Reset</button>
+        </div>
+    </form>
+
+    <div class="results-box" id="resultsBox">
+        <div class="score-display">
+            <div class="score-num" id="scoreNum">0/15</div>
+            <div class="score-label" id="scoreLabel">Skor kamu</div>
+        </div>
+    </div>
+</div>
+
+<div class="bottom-nav">
+    <a href="ch01.html">← Chapter 1: Accounting in Action</a>
+    <a href="ch03.html">Chapter 3: Adjusting the Accounts →</a>
+</div>
+
+</div>
+
+<script>
+const answers = {
+    q1:'b', q2:'c', q3:'c', q4:'b', q5:'b', q6:'c', q7:'b', q8:'b', q9:'b', q10:'a',
+    q11:'s', q12:'b', q13:'s', q14:'b', q15:'s'
+};
+const explanations = {
+    q1:'Equipment adalah Asset. Assets memiliki normal balance di DEBIT (sisi kiri). Asset bertambah di debit, berkurang di credit.',
+    q2:'Menerima uang tunai → Cash bertambah (Asset naik → Debit). Untuk jasa yang sudah diberikan → Service Revenue bertambah (Revenue naik → Credit). Jadi: Dr Cash, Cr Service Revenue.',
+    q3:'Journal (Jurnal Umum) disebut "book of original entry" karena transaksi pertama kali dicatat di jurnal. Ledger adalah kumpulan akun. Trial Balance adalah daftar saldo.',
+    q4:'Equipment (Asset) naik €8,000 → Debit. Cash (Asset) turun €3,000 → Credit. Accounts Payable (Liability) naik €5,000 → Credit. Ini adalah compound entry. Total Dr (8,000) = Total Cr (3,000+5,000).',
+    q5:'Dalam journal entry, akun yang dikredit ditulis di bawah akun debit dan menjorok ke kanan (indent). Akun debit selalu ditulis lebih dulu dan rata kiri.',
+    q6:'Accounts Payable adalah Liability → normal balance Credit. Service Revenue adalah Revenue → normal balance Credit. Keduanya berada di sisi kanan persamaan akuntansi.',
+    q7:'Posting adalah proses memindahkan data dari Journal ke Ledger. Journalizing adalah proses mencatat di jurnal. Adjusting adalah proses penyesuaian (Chapter 3).',
+    q8:'Bayar hutang tunai: Cash (Asset) turun → Credit Cash. Accounts Payable (Liability) turun → Debit AP. Jadi Assets turun dan Liabilities turun dengan jumlah yang sama.',
+    q9:'Jika Rent Expense salah dicatat di akun Salaries Expense, Trial Balance tetap seimbang karena keduanya sama-sama Expense (debit). Kesalahan ini tidak terdeteksi.',
+    q10:'Dalam double-entry system, setiap debit HARUS ada kredit yang sama jumlahnya. Jadi jika Supplies didebit €500, harus ada akun lain yang dikredit €500 (bisa Cash, bisa Accounts Payable, dll).',
+    q11:'SALAH. Debit dan Credit TIDAK selalu berarti bertambah/berkurang. Untuk Assets, Expenses, Dividends: Debit = bertambah. Untuk Liabilities, Equity, Revenue: Credit = bertambah. Jadi artinya tergantung jenis akun.',
+    q12:'BENAR. Revenue menambah Equity (melalui Retained Earnings). Equity normalnya di Credit, dan Revenue "mengikuti" Equity, sehingga Revenue juga normal di Credit.',
+    q13:'SALAH. Yang disebut "book of original entry" adalah JOURNAL, bukan Ledger. Transaksi pertama kali dicatat di Journal. Ledger adalah tempat pengumpulan per akun setelah di-posting dari Journal.',
+    q14:'BENAR. Compound entry memang journal entry yang melibatkan lebih dari dua akun (misalnya 1 debit dan 2 credit, atau sebaliknya). Tetapi total debit tetap harus sama dengan total credit.',
+    q15:'SALAH. Meskipun Dividends adalah bagian dari Equity, Dividends MENGURANGI Equity. Karena itu, Dividends "melawan" arah Equity dan memiliki normal balance di DEBIT, bukan Credit.'
+};
+
+function checkQuiz() {
+    let score = 0;
+    const total = Object.keys(answers).length;
+    for (let key in answers) {
+        const selected = document.querySelector(`input[name="${key}"]:checked`);
+        const fb = document.getElementById('fb' + key.replace('q',''));
+        const card = document.getElementById(key);
+        if (selected) {
+            if (selected.value === answers[key]) {
+                score++;
+                fb.className = 'q-feedback show correct-fb';
+                fb.innerHTML = '✅ <strong>Benar!</strong> ' + explanations[key];
+                card.classList.add('correct'); card.classList.remove('wrong');
+            } else {
+                fb.className = 'q-feedback show wrong-fb';
+                fb.innerHTML = '❌ <strong>Salah.</strong> ' + explanations[key];
+                card.classList.add('wrong'); card.classList.remove('correct');
+            }
+        } else {
+            fb.className = 'q-feedback show wrong-fb';
+            fb.innerHTML = '⚠️ <strong>Tidak dijawab.</strong> ' + explanations[key];
+            card.classList.add('wrong'); card.classList.remove('correct');
+        }
+    }
+    const box = document.getElementById('resultsBox');
+    const num = document.getElementById('scoreNum');
+    const label = document.getElementById('scoreLabel');
+    num.textContent = score + '/' + total;
+    const pct = (score/total)*100;
+    num.className = 'score-num ' + (pct >= 80 ? 'good' : pct >= 50 ? 'ok' : 'bad');
+    label.textContent = pct >= 80 ? '🎉 Hebat! Kamu sudah paham Chapter 2!' : pct >= 50 ? '👍 Lumayan, tapi coba baca ulang bagian debit-kredit.' : '📖 Perlu belajar lagi. Fokus ke tabel debit-kredit ya!';
+    box.classList.add('show');
+    box.scrollIntoView({ behavior: 'smooth', block: 'center' });
+}
+
+function resetQuiz() {
+    document.getElementById('quizForm').reset();
+    for (let key in answers) {
+        const fb = document.getElementById('fb' + key.replace('q',''));
+        fb.className = 'q-feedback'; fb.innerHTML = '';
+        document.getElementById(key).classList.remove('correct','wrong');
+    }
+    document.getElementById('resultsBox').classList.remove('show');
+    window.scrollTo({ top: document.getElementById('quiz').offsetTop - 20, behavior: 'smooth' });
+}
+</script>
+</body>
+</html>
